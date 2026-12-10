@@ -1,0 +1,47 @@
+{
+  "mod_ref": "v0.24.1",
+  "commit": "96864a0b88eb8d869d1fb3b3303d35b1ae7c03a1",
+  "cvars": {
+    "db_mode": {
+      "status": "no_effect",
+      "missing_on": [],
+      "reason": "own database (vg_progressdb), engine etl.db unused"
+    },
+    "db_uri": {
+      "status": "no_effect",
+      "missing_on": [],
+      "reason": "own database (vg_progressdb), engine etl.db unused"
+    },
+    "g_allowBotSwap": {
+      "status": "unavailable",
+      "missing_on": [],
+      "reason": "ETLEGACY_DEBUG, FEATURE_OMNIBOT"
+    },
+    "g_synchronousClients": {
+      "status": "unavailable",
+      "missing_on": [],
+      "reason": "ALLOW_GSYNC"
+    },
+    "omnibot_flags": {
+      "status": "partial",
+      "missing_on": [
+        "linux-armv7"
+      ],
+      "reason": "FEATURE_OMNIBOT"
+    },
+    "omnibot_path": {
+      "status": "partial",
+      "missing_on": [
+        "linux-armv7"
+      ],
+      "reason": "FEATURE_OMNIBOT"
+    },
+    "omnibot_playing": {
+      "status": "partial",
+      "missing_on": [
+        "linux-armv7"
+      ],
+      "reason": "FEATURE_OMNIBOT"
+    }
+  }
+}

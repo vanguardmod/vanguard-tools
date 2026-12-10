@@ -1,0 +1,100 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vanguard-config-builder"
+version = "0.22.1"
+description = "Desktop GUI to generate and validate VanguardMod server.cfg files"
+readme = "README.md"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    # Handle only, no e-mail (owner decision 2026-12-05): the personal
+    # address is not published any more; contact goes through the
+    # project website listed under [project.urls].
+    { name = "wahke" },
+    { name = "VanguardMod Project Contributors" },
+]
+keywords = ["wolfenstein", "et", "etlegacy", "vanguardmod", "server", "config"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment :: First Person Shooters",
+    "Topic :: System :: Systems Administration",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "PyYAML>=6.0",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/vanguardmod/vanguard-tools"
+# Project website = maintainer contact (replaces the former author e-mail).
+Website = "https://vanguardmod.com"
+Repository = "https://github.com/vanguardmod/vanguard-tools"
+Issues = "https://github.com/vanguardmod/vanguard-tools/issues"
+
+[project.scripts]
+vanguard-config-builder = "vanguard_config_builder.cli:main"
+
+# ---------------------------------------------------------------------------
+# Setuptools layout — src/ layout (M9)
+# ---------------------------------------------------------------------------
+# The package lives at src/vanguard_config_builder/. Bundled YAML data
+# files (cvars.yaml, profiles/*.yaml) ship as package_data so a
+# `pip install` puts them next to the .py modules and the runtime
+# resolver in `_resources.py` can find them. PyInstaller bundles use
+# the same in-package layout via `--add-data` (see
+# .github/workflows/config-builder-release.yml).
+# assets/ holds the brand images the GUI loads at runtime (window icon,
+# About dialog logo — see _resources.py / gui/branding.py); without
+# them in the wheel the GUI silently falls back to the Tk feather.
+# data/locale/ holds the translation catalogues (de.yaml), see i18n.py.
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vanguard_config_builder = [
+    "data/*.yaml",
+    "data/profiles/*.yaml",
+    # German UI catalogue (i18n.py); English needs no file.
+    "data/locale/*.yaml",
+    "assets/*.png",
+    "assets/*.ico",
+]
+
+# ---------------------------------------------------------------------------
+# Tooling configuration
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

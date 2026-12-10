@@ -1,0 +1,321 @@
+# ============================================================================
+# config-builder — Continuous Integration
+# ============================================================================
+# Runs lint + tests for the config-builder tool.
+#
+# Path filter: only triggers when config-builder/** or this workflow itself
+# changes. Other tools in the monorepo are unaffected.
+#
+# To duplicate this workflow for a new tool (e.g. log-analyzer):
+#   1. Copy this file to .github/workflows/log-analyzer-ci.yml
+#   2. Replace every occurrence of `config-builder` with `log-analyzer`
+#   3. Adjust paths in `defaults.run.working-directory` if needed
+# ============================================================================
+
+name: config-builder CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'config-builder/**'
+      - '.github/workflows/config-builder-ci.yml'
+  pull_request:
+    paths:
+      - 'config-builder/**'
+      - '.github/workflows/config-builder-ci.yml'
+  workflow_dispatch:        # allow manual triggers from the Actions tab
+
+defaults:
+  run:
+    working-directory: config-builder
+    shell: bash                      # PowerShell on windows-latest chokes on
+                                     # backslash-line-continuation in multi-line
+                                     # `run:` blocks; force bash everywhere.
+
+jobs:
+  lint:
+    name: Lint (ruff)
+    runs-on: ubuntu-latest
+    # Every job has a timeout so a hung runner can never block a PR for
+    # GitHub's default of 6 hours.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Run ruff check
+        run: ruff check .
+
+      # TODO Phase 2: Add `ruff format --check .` when we adopt the formatter.
+
+  test:
+    name: Test on ${{ matrix.os }} / Python ${{ matrix.python-version }}${{ matrix.architecture && format(' ({0})', matrix.architecture) || '' }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+        # The release ships binaries for more CPU architectures than the
+        # three default runners cover. Run the test suite once (on the
+        # release's Python, 3.12) on each extra architecture we build
+        # for natively, so an architecture-specific problem (e.g. a
+        # dependency without a wheel, 32-bit integer edge cases) shows
+        # up in CI and not first in a release build.
+        # The docker-built Linux i386/armv7 binaries are covered by the
+        # smoke test in config-builder-build.yml instead.
+        include:
+          - os: ubuntu-24.04-arm         # Linux ARM64
+            python-version: '3.12'
+          # Windows 32-bit: a 32-bit Python on a 64-bit runner. The
+          # explicit `windows-2025` label (not windows-latest) is
+          # deliberate: an `include` entry that only ADDS a key to an
+          # existing combination (windows-latest / 3.12) would be merged
+          # into that leg and turn it into x86 — a different `os` value
+          # forces a separate, additional leg.
+          - os: windows-2025
+            python-version: '3.12'
+            architecture: x86
+          - os: windows-11-arm           # Windows ARM64
+            python-version: '3.12'
+            architecture: arm64
+          - os: macos-15-intel           # macOS Intel
+            python-version: '3.12'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          # Empty for the regular legs = the runner's native architecture.
+          architecture: ${{ matrix.architecture || '' }}
+
+      - name: Show interpreter architecture
+        # Makes it visible in the log that the x86 / arm64 legs really
+        # ran on a 32-bit / ARM interpreter.
+        run: python -c "import sys, platform, struct; print(sys.version); print(platform.machine(), struct.calcsize('P') * 8, 'bit')"
+
+      - name: Install dev dependencies (runtime deps + pytest + ruff)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Run tests
+        run: python -m pytest tests/ -v
+
+      # TODO Phase 3: Add coverage reporting via pytest-cov + codecov upload.
+
+  # --------------------------------------------------------------------------
+  # Go port (0.10): core + CLI. The Go code lives in config-builder/ next
+  # to the Python package and shares its data files (go:embed). Until the
+  # Python implementation is retired, both must produce byte-identical
+  # output; internal/parity compares Go against goldens recorded from
+  # Python, and `golden` below proves those goldens are current.
+  # --------------------------------------------------------------------------
+  go-core:
+    name: Go core + CLI (vet, staticcheck, tests, nogui cross-builds)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The CLI-only build must not need a C toolchain (it ships for
+      # Linux i386/armv7 servers); testing with cgo off proves it.
+      CGO_ENABLED: '0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: config-builder/go.sum
+
+      - name: gofmt
+        # gofmt -l lists unformatted files; any output fails the step.
+        run: test -z "$(gofmt -l . | tee /dev/stderr)"
+
+      - name: go vet
+        run: go vet ./...
+
+      - name: staticcheck
+        # Pinned so a new staticcheck release cannot break an unrelated PR.
+        run: go run honnef.co/go/tools/cmd/staticcheck@2026.2.2 ./...
+
+      - name: go test (CGO_ENABLED=0)
+        run: go test -count=1 ./...
+
+      - name: Cross-compile the CLI-only (nogui) binary
+        # The CLI is the server-side tool: it must build without cgo for
+        # every server architecture, plus the desktop targets.
+        run: |
+          set -e
+          build() { echo "== $*"; env "$@" go build -o /dev/null ./cmd/vanguard-config-builder; }
+          build GOOS=linux GOARCH=amd64
+          build GOOS=linux GOARCH=arm64
+          build GOOS=linux GOARCH=arm GOARM=7
+          build GOOS=linux GOARCH=386
+          build GOOS=windows GOARCH=amd64
+          build GOOS=darwin GOARCH=arm64
+
+  golden:
+    name: Go parity goldens are current (Python 3.13.5)
+    # ubuntu-24.04, not -latest: setup-python offers the exact 3.13.5
+    # build pinned below for this image, not for Ubuntu 26.04.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.13.5
+        # Pinned to an exact patch release: the CLI goldens contain
+        # argparse's help and error text, and that changes even within
+        # 3.13 (3.13.5 prints "choose from en, de", later 3.13.x quote
+        # the choices again). The Go port reproduces 3.13.5.
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+
+      - name: Install the Python package (+ dev deps)
+        # Dev deps because make_golden.py imports tests/conftest.py for
+        # its headless tkinter stub, and conftest imports pytest.
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+          pip install -e .
+
+      - name: Regenerate goldens and compare
+        # Fails when a Python change was not followed by
+        # `python tools/make_golden.py` (and a matching Go change).
+        run: python tools/make_golden.py --check
+
+  # --------------------------------------------------------------------------
+  # Go rewrite: prove the Fyne GUI builds (and starts) on every platform
+  # the release ships a GUI for. Owned by the GUI work; the Go core /
+  # CLI jobs above are separate.
+  #
+  # Fyne needs cgo and the platform's OpenGL / windowing headers, so the
+  # GUI is built natively on each runner (no cross-compiling):
+  #   ubuntu-22.04 / -arm  same glibc (2.35) as the release builds;
+  #                        apt: libgl1-mesa-dev + xorg-dev (Fyne docs)
+  #   windows-latest       gcc from the runner's MinGW-w64 (preinstalled)
+  #   macos-latest         Apple Silicon, Xcode clang
+  #   macos-15-intel       Intel, Xcode clang
+  # Every leg also runs the GUI package's headless unit tests (Fyne's
+  # software test driver needs no display) and a smoke test of the
+  # finished binary; Linux x64 additionally opens the real window under
+  # Xvfb and waits for it to be mapped.
+  # --------------------------------------------------------------------------
+  gui-build:
+    name: Go GUI build ${{ matrix.id }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: linux-x64,   runner: ubuntu-22.04 }
+          - { id: linux-arm64, runner: ubuntu-22.04-arm }
+          - { id: windows-x64, runner: windows-latest, ext: .exe }
+          - { id: macos-arm64, runner: macos-latest }
+          - { id: macos-x64,   runner: macos-15-intel }
+          # Experiment: 32-bit Windows GUI with the MSYS2 MinGW i686 gcc
+          # that the runner image ships (pacman installs the compiler,
+          # ~1 min). If it stays green the release can ship a windows-x86
+          # GUI; otherwise that platform gets a CLI-only build.
+          - { id: windows-x86, runner: windows-latest, ext: .exe, goarch: '386', experimental: true }
+    # The experiment must not block merges while it is evaluated.
+    continue-on-error: ${{ matrix.experimental == true }}
+    env:
+      CGO_ENABLED: '1'
+      # macOS: run on every macOS still supported by Fyne/Go, not only
+      # the runner's version (cgo objects otherwise target the SDK's).
+      MACOSX_DEPLOYMENT_TARGET: '11.0'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.x'
+          cache-dependency-path: config-builder/go.sum
+
+      - name: Install GUI build dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          # Fyne's Linux build deps: GLFW 3.4 builds its X11 AND Wayland
+          # backends (OpenGL, X11, Wayland + xkbcommon headers, Wayland
+          # protocol XMLs), plus Xvfb / xdotool for the window smoke test.
+          sudo apt-get install -y -qq --no-install-recommends \
+            libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev wayland-protocols \
+            xvfb xdotool x11-utils >/dev/null
+
+      - name: MinGW i686 toolchain (windows-x86)
+        if: matrix.goarch == '386'
+        shell: pwsh
+        run: |
+          C:\msys64\usr\bin\pacman.exe -S --noconfirm --needed mingw-w64-i686-gcc
+          "C:\msys64\mingw32\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "GOARCH=386" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Windows exe icon resource
+        if: runner.os == 'Windows'
+        # go-winres turns assets/favicon.ico (+ version info) into a .syso
+        # that the Go linker embeds automatically, giving the .exe its
+        # Explorer / taskbar icon. Run via `go run pkg@version`, so it is a
+        # pinned build-time tool, not a module dependency.
+        run: bash ../.github/scripts/config-builder-winres.sh
+
+      - name: go vet + staticcheck (GUI package)
+        if: matrix.id == 'linux-x64'
+        run: |
+          go vet ./internal/gui/... ./cmd/...
+          go run honnef.co/go/tools/cmd/staticcheck@${STATICCHECK_VERSION} ./internal/gui/...
+        env:
+          STATICCHECK_VERSION: '2026.2.2'
+
+      - name: GUI unit tests (headless)
+        run: go test ./internal/gui/...
+
+      - name: Build GUI binary
+        run: |
+          # -H=windowsgui: no console window behind the GUI on Windows
+          # (same as the PyInstaller --windowed build it replaces).
+          LDFLAGS="-s -w"
+          if [[ "${{ runner.os }}" == "Windows" ]]; then LDFLAGS="$LDFLAGS -H=windowsgui"; fi
+          go build -trimpath -ldflags "$LDFLAGS" \
+            -o "dist/vanguard-config-builder${{ matrix.ext }}" ./cmd/vanguard-config-builder
+          ls -l dist
+
+      - name: Smoke-test the binary (CLI path)
+        run: |
+          BIN="./dist/vanguard-config-builder${{ matrix.ext }}"
+          "$BIN" generate --profile cup -o smoke.cfg
+          test -s smoke.cfg
+          head -n 5 smoke.cfg
+
+      - name: Smoke-test the GUI window (Linux x64, Xvfb)
+        if: matrix.id == 'linux-x64'
+        run: |
+          # Start the real GUI on a virtual display and wait (bounded)
+          # until its window is mapped; then quit it. Proves the binary
+          # links against the system GL/X11 libraries and gets as far as
+          # showing the window. LIBGL_ALWAYS_SOFTWARE: Mesa llvmpipe.
+          export LIBGL_ALWAYS_SOFTWARE=1
+          Xvfb :99 -screen 0 1600x1000x24 +extension GLX -nolisten tcp &
+          XPID=$!
+          export DISPLAY=:99
+          timeout 20 bash -c 'until xdpyinfo >/dev/null 2>&1; do sleep 0.2; done'
+          ./dist/vanguard-config-builder --lang en &
+          APID=$!
+          timeout 60 xdotool search --sync --name "VanguardMod Config Builder"
+          kill "$APID" "$XPID"
