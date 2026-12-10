@@ -1,0 +1,44 @@
+# =============================================================================
+# Official Fun: map settings for adlernest_hns (VanguardMod map sidecar)
+# -----------------------------------------------------------------------------
+# adlernest_hns is the Hide & Seek edition of Adlernest (original map by
+# Dersaidin, HnS edition by sani). The pk3 comes from FastDL; the bot
+# waypoints ship in the mod's server ZIP since v0.17.1 (vanguard
+# PR #131, assets/omni-bot/). Its extra elevator, ladders, holes and rock
+# steps are made for hiding, so on this map the fun server plays Hide 'n
+# Seek instead of the objective.
+#
+# Read by the mod at map start because vg_fun 1 and vg_fun_mapsettings 1
+# (vanguard docs/VG_FUN_MODE.md "For mappers"). Values apply to THIS map
+# only: the server cvars are never written, so the next map is a normal
+# fun map again with nothing to restore. install.sh (and the Pterodactyl
+# egg) copy this into <instance>/vanguard/maps/.
+#
+# The map is NOT in mapcycle.cfg: the rotation stays the stock pak0 maps
+# (see there; tests/run_tests.sh enforces it). This file takes effect
+# whenever an admin or a vote loads the map (!map adlernest_hns, callvote).
+# Most values are the mod defaults, written out so the map's rules can be
+# read here in one place and do not change if a default ever does.
+# Values: 1..31 chars of A-Z a-z 0-9 . + -
+# =============================================================================
+vg_fun_hns                 1     # Hide 'n Seek on for this map
+vg_fun_hns_hidetime        60    # s to hide (default): enough to reach the roof or the abyss
+vg_fun_hns_seektime        300   # s to seek (default)
+vg_fun_hns_seekers         2     # pick mode, 2 seekers per round (default) ...
+vg_fun_hns_bots            1     # ... and Omni-bots always seek (default): humans hide, bots hunt
+vg_fun_hns_infect          1     # found hiders join the seekers (default)
+vg_fun_hns_taunt           3     # sound + radar ping (default 1 = sound only): a big
+                                 # map with many nooks, the ping helps human seekers
+vg_fun_hns_maxrounds       8     # 8 rounds end the map (mod default since v0.22.0, was 0):
+                                 # a round is at most ~6 min, so ~30-50 min; even, so with
+                                 # vg_fun_hns_swap 1 both teams seek 4 times. NOT 0 any more:
+                                 # with vg_fun_hns_maptime 0 a limit of 0 would make the mod
+                                 # fall back to the timelimit and warn the admins every map.
+vg_fun_hns_maptime         0     # no map clock while Hide 'n Seek runs, the rounds end the map
+                                 # (mod default since v0.22.0; owner wish: the rounds, not the
+                                 # map's timelimit, decide). -1 = the map's timelimit as before.
+                                 # Older mods do not know the key and log one "ignored" line.
+vg_fun_hns_hider_weapon    knife   # hiders: knife only (default)
+vg_fun_hns_seeker_weapon   pistol  # seekers: Luger / Colt + knife, no grenades (default since
+                                   # mod v0.19.3; older mods: class weapons)
+vg_fun_weaponwar           off   # no weapon war: the hiders' knife is the point
