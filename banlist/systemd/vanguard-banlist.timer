@@ -1,0 +1,29 @@
+# =============================================================================
+# vanguard-banlist.timer: run vanguard-banlist.service every 5 minutes
+# -----------------------------------------------------------------------------
+# Why these settings:
+#   OnBootSec=1min       first fetch shortly after boot (the game server
+#                        keeps the list it already has on disk meanwhile)
+#   OnUnitActiveSec=5min then every 5 minutes after the last run, so a new
+#                        ban reaches the server within about 6 minutes (the
+#                        mod re-reads a changed file within about a minute)
+#   RandomizedDelaySec   spreads servers that boot together, so they do not
+#                        all ask vanguardmod.com in the same second
+#   AccuracySec=10s      systemd's default (1 min) would stretch the
+#                        interval for no reason
+# Install: see vanguard-banlist.service.
+# =============================================================================
+
+[Unit]
+Description=Fetch the VanguardMod global ban list every 5 minutes
+Documentation=https://github.com/vanguardmod/vanguard-tools/tree/main/banlist
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+RandomizedDelaySec=30s
+AccuracySec=10s
+Unit=vanguard-banlist.service
+
+[Install]
+WantedBy=timers.target

@@ -16,6 +16,7 @@ changelog, not here:**
 | config-builder | [config-builder/CHANGELOG.md](config-builder/CHANGELOG.md) |
 | updater (`vanguard-update`) | [updater/CHANGELOG.md](updater/CHANGELOG.md) |
 | stats-shipper | [stats-shipper/CHANGELOG.md](stats-shipper/CHANGELOG.md) |
+| banlist | [banlist/CHANGELOG.md](banlist/CHANGELOG.md) |
 
 Every change adds a line under `[Unreleased]` in the matching
 changelog; when a batch of repository-level changes is done, the
@@ -24,6 +25,13 @@ section here is renamed to the date.
 ## [Unreleased]
 
 ### Added
+
+- New tool `banlist/` (`fetch-banlist.sh`: keeps the VanguardMod global
+  ban list current on servers outside the Pterodactyl egg; systemd timer,
+  cron example) with its own CI workflow (`banlist-ci.yml`); README row.
+  Deutsch: neues Werkzeug `banlist/` (hält die globale
+  VanguardMod-Bannliste auf Servern ohne Pterodactyl-Egg aktuell;
+  systemd-Timer, cron-Beispiel) mit eigenem CI-Workflow; README-Zeile.
 
 - New tool `stats-shipper/` (match stats from `games.log` to
   vanguardmod.com) with its own CI and release workflows

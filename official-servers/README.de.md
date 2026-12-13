@@ -195,6 +195,14 @@ den Grund.
 Website-API-Key: die Gameserver brauchen **keinen** (die Seite fragt den
 Serverstatus selbst ab, und die globale Banliste ist öffentlich).
 
+Globale Bannliste: die Profile setzen `vg_banlist 1`, die Mod setzt aber
+nur eine Liste durch, die auf der Platte liegt. Bei diesem
+systemd-Aufbau den [banlist](../banlist/README.de.md)-Timer einmal pro
+Instanz einrichten (als `User=` der Instanzen, Mod-Verzeichnis
+`<root>/<instanz>/vanguard`, z. B. `/srv/vanguard-official/cup/vanguard`);
+er frischt die Liste alle 5 Minuten auf. Pterodactyl-Server erledigen das
+über das Egg (ab v1.3.4).
+
 ## Online gehen
 
 ```bash

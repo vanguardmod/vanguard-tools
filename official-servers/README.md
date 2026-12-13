@@ -189,6 +189,13 @@ retry; `journalctl -u vanguard-official@cup` shows why.
 Website API key: the game servers need **none** (the site reads the
 server status itself, and the global ban list is public).
 
+Global ban list: the profiles keep `vg_banlist 1`, but the mod only
+enforces a list that is on disk. On this systemd setup, install the
+[banlist](../banlist/README.md) timer once per instance (as the instances' systemd `User=`, mod
+directory `<root>/<instance>/vanguard`, e.g.
+`/srv/vanguard-official/cup/vanguard`); it refreshes the list every
+5 minutes. Pterodactyl servers do this through the egg (v1.3.4+).
+
 ## Go live
 
 ```bash

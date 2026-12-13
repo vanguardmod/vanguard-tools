@@ -9,6 +9,12 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- README (EN + DE): the systemd setup must also install the new
+  [banlist](../banlist/) timer per instance, because the mod enforces the
+  global ban list only from a file on disk and nothing else puts it there
+  outside the Pterodactyl egg. / README (EN + DE): der systemd-Aufbau
+  braucht pro Instanz auch den neuen banlist-Timer, weil die Mod die
+  globale Bannliste nur aus einer Datei auf der Platte durchsetzt.
 - `profiles/official-fun.yaml`: comments name the real mod releases
   (trip mine in the engineer's limbo loadout since mod v0.16.0, seeker
   pistol default since mod v0.19.3) instead of "the release after v0.x";

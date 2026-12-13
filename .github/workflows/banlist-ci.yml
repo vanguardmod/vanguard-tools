@@ -1,0 +1,48 @@
+# ============================================================================
+# banlist (fetch-banlist.sh) — Continuous Integration
+# ============================================================================
+# Tests the global ban list fetcher for servers outside the Pterodactyl egg.
+# It decides whether a server knows who is banned, so every answer the
+# website can give (new list, unchanged, 304, errors, broken or older lists)
+# is pinned in banlist/tests/run_tests.sh, plus the systemd units.
+#
+# Path filter: only runs when banlist/** or this workflow changes, so the
+# other tools in the monorepo are unaffected (same layout as the others).
+#
+# Needs nothing beyond the runner image: bash, curl, shellcheck, openssl
+# and python3 (local HTTPS server for the real-curl cases) and
+# systemd-analyze are preinstalled on ubuntu-latest. No network access to
+# vanguardmod.com: every answer is faked locally.
+# ============================================================================
+
+name: banlist CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'banlist/**'
+      - '.github/workflows/banlist-ci.yml'
+  pull_request:
+    paths:
+      - 'banlist/**'
+      - '.github/workflows/banlist-ci.yml'
+  workflow_dispatch:
+
+# Read-only: the job only reads the checkout.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (stub + real curl, shellcheck, systemd units)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shellcheck
+        run: shellcheck banlist/fetch-banlist.sh banlist/tests/run_tests.sh
+
+      - name: Run the tests
+        run: bash banlist/tests/run_tests.sh
