@@ -351,8 +351,9 @@ explains every variable in more detail.
   servers), `VG_BANLIST` = `1` (global ban list, no key needed). Admin
   only and hidden from the server owner: `ETL_ARCH` = `auto`,
   `PROFILE_REPO` = `vanguardmod/vanguard-tools`, `PROFILE_REF` = `main`.
-- **FastDL**: `FASTDL_URL` = `https://dl.vanguardmod.com` on all three
-  servers (egg v1.1.0 or later; see [FastDL](#fastdl-fast-downloads)).
+- **FastDL**: `FASTDL_URL` = `http://dl.vanguardmod.com` on all three
+  servers (egg v1.1.0 or later; plain http on purpose, see
+  [FastDL](#fastdl-fast-downloads)).
 - **Auto-update**: `AUTO_UPDATE` = `1` (the default, egg v1.1.0 or
   later). Every restart then installs a newer VanguardMod release
   (checksum-verified; the replaced files are kept in `.vg-previous/`) and
@@ -527,17 +528,27 @@ use the word (see the egg README).
 Players who miss a pk3 (a new VanguardMod version, a custom map) would
 otherwise download it from the game server over UDP at a few hundred
 KB/s. With FastDL the server redirects them to a web space and they
-download over HTTPS at full speed. The official servers use
-**`https://dl.vanguardmod.com`** (the same URL on all three).
+download over HTTP at full speed. The official servers use
+**`http://dl.vanguardmod.com`** (the same URL on all three).
+
+Why plain **http**: ET 2.60b clients ship libcurl 7.12.2 without SSL and
+do not follow redirects. With an `https://` URL, or an `http://` URL that
+redirects to https, a 2.60b player gets `wwwdl fail` and falls back to
+the slow UDP download (with `sv_wwwDlDisconnected 1` the download ends
+with an error instead). ETLegacy clients handle both, so http works for
+everyone. `dl.vanguardmod.com` answers plain http with the file (no
+redirect); keep it that way. Egg v1.3.4 and later hand the game the
+`http://` form even if `FASTDL_URL` says `https://` and warn when the http
+URL redirects; older eggs pass the URL on unchanged.
 
 Web space layout (ETLegacy requests `<URL>/<folder>/<file>`, exactly as
 the file is named on the game server; names are case-sensitive):
 
 ```
-https://dl.vanguardmod.com/vanguard/vanguard_v<version>.pk3   the mod (uploaded by the vanguard release workflow;
+http://dl.vanguardmod.com/vanguard/vanguard_v<version>.pk3    the mod (uploaded by the vanguard release workflow;
                                                               since v0.15.1 zero-padded: vanguard_v000.015.001.pk3)
-https://dl.vanguardmod.com/etmain/<map>.pk3                   custom maps (uploaded by the owner)
-https://dl.vanguardmod.com/etmain/maps.txt                    sha256 manifest of the custom maps
+http://dl.vanguardmod.com/etmain/<map>.pk3                    custom maps (uploaded by the owner)
+http://dl.vanguardmod.com/etmain/maps.txt                     sha256 manifest of the custom maps
 ```
 
 The mod pk3 of every published VanguardMod release is uploaded
@@ -554,7 +565,9 @@ on the game server must be identical.
 ### Panel servers
 
 Egg v1.1.0 or later: set **`FASTDL_URL`** (FastDL URL) to
-`https://dl.vanguardmod.com` on each of the three servers. At every start
+`http://dl.vanguardmod.com` on each of the three servers (http, see
+above; an egg older than v1.3.4 passes an https URL to the game
+unchanged). At every start
 the egg then writes the four cvars below and copies every map listed in
 `maps.txt` that is missing or changed into `etmain/` (sha256-checked).
 FastDL problems only print `WARNING: FastDL: …`; the server always
@@ -569,12 +582,13 @@ Add to each instance's `vanguard/local.cfg`:
 // FastDL: send clients to the web space for missing pk3s
 set sv_allowDownload "1"
 set sv_wwwDownload "1"
-set sv_wwwBaseURL "https://dl.vanguardmod.com"
+set sv_wwwBaseURL "http://dl.vanguardmod.com"
 set sv_wwwDlDisconnected "1"
 ```
 
 Why these values: `sv_allowDownload 1` is required, or ETLegacy refuses
-every download before it looks at the rest; `sv_wwwBaseURL` has no
+every download before it looks at the rest; `sv_wwwBaseURL` is plain
+`http://` (ET 2.60b clients: no TLS, no redirects, see above) and has no
 trailing `/` (ETLegacy adds it); `sv_wwwDlDisconnected 1` makes the
 player leave the server while it downloads and reconnect by itself
 afterwards. With `0` the player stays connected, and the server queues
@@ -595,6 +609,7 @@ pk3s are skipped):
 
 ```bash
 # as the user that owns /opt/etlegacy (the systemd User=), then restart the instances
+# (https is fine here: this is curl, not the game client)
 URL=https://dl.vanguardmod.com
 cd /opt/etlegacy/etmain || exit 1
 curl -fsSL "$URL/etmain/maps.txt" -o maps.txt.new &&

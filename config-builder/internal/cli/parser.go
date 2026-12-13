@@ -17,18 +17,33 @@ import (
 func buildParser(out, errw io.Writer, width int, version string) *argparse.Parser {
 	// --lang lives on the top-level parser and on every subparser
 	// (Python: a parent parser with default=SUPPRESS), so it works
-	// before and after the subcommand.
+	// before and after the subcommand. --edition below does the same.
 	lang := &argparse.Action{
 		Kind: argparse.Store, Options: []string{"--lang"}, Dest: "lang",
 		Choices: []string{"en", "de"}, Default: argparse.Suppress,
 		Help: i18n.T("Language of messages and help: en or de (default: VGM_LANG, " +
 			"the saved GUI choice, then the OS locale)"),
 	}
+	// --edition sits next to --lang everywhere (Python: the same parent
+	// parser, _lang_parent in cli.py), so it also works before and after
+	// the subcommand. Added 2026-12-13: the Python CLI got it with the
+	// public/private edition split and the Go port did not, so every help
+	// text differed from the goldens (parity TestCLI). Free-form NAME,
+	// not a choice list, like Python: the public build names no private
+	// edition. What the value does is in Run (cli.go).
+	edition := &argparse.Action{
+		Kind: argparse.Store, Options: []string{"--edition"}, Dest: "edition",
+		Metavar: "NAME", Default: argparse.Suppress,
+		Help: i18n.T("Data edition to load: 'public' (default) loads only the " +
+			"public cvar database; a private edition NAME additionally " +
+			"loads its overlay, if this build ships one"),
+	}
 	p := argparse.NewParser("vanguard-config-builder", i18n.T(
 		"Generate and validate VanguardMod server.cfg files. "+
 			"Run without a subcommand to launch the GUI."), out, errw)
 	p.Width = width
 	p.Add(lang)
+	p.Add(edition)
 	p.Add(&argparse.Action{Kind: argparse.Version, Options: []string{"--version"}, Dest: "version",
 		Default: argparse.Suppress, Help: "show program's version number and exit",
 		VersionText: "%(prog)s " + version})
@@ -43,6 +58,7 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 			"against the cvar schema (unless --no-strict), and write "+
 			"the result to OUTPUT."))
 	g.Add(lang)
+	g.Add(edition)
 	g.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--profile"}, Dest: "profile", Required: true,
 		Metavar: "NAME", Help: i18n.T("Profile filename stem (e.g. cup, public, scrim)")})
 	g.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"-o", "--output"}, Dest: "output", Required: true,
@@ -65,6 +81,7 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 			"errors are found; warnings are printed but exit 0 unless "+
 			"--warnings-as-errors is given."))
 	v.Add(lang)
+	v.Add(edition)
 	v.Add(&argparse.Action{Kind: argparse.Store, Dest: "file", Metavar: "FILE", IsPath: true,
 		Help: i18n.T("Path to a server.cfg file")})
 	v.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--format"}, Dest: "format", Choices: textJSON,
@@ -75,11 +92,13 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 	lp := p.AddSubParser(sub, "list-profiles", i18n.T("List bundled profiles"),
 		i18n.T("Print the user-visible profiles bundled with the tool."))
 	lp.Add(lang)
+	lp.Add(edition)
 
 	lc := p.AddSubParser(sub, "list-cvars", i18n.T("List known cvars"), i18n.T(
 		"Print every cvar known to the tool, with optional "+
 			"filtering by category."))
 	lc.Add(lang)
+	lc.Add(edition)
 	lc.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--category"}, Dest: "category", Metavar: "ID",
 		Help: i18n.T("Restrict to one category (e.g. network)")})
 	lc.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--format"}, Dest: "format", Choices: textJSON,
@@ -89,6 +108,7 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 		"Parse two server.cfg files and report cvar-level "+
 			"additions, removals, and value changes."))
 	d.Add(lang)
+	d.Add(edition)
 	d.Add(&argparse.Action{Kind: argparse.Store, Dest: "a", Metavar: "A", IsPath: true, Help: i18n.T("First cfg file")})
 	d.Add(&argparse.Action{Kind: argparse.Store, Dest: "b", Metavar: "B", IsPath: true, Help: i18n.T("Second cfg file")})
 
@@ -97,12 +117,14 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 			"Work with the levels file of the VanguardMod admin system. The admin "+
 				"database (vg_admin.db) is written by the server and never by this tool."))
 	al.Add(lang)
+	al.Add(edition)
 	alSub := al.Add(&argparse.Action{Kind: argparse.SubParsers, Dest: "action", Metavar: "ACTION", Required: true})
 	alg := al.AddSubParser(alSub, "generate",
 		i18n.T("Write the default levels, or a checked copy of a levels file"), i18n.T(
 			"Write the six default levels of the mod to OUTPUT, or with --from "+
 				"read, check and rewrite an existing levels file."))
 	alg.Add(lang)
+	alg.Add(edition)
 	alg.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"-o", "--output"}, Dest: "output", Required: true,
 		IsPath: true, Metavar: "PATH", Help: i18n.T("Where to write the levels file")})
 	alg.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--from"}, Dest: "source", IsPath: true,
@@ -113,6 +135,7 @@ func buildParser(out, errw io.Writer, width int, version string) *argparse.Parse
 		"Check FILE like the server reads it: sections, level numbers, "+
 			"unknown permissions, lengths. Exits 2 when errors are found."))
 	alv.Add(lang)
+	alv.Add(edition)
 	alv.Add(&argparse.Action{Kind: argparse.Store, Dest: "file", Metavar: "FILE", IsPath: true,
 		Help: i18n.T("Path to a levels file")})
 	alv.Add(&argparse.Action{Kind: argparse.Store, Options: []string{"--format"}, Dest: "format", Choices: textJSON,
