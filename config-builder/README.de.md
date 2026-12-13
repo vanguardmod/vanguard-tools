@@ -116,6 +116,14 @@ ausgegraut und darunter steht orange „benötigt vg_fun=1“.
   Zwischenablage) und **Exportieren...**.
 - Tooltips: über Cvar-Name oder Beschreibung fahren oder auf den
   (i)-Knopf neben dem Eingabefeld klicken.
+- Die drei mitgelieferten Profile (Cup / Turnier, Public-Server,
+  Training / Scrim) schalten den Anti-Wallhack der ETLegacy-Engine ein
+  (`sv_wh_active 1`). Public-Server setzt zusätzlich die empfohlene Box
+  `sv_wh_bbox_horz 36` / `sv_wh_bbox_vert 68`: Sie ist so groß wie ein
+  Spieler, deshalb verbirgt die Engine viel seltener Spieler, die der
+  Client tatsächlich sehen kann (etwa MG-Schützen hinter Bunkerschlitzen),
+  als mit ihrer Standard-Box 60 / 100. Cup und Training behalten die
+  Standard-Box, bis sie im Cup-Spiel getestet ist.
 - Tasten: Strg+F Suche, Esc Suche leeren, Strg+Q Beenden (unter macOS
   jeweils Cmd). „Cvars & Profile neu laden“ (Strg+R) gibt es nicht mehr:
   die Daten stecken im Programm.

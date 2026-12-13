@@ -20,6 +20,18 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   `VGCB_EXTENSION_DIR` environment variables and ships only to verified
   admins. The default is the public edition, so the public build is
   unchanged for public-server admins. EN + DE.
+- **Engine anti-wallhack box.** `sv_wh_bbox_horz` / `sv_wh_bbox_vert`
+  use the engine's real range, `20`..`100` / `40`..`150` (the start-up
+  clamp of ETLegacy 2.83.2 and 2.86.2; the catalogue said `10`..`200`),
+  and their descriptions name the recommended box `36` x `68` next to
+  the engine default `60` x `100`. The **Public Server** preset turns
+  the anti-wallhack on with that box (`sv_wh_active 1`,
+  `sv_wh_bbox_horz 36`, `sv_wh_bbox_vert 68`): the default box is
+  bigger than a player, so the engine hid players the client could see
+  (MG gunners behind the bunker slits on battery: 6.1 % of the cases
+  they could shoot); with the player-sized box 1.2 %, measured on
+  ETLegacy 2.86.2. Cup and Practice keep the default box until it is
+  tested in cup play. Goldens regenerated. EN + DE.
 
 ### Added
 

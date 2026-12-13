@@ -2979,12 +2979,33 @@ cvars:
     archive: false
     secret: false
 
+  # sv_wh_bbox_horz / sv_wh_bbox_vert (2026-12-13): size of the box the
+  # engine traces to around every other player to decide whether that
+  # player is sent (ETLegacy src/server/sv_wallhack.c, SV_CanSee: corner
+  # points at +-size/2 around the origin, 6 units up). Default and range
+  # are the engine's own, read in ETLegacy v2.83.2 and v2.86.2
+  # (src/server/sv_init.c, identical in both): default 60 / 100, clamped
+  # to 20-100 / 40-150 when the server starts. The range here was a
+  # guess (10-200) before.
+  # RECOMMENDED 36 / 68 (owner decision 2026-12-13; set by the `public`
+  # preset and the official fun server): the default box is larger than
+  # a player (36 wide, 72 tall), so its corner points lie outside him,
+  # e.g. above a bunker slit or inside the wall next to it, and every
+  # trace hits concrete although the head is visible. An MG gunner
+  # behind a slit on battery was not sent in 6.1 % of the cases where he
+  # could shoot the viewer. A box the size of the player fixes most of
+  # it, measured on ETLegacy 2.86.2: 1.2 % (all players: battery 1.0 ->
+  # 0.5 %, oasis 1.0 -> 0.3 %), and far fewer hidden players are sent
+  # anyway (battery 217 -> 67, oasis 295 -> 103 pairs). The engine
+  # re-reads both cvars on every check, so a change works at once. The
+  # descriptions name both numbers because the GUI only shows the
+  # default.
   sv_wh_bbox_horz:
     type: int
     default: 60
-    range: [10, 200]
+    range: [20, 100]
     category: anticheat
-    description: "Horizontal size of the box used for the visibility check (player is 36)"
+    description: "Width of the box the anti-wallhack checks around each player (player is 36; recommended 36, engine default 60)"
     archive: false
     secret: false
     requires:
@@ -2993,9 +3014,9 @@ cvars:
   sv_wh_bbox_vert:
     type: int
     default: 100
-    range: [10, 200]
+    range: [40, 150]
     category: anticheat
-    description: "Vertical size of the box used for the visibility check (player is 72)"
+    description: "Height of the box the anti-wallhack checks around each player (player is 72; recommended 68, engine default 100)"
     archive: false
     secret: false
     requires:

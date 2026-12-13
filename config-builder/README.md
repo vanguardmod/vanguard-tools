@@ -228,7 +228,13 @@ Severity levels exist since v0.4.0. Details: [CLI Usage](docs/CLI_USAGE.md#sever
   prestige and XP save are no longer marked; `vg_progressdb` is checked
   against the mod's file-name rule (plain name ending in `.db`)
 - Three built-in profile templates: Cup/Tournament, Public Server,
-  Practice/Scrim
+  Practice/Scrim. All three turn on ETLegacy's engine anti-wallhack
+  (`sv_wh_active 1`). Public Server also sets the recommended box
+  `sv_wh_bbox_horz 36` / `sv_wh_bbox_vert 68`: it is the size of a
+  player, so the engine hides far fewer players the client can
+  actually see (for example MG gunners behind bunker slits) than with
+  its default box 60 / 100. Cup and Practice keep the default box
+  until it is tested in cup play
 - Live preview pane that re-renders the `server.cfg` as you type
   (read-only), with **Refresh**, **Copy** (to the clipboard) and
   **Export...** below it
