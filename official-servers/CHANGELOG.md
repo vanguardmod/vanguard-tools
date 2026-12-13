@@ -9,6 +9,16 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- FastDL URL for the game is now **`http://dl.vanguardmod.com`** (README
+  EN + DE, `common/local.cfg` example): ET 2.60b clients have no TLS
+  (libcurl 7.12.2 without SSL) and follow no redirects, so with https they
+  fell back to the slow UDP download or, with `sv_wwwDlDisconnected 1`,
+  got an error. The maps.txt fetch example for systemd hosts keeps https
+  (curl). / FastDL-URL für das Spiel ist jetzt **`http://dl.vanguardmod.com`**
+  (README EN + DE, Beispiel in `common/local.cfg`): ET-2.60b-Clients haben
+  kein TLS und folgen keinen Weiterleitungen; mit https fielen sie auf den
+  langsamen UDP-Download zurück oder bekamen mit `sv_wwwDlDisconnected 1`
+  eine Fehlermeldung.
 - `profiles/official-fun.yaml`: comments name the real mod releases
   (trip mine in the engineer's limbo loadout since mod v0.16.0, seeker
   pistol default since mod v0.19.3) instead of "the release after v0.x";
