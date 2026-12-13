@@ -2,10 +2,12 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 VanguardMod Project Contributors
 #
-# SC2317 ("command appears to be unreachable"): banlist_loop belongs to the
-# block shared with the Pterodactyl egg (which runs it) and is unused here;
-# the block must stay byte-identical, so it is kept, not trimmed.
-# shellcheck disable=SC2317
+# SC2317 ("command appears to be unreachable", shellcheck <= 0.10) and
+# SC2329 ("function is never invoked", shellcheck 0.11+): banlist_loop
+# belongs to the block shared with the Pterodactyl egg (which runs it) and
+# is unused here; the block must stay byte-identical, so it is kept, not
+# trimmed.
+# shellcheck disable=SC2317,SC2329
 #
 # =============================================================================
 # fetch-banlist.sh: keep the VanguardMod global ban list current on a server
