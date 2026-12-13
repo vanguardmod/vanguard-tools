@@ -215,8 +215,10 @@ class TestBundledRequires:
         # cam cvars of mod v0.17.1 (vg_fun_hns_hidecam*) + the Hide 'n Seek
         # map time of mod v0.22.0 (vg_fun_hns_maptime; the vg_mode_*_maptime
         # cvars are not vg_fun_* and are not counted here) + the 9 fun
-        # movement cvars of mod v0.24.0 (vg_fun_aircontrol*, vg_fun_slide*).
-        assert len(subs) == 271
+        # movement cvars of mod v0.24.0 (vg_fun_aircontrol*, vg_fun_slide*)
+        # + the 2 cvars of mod v0.25.0 (vg_fun_nocharge_firesupport,
+        # vg_fun_drop_self_grace).
+        assert len(subs) == 273
         for name in subs:
             assert ("vg_fun", 1) in [(r.cvar, r.value) for r in db[name].requires], name
 

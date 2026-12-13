@@ -8547,7 +8547,7 @@
       "str": "teams"
      },
      "description": {
-      "str": "Airstrikes per team per minute; 0 = no limit"
+      "str": "Airstrikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
      },
      "archive": {
       "bool": false
@@ -8600,7 +8600,7 @@
       "str": "teams"
      },
      "description": {
-      "str": "Artillery strikes per team per minute; 0 = no limit"
+      "str": "Artillery strikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
      },
      "archive": {
       "bool": false
@@ -22487,7 +22487,7 @@
       "str": "fun"
      },
      "description": {
-      "str": "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay"
+      "str": "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay, the airstrike and artillery budget is raised by vg_fun_nocharge_firesupport"
      },
      "archive": {
       "bool": false
@@ -22726,6 +22726,84 @@
       },
       {
        "int": "512"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_nocharge_firesupport",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "30"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Airstrikes and artillery strikes (each) per team and minute while no charge cost is on; 0 = the stock budget, -1 = no limit; never lower than the stock budget"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_nocharge"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "-1"
+      },
+      {
+       "int": "600"
       }
      ]
     }
@@ -30095,6 +30173,73 @@
      "range": [
       {
        "int": "250"
+      },
+      {
+       "int": "60000"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_drop_self_grace",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3000"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "/vg_drop: ms before the dropper picks his own drop up again by touching it (0 = at once; +activate always works)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
       },
       {
        "int": "60000"
@@ -47536,8 +47681,8 @@
   "Rifle grenade launchers per team; -1 = unlimited, N% = percentage of the team": "Gewehrgranatwerfer pro Team; -1 = unbegrenzt, N% = Prozentsatz des Teams",
   "Landmines a team may have on the map at once": "Landmines, die ein Team gleichzeitig auf der Map haben darf",
   "Allow rifle grenades at all": "Gewehrgranaten überhaupt erlauben",
-  "Airstrikes per team per minute; 0 = no limit": "Airstrikes pro Team und Minute; 0 = kein Limit",
-  "Artillery strikes per team per minute; 0 = no limit": "Artillery-Schläge pro Team und Minute; 0 = kein Limit",
+  "Airstrikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too": "Airstrikes pro Team und Minute; 0 = Standard-Budget (Field Ops im Team, 2 bis 6, x Spieler x g_heavyWeaponRestriction %); kein Limit nur, wenn auch g_heavyWeaponRestriction 0 ist",
+  "Artillery strikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too": "Artillery-Schläge pro Team und Minute; 0 = Standard-Budget (Field Ops im Team, 2 bis 6, x Spieler x g_heavyWeaponRestriction %); kein Limit nur, wenn auch g_heavyWeaponRestriction 0 ist",
   "Percentage of a team that may carry heavy weapons": "Prozentsatz eines Teams, der schwere Waffen tragen darf",
   "Maximum players per team; 0 = unlimited": "Maximale Spieler pro Team; 0 = unbegrenzt",
   "Disable team captain controls (lock, invite, ready for the team)": "Teamcaptain-Steuerung deaktivieren (Sperren, Einladen, Ready für das Team)",
@@ -47913,7 +48058,8 @@
   "Which team spawns instantly": "Welches Team sofort spawnt",
   "Infinite ammo for firearms and launchers": "Unendlich Munition für Schusswaffen und Werfer",
   "Infinite ammo also for hand grenades and rifle grenades": "Unendlich Munition auch für Handgranaten und Gewehrgranaten",
-  "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay": "Der Ladebalken wird nie leer (Packs, Minen, Luftschläge, Panzerfaust, ...); Team-Limits bleiben",
+  "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay, the airstrike and artillery budget is raised by vg_fun_nocharge_firesupport": "Der Ladebalken wird nie leer (Packs, Minen, Luftschläge, Panzerfaust, ...); Team-Limits bleiben, das Budget für Luftschläge und Artillerie hebt vg_fun_nocharge_firesupport an",
+  "Airstrikes and artillery strikes (each) per team and minute while no charge cost is on; 0 = the stock budget, -1 = no limit; never lower than the stock budget": "Luftschläge und Artillerie-Schläge (je) pro Team und Minute, solange keine Ladekosten an sind; 0 = Standard-Budget, -1 = kein Limit; nie niedriger als das Standard-Budget",
   "Classes without charge cost (0 = all classes)": "Klassen ohne Ladebalken-Kosten (0 = alle Klassen)",
   "Free entity slots to keep: below that, no charge cost and infinite grenades pause (anti-crash)": "Freie Entity-Plätze, die frei bleiben: darunter pausieren keine Ladekosten und unendliche Granaten (Absturzschutz)",
   "Crazy gravity: a new random player gravity every interval": "Verrückte Schwerkraft: in jedem Intervall eine neue zufällige Spieler-Schwerkraft",
@@ -48046,6 +48192,7 @@
   "Primary weapon and pistol": "Primärwaffe und Pistole",
   "/vg_drop weapon: which weapons may be dropped (knife, tools and class items always stay)": "/vg_drop weapon: welche Waffen fallen gelassen werden dürfen (Messer, Werkzeuge und Klassen-Items bleiben immer beim Spieler)",
   "/vg_drop: ms between two drops of one player": "/vg_drop: ms zwischen zwei Drops eines Spielers",
+  "/vg_drop: ms before the dropper picks his own drop up again by touching it (0 = at once; +activate always works)": "/vg_drop: ms, bis der Werfer seinen eigenen Drop durch Berühren wieder aufhebt (0 = sofort; +activate geht immer)",
   "/vg_drop: seconds only the dropper's team may pick a drop up (0 = everyone at once)": "/vg_drop: Sekunden, in denen nur das Team des Werfers einen Drop aufheben darf (0 = sofort alle)",
   "/vg_drop: seconds a dropped grenade or clip stays on the ground": "/vg_drop: Sekunden, die eine fallen gelassene Granate oder ein Magazin am Boden bleibt",
   "Grenades per /vg_drop nade": "Granaten pro /vg_drop nade",

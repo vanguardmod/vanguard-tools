@@ -78,11 +78,13 @@ class TestBundledDatabase:
         # public and a private edition (owner decision 2026-12-10), PLUS
         # the one public ban-list toggle vg_banlist that was added to the
         # anticheat category at the same time: 685 - 12 + 1 = 674.
+        # Mod v0.25.0 adds two fun cvars (vg_fun_nocharge_firesupport,
+        # vg_fun_drop_self_grace): 676.
         # The private add-on adds its 12 cvars back for the private
         # edition (covered by the private edition's own overlay test), so
         # the merged edition is byte-identical to the old single file plus
         # vg_banlist. Pinned on purpose: a lost entry must fail loudly.
-        assert len(db) == 674
+        assert len(db) == 676
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via

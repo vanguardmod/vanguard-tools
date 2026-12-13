@@ -1671,7 +1671,7 @@ cvars:
     default: 0.0
     range: [0.0, 60.0]
     category: teams
-    description: "Airstrikes per team per minute; 0 = no limit"
+    description: "Airstrikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
     archive: false
     secret: false
 
@@ -1680,7 +1680,7 @@ cvars:
     default: 0.0
     range: [0.0, 60.0]
     category: teams
-    description: "Artillery strikes per team per minute; 0 = no limit"
+    description: "Artillery strikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
     archive: false
     secret: false
 
@@ -4297,7 +4297,7 @@ cvars:
     type: bool
     default: 0
     category: fun
-    description: "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay"
+    description: "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay, the airstrike and artillery budget is raised by vg_fun_nocharge_firesupport"
     archive: false
     secret: false
     since_version: "v0.13.0"
@@ -4334,6 +4334,23 @@ cvars:
     since_version: "v0.13.0"
     requires:
       - { cvar: vg_fun, value: 1 }
+
+  # v0.25.0: the fire-support budget while no charge cost is on (mod:
+  # src/game/g_weapon.c G_VG_FunFireSupport, docs/VG_FUN_MODE.md "Fire
+  # support with no charge cost"). Registered CVAR_ARCHIVE through
+  # vg_Fun_RegisterCvar, clamped to -1..600 by the mod (vg_FS_Clamp).
+  vg_fun_nocharge_firesupport:
+    type: int
+    default: 30
+    range: [-1, 600]
+    category: fun
+    description: "Airstrikes and artillery strikes (each) per team and minute while no charge cost is on; 0 = the stock budget, -1 = no limit; never lower than the stock budget"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_nocharge, value: 1 }
 
   vg_fun_crazygravity:
     type: bool
@@ -5602,6 +5619,20 @@ cvars:
     archive: true
     secret: false
     since_version: "v0.13.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # v0.25.0: the self-pickup grace of /vg_drop became a cvar (mod:
+  # src/game/g_vg_fun_a.c, registered CVAR_ARCHIVE, clamped 0..60000).
+  vg_fun_drop_self_grace:
+    type: int
+    default: 3000
+    range: [0, 60000]
+    category: fun
+    description: "/vg_drop: ms before the dropper picks his own drop up again by touching it (0 = at once; +activate always works)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
     requires:
       - { cvar: vg_fun, value: 1 }
 

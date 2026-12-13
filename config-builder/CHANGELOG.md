@@ -36,6 +36,29 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   685 -> 674 (the 12 private cvars left, the public `vg_banlist` toggle
   joined). The private edition merges the 12 back.
 
+### Added (mod v0.25.0 cvars)
+
+- **`vg_fun_nocharge_firesupport`** (int, archived, default `30`, range
+  `-1`..`600`, Fun category, needs `vg_fun 1` and `vg_fun_nocharge 1`):
+  airstrikes and artillery strikes (each) per team and minute while no
+  charge cost is on; `0` = the stock budget, `-1` = no limit; never lower
+  than the stock budget. EN + DE.
+- **`vg_fun_drop_self_grace`** (int, archived, default `3000` ms, range
+  `0`..`60000`, Fun category, needs `vg_fun 1`): how long the dropper of
+  a `/vg_drop` grenade or clip cannot take it back just by touching it
+  (`+activate` always works). It was already a mod cvar but missing
+  here. EN + DE.
+- Public cvar count 674 -> 676.
+
+### Fixed
+
+- **`team_maxAirstrikes` / `team_maxArtillery` descriptions.** They said
+  "0 = no limit". `0` means the stock budget (field ops in the team,
+  counted 2 to 6, x players x `g_heavyWeaponRestriction` %); there is no
+  limit only when `g_heavyWeaponRestriction` is `0` as well. The
+  `vg_fun_nocharge` description now points to the new fire-support
+  cvar. EN + DE.
+
 ## [0.22.1] — 2026-12-09
 
 Cvar database for mod v0.24.1, a bugfix release of the mod (German
