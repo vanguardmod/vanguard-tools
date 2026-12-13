@@ -105,6 +105,34 @@ das Warmup, der Fun-Server bekam Friendly Fire zurück). Die offiziellen
 Profile setzen `g_customConfig ""` und geben die gewünschten Werte selbst
 an.
 
+<!-- 2026-12-13: Entscheidung des Owners zur Box des Engine-Anti-Wallhacks
+     (auf dem Fun-Server getestet). Die Kommentare der Profile verweisen
+     hierher; Zahlen vom Testserver, ETLegacy 2.86.2. -->
+**Anti-Wallhack der Engine.** Alle drei nutzen den Anti-Wallhack von
+ETLegacy (`sv_wh_active 1`: der Server schickt keine Spieler, die der
+Client nicht sehen kann). Das entscheidet die Engine, indem sie die
+Ecken einer Box um jeden Spieler prüft. Ihre Standard-Box
+(`sv_wh_bbox_horz 60`, `sv_wh_bbox_vert 100`) ist größer als ein Spieler
+(36 x 72), deshalb verbarg sie hinter Bunkerschlitzen und Kanten
+Spieler, die der Client tatsächlich sehen konnte. **Fun** (und damit
+**Insanity/War**) nutzt die Box in Spielergröße
+`sv_wh_bbox_horz 36` / `sv_wh_bbox_vert 68`: MG-Schützen hinter den
+Bunkerschlitzen auf battery waren in 6,1 % der Fälle verborgen, in
+denen sie den Betrachter beschießen konnten, jetzt in 1,2 %; über alle
+Spieler sank battery von 1,0 % auf 0,5 % und oasis von 1,0 % auf
+0,3 % (gemessen mit ETLegacy 2.86.2), und es werden viel weniger
+verdeckte Spieler trotzdem geschickt. **Cup** behält die Standard-Box,
+bis sie mit schnellen Peeks um Ecken im Cup-Spiel getestet ist.
+`sv_wh_active 0` würde die Sichtbarkeit ganz beheben, schaltet den
+Schutz aber ab; kein offizieller Server nutzt das. Nicht durch die Box
+behoben (Fehler in ETLegacy selbst): Lehnt sich ein Spieler zur Seite,
+prüft die Engine mit einer um 140-168 Einheiten seitlich verschobenen
+Position für ihn, so dass er einen Gegner, den er sehen könnte,
+manchmal nicht angezeigt bekommt. Die Werte kommen mit dem Profil
+(siehe „Aktualisieren“ und „Pterodactyl (Panel)“);
+`rcon sv_wh_bbox_horz 36` / `rcon sv_wh_bbox_vert 68` setzen sie sofort,
+bis zum nächsten Neustart.
+
 Spielerfortschritt (braucht Mod v0.15.0 oder neuer): **Fun** und
 **Insanity/War** speichern die XP pro Spieler-GUID und behalten sie für
 immer (`g_xpSaver 15`, `g_xpSaverMaxAge 0`: Wiederherstellung beim

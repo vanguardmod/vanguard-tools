@@ -38,6 +38,27 @@ overrides:
   g_log: "games.log"
   # Engine anti-wallhack (players behind walls are not sent to clients).
   sv_wh_active: 1
+  # --- anti-wallhack box (owner decision 2026-12-13, tested on this
+  # server with a normal client: "better") ---------------------------
+  # The engine checks the corners of a box around every player; its
+  # default box (60 wide, 100 tall) is bigger than a player (36 x 72),
+  # so behind bunker slits and edges its corners sit in the concrete and
+  # players the viewer could see were not sent (worst case: MG gunners
+  # behind the battery bunker slits, hidden in 6.1 % of the cases they
+  # could shoot the viewer). The player-sized box fixes most of it,
+  # measured on ETLegacy 2.86.2: gunners 6.1 -> 1.2 %, all players
+  # battery 1.0 -> 0.5 %, oasis 1.0 -> 0.3 %, and fewer hidden players
+  # sent (battery 217 -> 67, oasis 295 -> 103). sv_wh_active 0 would
+  # fix visibility completely but switch the protection off, so it is
+  # not used. Not fixed by this: leaning with the anti-wallhack on
+  # shifts the position the engine checks by 140-168 units (upstream
+  # ETLegacy bug). The `public` preset sets the same three values; they
+  # are stated here too so this server keeps them if the preset ever
+  # changes. official-insanity inherits them like every fun setting;
+  # official-cup keeps the engine default box (README "Engine
+  # anti-wallhack").
+  sv_wh_bbox_horz: 36
+  sv_wh_bbox_vert: 68
   # ETLegacy's server config system: g_customConfig (default
   # "defaultpublic") loads configs/defaultpublic.config at EVERY map
   # load. Before applying it, the loader resets its own list of cvars

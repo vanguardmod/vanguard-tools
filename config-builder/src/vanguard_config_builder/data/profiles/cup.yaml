@@ -35,4 +35,8 @@ overrides:
   g_pronedelay: 1
   # Engine anti-wallhack. The mod's integrity check expects it on a cup
   # server and flags the server as less protected without it.
+  # The box stays at the engine default (sv_wh_bbox_horz 60 /
+  # sv_wh_bbox_vert 100) on purpose (2026-12-13): the smaller
+  # recommended box 36 x 68 (public preset) was tested on a fun server,
+  # not yet with fast corner peeks in a cup match.
   sv_wh_active: 1

@@ -586,8 +586,6 @@
    "developer",
    "g_debugBullets",
    "vanguard_hitbox_strict",
-   "sv_wh_bbox_horz",
-   "sv_wh_bbox_vert",
    "wh_check_fov",
    "vg_banlist",
    "vg_fun_falldmg_gib_health",

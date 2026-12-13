@@ -140,6 +140,11 @@ class TestBundledProfiles:
             "g_teamForceBalance": 1,
             "match_timeoutcount": 0,
             "g_pronedelay": 1,
+            # 2026-12-13: engine anti-wallhack with the recommended box
+            # (36 x 68 = player size instead of the engine's 60 x 100).
+            "sv_wh_active": 1,
+            "sv_wh_bbox_horz": 36,
+            "sv_wh_bbox_vert": 68,
         }
 
     def test_scrim_resolves_to_v01_inline_dict(self) -> None:

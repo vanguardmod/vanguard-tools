@@ -76,4 +76,8 @@ overrides:
   # Teams stay as the players picked them (clans), no auto-balance.
   g_teamForceBalance: 0
   # Engine anti-wallhack: players the client cannot see are not sent.
+  # Box left at the engine default (60 x 100) for now (2026-12-13): the
+  # smaller recommended box 36 x 68 of official-fun was tested on the
+  # fun server only; switch it here after a cup test with fast corner
+  # peeks (README "Engine anti-wallhack").
   sv_wh_active: 1
