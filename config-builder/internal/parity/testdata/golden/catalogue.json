@@ -15829,7 +15829,7 @@
       "str": "anticheat"
      },
      "description": {
-      "str": "Horizontal size of the box used for the visibility check (player is 36)"
+      "str": "Width of the box the anti-wallhack checks around each player (player is 36; recommended 36, engine default 60)"
      },
      "archive": {
       "bool": false
@@ -15871,10 +15871,10 @@
      },
      "range": [
       {
-       "int": "10"
+       "int": "20"
       },
       {
-       "int": "200"
+       "int": "100"
       }
      ]
     }
@@ -15894,7 +15894,7 @@
       "str": "anticheat"
      },
      "description": {
-      "str": "Vertical size of the box used for the visibility check (player is 72)"
+      "str": "Height of the box the anti-wallhack checks around each player (player is 72; recommended 68, engine default 100)"
      },
      "archive": {
       "bool": false
@@ -15936,10 +15936,10 @@
      },
      "range": [
       {
-       "int": "10"
+       "int": "40"
       },
       {
-       "int": "200"
+       "int": "150"
       }
      ]
     }
@@ -46851,6 +46851,24 @@
      {
       "int": "-300"
      }
+    ],
+    [
+     "sv_wh_active",
+     {
+      "int": "1"
+     }
+    ],
+    [
+     "sv_wh_bbox_horz",
+     {
+      "int": "36"
+     }
+    ],
+    [
+     "sv_wh_bbox_vert",
+     {
+      "int": "68"
+     }
     ]
    ]
   },
@@ -47718,8 +47736,8 @@
   "Print hit-test performance statistics once per second (not saved)": "Performance-Statistik der Treffertests einmal pro Sekunde ausgeben (wird nicht gespeichert)",
   "Reserved movement diagnostics switch (not saved)": "Reservierter Schalter für Bewegungsdiagnose (wird nicht gespeichert)",
   "Engine anti-wallhack: hide players the client cannot see": "Engine-Anti-Wallhack: Spieler verbergen, die der Client nicht sehen kann",
-  "Horizontal size of the box used for the visibility check (player is 36)": "Horizontale Größe der Box für die Sichtbarkeitsprüfung (Spieler: 36)",
-  "Vertical size of the box used for the visibility check (player is 72)": "Vertikale Größe der Box für die Sichtbarkeitsprüfung (Spieler: 72)",
+  "Width of the box the anti-wallhack checks around each player (player is 36; recommended 36, engine default 60)": "Breite der Box, die der Anti-Wallhack um jeden Spieler prüft (Spieler: 36; empfohlen 36, Engine-Standard 60)",
+  "Height of the box the anti-wallhack checks around each player (player is 72; recommended 68, engine default 100)": "Höhe der Box, die der Anti-Wallhack um jeden Spieler prüft (Spieler: 72; empfohlen 68, Engine-Standard 100)",
   "Anti-wallhack also hides players outside the field of view": "Anti-Wallhack verbirgt auch Spieler außerhalb des Sichtfelds",
   "Ask ETLegacy clients to draw only players they can actually see (client-side anti-wallhack aid)": "ETLegacy-Clients anweisen, nur tatsächlich sichtbare Spieler zu zeichnen (clientseitige Anti-Wallhack-Hilfe)",
   "Use the global signed ban list (fetched over HTTPS and refreshed periodically); 0 = ignore it": "Globale signierte Bannliste nutzen (wird über HTTPS geladen und regelmäßig aktualisiert); 0 = ignorieren",

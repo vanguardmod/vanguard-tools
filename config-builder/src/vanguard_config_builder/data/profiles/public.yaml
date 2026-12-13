@@ -41,3 +41,17 @@ overrides:
   vg_fun_falldmg_dmg_25: 20
   vg_fun_falldmg_dmg_50: 40
   vg_fun_falldmg_gib_health: -300
+  # Engine anti-wallhack with the recommended box (owner decision
+  # 2026-12-13, tested on the official fun server: "better"). The
+  # engine default box (60 x 100) is larger than a player, so players
+  # behind bunker slits and edges were hidden although the viewer could
+  # see them (an MG gunner on battery in 6.1 % of the cases he could
+  # shoot); 36 x 68 is the size of the player and cuts that to 1.2 %
+  # (measured on ETLegacy 2.86.2; details in cvars.yaml at
+  # sv_wh_bbox_horz). sv_wh_active 0 would fix visibility completely
+  # but turn the protection off. The cup and scrim presets keep the
+  # engine's default box for now: this was tested on a fun server,
+  # not yet with fast corner peeks in a cup match.
+  sv_wh_active: 1
+  sv_wh_bbox_horz: 36
+  sv_wh_bbox_vert: 68

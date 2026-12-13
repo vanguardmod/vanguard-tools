@@ -103,6 +103,31 @@ limits and warmup, and the fun server getting friendly fire back). The
 official profiles set `g_customConfig ""` and state the wanted values
 themselves.
 
+<!-- 2026-12-13: owner decision on the engine anti-wallhack box (tested on
+     the fun server). The profile comments point here; numbers from the
+     test server, ETLegacy 2.86.2. -->
+**Engine anti-wallhack.** All three run ETLegacy's anti-wallhack
+(`sv_wh_active 1`: the server does not send players the client cannot
+see). The engine decides that by checking the corners of a box around
+every player. Its default box (`sv_wh_bbox_horz 60`,
+`sv_wh_bbox_vert 100`) is bigger than a player (36 x 72), so behind
+bunker slits and edges it hid players the client could actually see.
+**Fun** (and with it **Insanity/War**) uses the player-sized box
+`sv_wh_bbox_horz 36` / `sv_wh_bbox_vert 68`: MG gunners behind the
+bunker slits on battery were hidden in 6.1 % of the cases they could
+shoot the viewer, now in 1.2 %; over all players battery went from
+1.0 % to 0.5 % and oasis from 1.0 % to 0.3 % (measured on ETLegacy
+2.86.2), and far fewer hidden players are sent anyway. **Cup** keeps
+the default box until it is tested with fast corner peeks in cup play.
+`sv_wh_active 0` would fix the visibility completely but switch the
+protection off, so no official server uses it. Not fixed by the box
+(upstream ETLegacy bug): while a player leans, the engine checks with a
+position for him that is shifted sideways by 140-168 units, so a
+leaning player can miss an enemy he could see. The values arrive with
+the profile (see "Update" and "Pterodactyl (panel)");
+`rcon sv_wh_bbox_horz 36` / `rcon sv_wh_bbox_vert 68` apply them at
+once until the next restart.
+
 Player progress (needs mod v0.15.0 or newer): **Fun** and
 **Insanity/War** save XP per player GUID and keep it forever
 (`g_xpSaver 15`, `g_xpSaverMaxAge 0`: restore on reconnect, kept over

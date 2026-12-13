@@ -33,6 +33,17 @@ Not released as a tool archive yet: hosts use a checkout of `main`
   set, so nothing else is dropped. Tests: fun and insanity still allow
   `oitc`, no instance loads Lua. `profile.cfg` files regenerated;
   README EN + DE.
+- Engine anti-wallhack box on the fun server (owner decision
+  2026-12-13, tested on the official fun server): `official-fun` sets
+  `sv_wh_bbox_horz 36` and `sv_wh_bbox_vert 68` next to its
+  `sv_wh_active 1`. The engine's default box (60 x 100) is bigger than
+  a player, so players the client could see were hidden, worst behind
+  bunker slits (MG gunners on battery: 6.1 % -> 1.2 %; all players:
+  battery 1.0 -> 0.5 %, oasis 1.0 -> 0.3 %, measured on ETLegacy
+  2.86.2). `official-insanity` inherits it; `official-cup` keeps the
+  default box until it is tested in cup play (comment only).
+  `profile.cfg` of fun and insanity regenerated (`sv_wh_active` moved up
+  because the `public` preset now sets it too). README EN + DE.
 
 ### Added
 
