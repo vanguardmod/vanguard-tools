@@ -9,6 +9,12 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- README (EN + DE): the systemd setup must also install the new
+  [banlist](../banlist/) timer per instance, because the mod enforces the
+  global ban list only from a file on disk and nothing else puts it there
+  outside the Pterodactyl egg. / README (EN + DE): der systemd-Aufbau
+  braucht pro Instanz auch den neuen banlist-Timer, weil die Mod die
+  globale Bannliste nur aus einer Datei auf der Platte durchsetzt.
 - FastDL URL for the game is now **`http://dl.vanguardmod.com`** (README
   EN + DE, `common/local.cfg` example): ET 2.60b clients have no TLS
   (libcurl 7.12.2 without SSL) and follow no redirects, so with https they

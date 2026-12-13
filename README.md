@@ -10,6 +10,7 @@ and is versioned and released independently using a tag-prefix convention.
 | Tool | Latest release | Description |
 |---|---|---|
 | [config-builder](config-builder/) | [v0.22.1](https://github.com/vanguardmod/vanguard-tools/releases/tag/config-builder-v0.22.1) | Desktop GUI + CLI to generate and validate VanguardMod `server.cfg` files, written in Go (profiles cup / public / scrim, YAML cvar database, cross-cvar checks, cvar search, admin levels editor; every server cvar of ETLegacy 2.83.2 and VanguardMod up to v0.24.1) |
+| [banlist](banlist/) | not released yet (run from `main`) | `fetch-banlist.sh`: keeps the VanguardMod global ban list (`<fs_homepath>/<fs_game>/vanguardmod/banlist.txt`) current on servers that do not use the Pterodactyl egg; conditional download, shape check, atomic replace, systemd timer and cron example; [README](banlist/README.md) / [Deutsch](banlist/README.de.md) |
 | [stats-shipper](stats-shipper/) | [v0.2.0](https://github.com/vanguardmod/vanguard-tools/releases/tag/stats-shipper-v0.2.0) | `vanguard-stats-shipper`: follows a server's `games.log` and sends every finished match to vanguardmod.com (fun leaderboard, cup rating, game-mode results, profiles, official server cards); static Go binary for Linux x86_64/aarch64, spool + retry, used by the Pterodactyl egg; [README](stats-shipper/README.md) / [Deutsch](stats-shipper/README.de.md) |
 | [updater](updater/) | not released yet (run from `main`) | `vanguard-update`: checks for and installs VanguardMod server updates from GitHub releases, with SHA-256 verification, backup and rollback |
 
@@ -66,7 +67,8 @@ server-tools/
 │   │                               (config-builder: -ci, -release and the
 │   │                               reusable per-platform -build workflow;
 │   │                               updater: -ci only, no release yet;
-│   │                               stats-shipper: -ci and -release)
+│   │                               stats-shipper: -ci and -release;
+│   │                               banlist: -ci only, no release yet)
 │   └── scripts/                    helper scripts the workflows call
 └── <tool-name>/                    each tool is fully self-contained
     ├── README.md
@@ -136,7 +138,8 @@ others. This keeps the build pipeline fast even as the repo grows.
   VanguardMod repositories: the
   [organisation guide](https://github.com/vanguardmod/.github/blob/main/CONTRIBUTING.md).
 - What changed: each tool's `CHANGELOG.md`
-  ([config-builder](config-builder/CHANGELOG.md),
+  ([banlist](banlist/CHANGELOG.md),
+  [config-builder](config-builder/CHANGELOG.md),
   [stats-shipper](stats-shipper/CHANGELOG.md),
   [updater](updater/CHANGELOG.md)); repository-level changes
   (workflows, layout): the root [`CHANGELOG.md`](CHANGELOG.md).

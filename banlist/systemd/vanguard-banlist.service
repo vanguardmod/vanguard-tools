@@ -1,0 +1,61 @@
+# =============================================================================
+# vanguard-banlist.service: fetch the VanguardMod global ban list once
+# -----------------------------------------------------------------------------
+# Runs banlist/fetch-banlist.sh for ONE game server; vanguard-banlist.timer
+# starts it every 5 minutes. Not needed on servers run by the VanguardMod
+# Pterodactyl egg (the egg fetches the list itself).
+#
+# Install (as root), after editing the three EDIT lines below:
+#   cp vanguard-banlist.service vanguard-banlist.timer /etc/systemd/system/
+#   systemctl daemon-reload
+#   systemctl enable --now vanguard-banlist.timer
+#   systemctl start vanguard-banlist.service      # first fetch right now
+#   journalctl -u vanguard-banlist.service        # what happened
+#
+# Several game servers on one machine: copy both files once per server
+# (vanguard-banlist-<name>.service/.timer, the timer's Unit= pointing at its
+# service) with that server's user and directory.
+#
+# Why these settings:
+#   Type=oneshot      one fetch per start; the timer owns the schedule, and
+#                     systemd never starts a second run while one is busy
+#   User/Group        the game server's own user: the mod writes
+#                     banlist.serial into the same vanguardmod/ directory,
+#                     so files there must stay owned by that user
+#   -q                the journal only gets a line when something is wrong
+#   network-online    the first run after boot waits for the network
+#   ProtectSystem=full /usr, /boot and /etc read-only; the server's
+#                     directory (typically under /home or /srv) stays
+#                     writable. No ProtectHome: the list lives in the
+#                     server user's home on most installs.
+# =============================================================================
+
+[Unit]
+Description=Fetch the VanguardMod global ban list
+Documentation=https://github.com/vanguardmod/vanguard-tools/tree/main/banlist
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# EDIT: the user and group that run the game server.
+User=etserver
+Group=etserver
+# EDIT: the server's mod directory <fs_homepath>/<fs_game>, and where this
+# repository (or just fetch-banlist.sh) lives.
+Environment=VG_BANLIST_TARGET=/home/etserver/.etlegacy/vanguard
+ExecStart=/opt/vanguard-tools/banlist/fetch-banlist.sh -q ${VG_BANLIST_TARGET}
+# Optional: another source (https only), e.g. a test site.
+#Environment=VG_BANLIST_URL=https://vanguardmod.com/api/v1/banlist
+# A fetch takes at most ~30 s (curl: 10 s connect, 20 s total).
+TimeoutStartSec=60
+
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=full
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes

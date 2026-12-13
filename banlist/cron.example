@@ -1,0 +1,16 @@
+# =============================================================================
+# cron.example: run fetch-banlist.sh every 5 minutes from cron
+# -----------------------------------------------------------------------------
+# For hosts without systemd (or if you prefer cron). Add the line below to
+# the crontab of the user that runs the game server (`crontab -e` as that
+# user), with your paths. -q keeps cron quiet: it mails only when something
+# is wrong (exit code 1 = problem, the file on disk was not touched).
+#
+#   path 1: where this repository (or just fetch-banlist.sh) lives
+#   path 2: the server's mod directory <fs_homepath>/<fs_game>
+#
+# The minute offset (2-59/5 instead of */5) keeps servers from all asking at
+# minute 0; pick any offset 0-4.
+# =============================================================================
+
+2-59/5 * * * * /opt/vanguard-tools/banlist/fetch-banlist.sh -q /home/etserver/.etlegacy/vanguard
