@@ -9,6 +9,16 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- Freeze Tag can be voted on `fun` and `insanity` (needs mod v0.25.0):
+  `profiles/official-fun.yaml` adds `freezetag` to `vg_vote_modes`
+  (insanity inherits it), `profile.cfg` of both regenerated, README EN +
+  DE. Its `vg_mode_ft_*` settings stay at the mod defaults (medic
+  syringe boost, rounds decide the map, everybody respawns each round).
+  An older mod refuses the vote for the unknown word; the other modes
+  keep working. / Freeze Tag ist auf `fun` und `insanity` wählbar (braucht
+  Mod v0.25.0): `freezetag` in `vg_vote_modes`, `profile.cfg` neu
+  erzeugt, README EN + DE; die Einstellungen bleiben auf den Standardwerten
+  der Mod.
 - README (EN + DE): the systemd setup must also install the new
   [banlist](../banlist/) timer per instance, because the mod enforces the
   global ban list only from a file on disk and nothing else puts it there

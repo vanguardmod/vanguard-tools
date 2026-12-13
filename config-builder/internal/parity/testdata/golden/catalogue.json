@@ -37622,6 +37622,16 @@
          "str": "One in the Chamber (one pistol bullet, a kill gives it back, mod v0.22.0+)"
         }
        }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "freezetag"
+        },
+        "label": {
+         "str": "Freeze Tag (killed players freeze, team mates thaw them, mod v0.25.0+)"
+        }
+       }
       }
      ],
      "requires": [
@@ -37677,6 +37687,9 @@
       },
       {
        "str": "oitc"
+      },
+      {
+       "str": "freezetag"
       }
      ]
     }
@@ -37756,7 +37769,7 @@
       "str": "voting"
      },
      "description": {
-      "str": "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc); empty or * = every mode, none can always be voted"
+      "str": "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag); empty or * = every mode, none can always be voted"
      },
      "archive": {
       "bool": true
@@ -45542,6 +45555,2722 @@
      ]
     }
    }
+  ],
+  [
+   "vg_mode_ft_rounds",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "9"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: rounds per map (0 = until the timelimit or the win limit)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_wins",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: a team with this many round wins ends the map early (0 = off); 9 rounds and 5 wins make a best of 9"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_roundtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "300"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: round clock in seconds (0 = none)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "3600"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_suddendeath",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "60"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: last seconds of the round clock in which nobody thaws any more, not even by the syringe or the auto-thaw (0 = off; at least the round time = from the round start)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "600"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_timewin",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: who wins when the round clock runs out"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "The team with more players standing wins (equal = draw)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Always a draw"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "1"
+      },
+      {
+       "str": "0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_preptime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "8"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: seconds of countdown before each round (nobody can be hurt)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "3"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_endtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "6"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: seconds the round result banner shows"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "3"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_minplayers",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: players on Axis and Allies needed to start a round, at least one per team (bots count)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "2"
+      },
+      {
+       "int": "64"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_maptime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "-1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: map time in minutes (-1 = the map's timelimit, 0 = the round limit or the win limit ends the map, N = the map ends N minutes after the mode started)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "-1"
+      },
+      {
+       "int": "1440"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3000"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: milliseconds one team mate needs to thaw a frozen player by standing next to him"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "250"
+      },
+      {
+       "int": "30000"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawradius",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "100"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: distance in units around the body (also in height) within which team mates thaw it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "32"
+      },
+      {
+       "int": "512"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawsight",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: a thawer needs a clear line of sight to the body (no thawing through walls or floors)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawstack",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "50"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: extra thaw speed in percent for every additional thawer (0 = no stacking)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "200"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawmax",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: most thawers that count at once"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "8"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawdecay",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "33"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: percent of a full thaw bar lost per second while nobody thaws (0 = progress is kept)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "500"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_autothaw",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "90"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: seconds after which a frozen player thaws by himself (0 = never; not in sudden death)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "600"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawhealth",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "100"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: health after a thaw, in percent of the max health"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawprotect",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: seconds of protection after a thaw; it ends early when the player fires (0 = none)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "10"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_thawspot",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: where a thawed player stands up"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Stand up at the body"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Respawn at the team spawn"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_syringe",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: the medic syringe on a frozen team mate"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "No effect on frozen team mates"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "One jab thaws at once (the stock revive)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "2"
+        },
+        "label": {
+         "str": "One jab adds vg_mode_ft_syringeboost percent to the thaw bar"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      },
+      {
+       "str": "2"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_syringeboost",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "50"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: percent of a full thaw bar one syringe jab adds (with vg_mode_ft_syringe 2)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_mode_ft_syringe"
+        },
+        "value": {
+         "str": "2"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_hazard",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: a body that takes damage from the map (water, lava, a death zone)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Moved to the team spawn, still frozen"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Thawed at the team spawn"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_hazarddelay",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: seconds before a body hit by the map is moved or thawed"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "30"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_frozenview",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: views a frozen player may use"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Body view only"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Also orbit around the own body (player option cg_vgFtCam)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "2"
+        },
+        "label": {
+         "str": "Also follow living team mates (planned; acts like 1 for now)"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      },
+      {
+       "str": "2"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_latejoin",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: a player who joins while a round runs"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Wait for the next round"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Join frozen at the team spawn"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_mines",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: engineers keep their landmines (off by default: a mine next to a frozen body is a trap the thawer cannot see)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_airstrikes",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: air strikes and artillery are allowed"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_teamdamage",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "-1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: damage between team mates"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "-1"
+        },
+        "label": {
+         "str": "As g_friendlyFire"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Never"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Always"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "-1"
+      },
+      {
+       "str": "0"
+      },
+      {
+       "str": "1"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_cleanup",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: remove landmines, dynamite, satchels, smoke and pending strikes at every round start"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_xp_thaw",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: battle-sense XP for every thawer when a thaw completes"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_xp_win",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: battle-sense XP for every player of the team that wins the round"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_xp_survive",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: extra battle-sense XP for every winner still standing at the end of the round"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_tint",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: frozen players get a pale ice look"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_markers",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: every class sees frozen team mates (the revive sprite and the command map icon), not only medics"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_ft_weapon",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "class"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Freeze Tag: the loadout (class tools stay, so medics can heal and boost)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "class"
+        },
+        "label": {
+         "str": "Normal class weapons (a running weapon war included)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "knife"
+        },
+        "label": {
+         "str": "Knife only"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "pistol"
+        },
+        "label": {
+         "str": "Luger / Colt (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "smg"
+        },
+        "label": {
+         "str": "MP40 / Thompson (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "rifle"
+        },
+        "label": {
+         "str": "Kar98 / M1 Carbine (no rifle grenades)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "sniper"
+        },
+        "label": {
+         "str": "Scoped K43 / Garand"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "panzer"
+        },
+        "label": {
+         "str": "Panzerfaust / Bazooka"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "grenade"
+        },
+        "label": {
+         "str": "Hand grenades, 4 for every class, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "riflenade"
+        },
+        "label": {
+         "str": "GPG40 / M7 rifle grenades, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "flamethrower"
+        },
+        "label": {
+         "str": "Flamethrower (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "poison"
+        },
+        "label": {
+         "str": "Poison syringe for every class, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "smoke"
+        },
+        "label": {
+         "str": "Choking smoke grenades (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "binoculars"
+        },
+        "label": {
+         "str": "Binocular artillery for every class (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "pliers"
+        },
+        "label": {
+         "str": "Pliers instead of the knife (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "mortar"
+        },
+        "label": {
+         "str": "Mortar (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "mg"
+        },
+        "label": {
+         "str": "Mobile MG42 / Browning (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "venom"
+        },
+        "label": {
+         "str": "Venom rotary gun, once its weapon assets are installed (mod v0.14.0+)"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "class"
+      },
+      {
+       "str": "knife"
+      },
+      {
+       "str": "pistol"
+      },
+      {
+       "str": "smg"
+      },
+      {
+       "str": "rifle"
+      },
+      {
+       "str": "sniper"
+      },
+      {
+       "str": "panzer"
+      },
+      {
+       "str": "grenade"
+      },
+      {
+       "str": "riflenade"
+      },
+      {
+       "str": "flamethrower"
+      },
+      {
+       "str": "poison"
+      },
+      {
+       "str": "smoke"
+      },
+      {
+       "str": "binoculars"
+      },
+      {
+       "str": "pliers"
+      },
+      {
+       "str": "mortar"
+      },
+      {
+       "str": "mg"
+      },
+      {
+       "str": "venom"
+      }
+     ]
+    }
+   }
   ]
  ],
  "rules": [
@@ -46028,6 +48757,69 @@
     ],
     "message": {
      "str": "vg_mode_oitc_maptime 0 with vg_mode_oitc_rounds 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round limit or vg_mode_oitc_maptime -1"
+    },
+    "use_defaults": {
+     "bool": true
+    }
+   }
+  },
+  {
+   "dict": {
+    "id": {
+     "str": "vg-mode-ft-maptime-needs-limit"
+    },
+    "description": {
+     "str": "Freeze Tag: maptime 0 without a round limit and without a win limit never ends the map; the mod keeps the map's timelimit instead and warns."
+    },
+    "kind": {
+     "str": "conflict"
+    },
+    "severity": {
+     "str": "warning"
+    },
+    "when": [
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_ft_maptime"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_ft_rounds"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_ft_wins"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     }
+    ],
+    "message": {
+     "str": "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1"
     },
     "use_defaults": {
      "bool": true
@@ -48178,7 +50970,7 @@
   "Hide 'n Seek": "Verstecken (Hide 'n Seek)",
   "Game mode of the fun server (also !mode and /callvote mode); a map's own vg_mode beats this value": "Spielmodus des Fun-Servers (auch !mode und /callvote mode); ein eigenes vg_mode der Map schlägt diesen Wert",
   "Allow votes for the game mode (/callvote mode <name|none>, fun servers only); referees and !mode always can": "Abstimmungen über den Spielmodus erlauben (/callvote mode <Name|none>, nur Fun-Server); Referees und !mode können es immer",
-  "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc); empty or * = every mode, none can always be voted": "Spielmodi, die eine Abstimmung wählen darf, getrennt durch Leerzeichen oder Kommas (z. B. hns gungame zombie trickjump lms duel oitc); leer oder * = jeder Modus, über none darf immer abgestimmt werden",
+  "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag); empty or * = every mode, none can always be voted": "Spielmodi, die eine Abstimmung wählen darf, getrennt durch Leerzeichen oder Kommas (z. B. hns gungame zombie trickjump lms duel oitc freezetag); leer oder * = jeder Modus, über none darf immer abgestimmt werden",
   "Gun Game (weapon ladder race)": "Gun Game (Waffen-Leiter-Rennen)",
   "Gun Game: the weapon ladder, 1 to 32 weapon names separated by blanks or commas (e.g. smg rifle sniper mg panzer pistol grenade knife; team words like smg give each team its own variant); unknown names are skipped, an empty ladder means the default": "Gun Game: die Waffen-Leiter, 1 bis 32 Waffennamen getrennt durch Leerzeichen oder Kommas (z. B. smg rifle sniper mg panzer pistol grenade knife; Team-Wörter wie smg geben jedem Team seine eigene Variante); unbekannte Namen werden übersprungen, eine leere Leiter bedeutet den Standard",
   "Gun Game: enemy kills needed for the next step (the last step always needs one)": "Gun Game: Kills an Gegnern bis zur nächsten Stufe (die letzte Stufe braucht immer einen)",
@@ -48315,6 +51107,60 @@
   "vg_mode_duel_maptime 0 with vg_mode_duel_matches 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round limit or vg_mode_duel_maptime -1": "vg_mode_duel_maptime 0 mit vg_mode_duel_matches 0: die Map würde nie enden, deshalb behält die Mod das Zeitlimit der Map und warnt; setz ein Rundenlimit oder vg_mode_duel_maptime -1",
   "vg_mode_oitc_maptime 0 with vg_mode_oitc_rounds 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round limit or vg_mode_oitc_maptime -1": "vg_mode_oitc_maptime 0 mit vg_mode_oitc_rounds 0: die Map würde nie enden, deshalb behält die Mod das Zeitlimit der Map und warnt; setz ein Rundenlimit oder vg_mode_oitc_maptime -1",
   "vg_mode_trickjump_maptime 0: Trickjump has no rounds that could end the map, so the mod keeps the map's timelimit and warns; use -1 or a number of minutes": "vg_mode_trickjump_maptime 0: Trickjump hat keine Runden, die die Map beenden könnten, deshalb behält die Mod das Zeitlimit der Map und warnt; nimm -1 oder eine Zahl von Minuten",
+  "Freeze Tag (killed players freeze, team mates thaw them, mod v0.25.0+)": "Freeze Tag (Getötete frieren ein, Teamkameraden tauen sie auf, ab Mod v0.25.0)",
+  "Freeze Tag: rounds per map (0 = until the timelimit or the win limit)": "Freeze Tag: Runden pro Map (0 = bis zum Zeitlimit oder Siegeslimit)",
+  "Freeze Tag: a team with this many round wins ends the map early (0 = off); 9 rounds and 5 wins make a best of 9": "Freeze Tag: ein Team mit so vielen Rundensiegen beendet die Map vorzeitig (0 = aus); 9 Runden und 5 Siege ergeben ein Best of 9",
+  "Freeze Tag: round clock in seconds (0 = none)": "Freeze Tag: Rundenuhr in Sekunden (0 = keine)",
+  "Freeze Tag: last seconds of the round clock in which nobody thaws any more, not even by the syringe or the auto-thaw (0 = off; at least the round time = from the round start)": "Freeze Tag: letzte Sekunden der Rundenuhr, in denen niemand mehr auftaut, auch nicht per Spritze oder von selbst (0 = aus; mindestens die Rundenzeit = ab Rundenbeginn)",
+  "The team with more players standing wins (equal = draw)": "Das Team mit mehr stehenden Spielern gewinnt (gleich viele = unentschieden)",
+  "Always a draw": "Immer unentschieden",
+  "Freeze Tag: who wins when the round clock runs out": "Freeze Tag: wer gewinnt, wenn die Rundenuhr abläuft",
+  "Freeze Tag: seconds of countdown before each round (nobody can be hurt)": "Freeze Tag: Sekunden Countdown vor jeder Runde (niemand kann verletzt werden)",
+  "Freeze Tag: seconds the round result banner shows": "Freeze Tag: Sekunden, die das Rundenergebnis-Banner steht",
+  "Freeze Tag: players on Axis and Allies needed to start a round, at least one per team (bots count)": "Freeze Tag: Spieler bei Achse und Alliierten, die eine Runde braucht, mindestens einer pro Team (Bots zählen)",
+  "Freeze Tag: map time in minutes (-1 = the map's timelimit, 0 = the round limit or the win limit ends the map, N = the map ends N minutes after the mode started)": "Freeze Tag: Map-Zeit in Minuten (-1 = Zeitlimit der Map, 0 = das Runden- oder Siegeslimit beendet die Map, N = die Map endet N Minuten nach dem Start des Modus)",
+  "Freeze Tag: milliseconds one team mate needs to thaw a frozen player by standing next to him": "Freeze Tag: Millisekunden, die ein Teamkamerad braucht, um einen Eingefrorenen aufzutauen, indem er neben ihm steht",
+  "Freeze Tag: distance in units around the body (also in height) within which team mates thaw it": "Freeze Tag: Abstand in Einheiten um den Körper (auch in der Höhe), in dem Teamkameraden ihn auftauen",
+  "Freeze Tag: a thawer needs a clear line of sight to the body (no thawing through walls or floors)": "Freeze Tag: wer auftaut, braucht freie Sicht auf den Körper (kein Auftauen durch Wände oder Böden)",
+  "Freeze Tag: extra thaw speed in percent for every additional thawer (0 = no stacking)": "Freeze Tag: zusätzliches Auftau-Tempo in Prozent für jeden weiteren Auftauenden (0 = kein Stapeln)",
+  "Freeze Tag: most thawers that count at once": "Freeze Tag: Höchstzahl gleichzeitig zählender Auftauender",
+  "Freeze Tag: percent of a full thaw bar lost per second while nobody thaws (0 = progress is kept)": "Freeze Tag: Prozent eines vollen Auftau-Balkens, die pro Sekunde verloren gehen, solange niemand auftaut (0 = Fortschritt bleibt)",
+  "Freeze Tag: seconds after which a frozen player thaws by himself (0 = never; not in sudden death)": "Freeze Tag: Sekunden, nach denen ein Eingefrorener von selbst auftaut (0 = nie; nicht im Sudden Death)",
+  "Freeze Tag: health after a thaw, in percent of the max health": "Freeze Tag: Gesundheit nach dem Auftauen, in Prozent der Maximalgesundheit",
+  "Freeze Tag: seconds of protection after a thaw; it ends early when the player fires (0 = none)": "Freeze Tag: Sekunden Schutz nach dem Auftauen; er endet früher, wenn der Spieler schießt (0 = keiner)",
+  "Stand up at the body": "Am Körper aufstehen",
+  "Respawn at the team spawn": "Am Team-Spawn neu erscheinen",
+  "Freeze Tag: where a thawed player stands up": "Freeze Tag: wo ein Aufgetauter aufsteht",
+  "No effect on frozen team mates": "Keine Wirkung bei eingefrorenen Teamkameraden",
+  "One jab thaws at once (the stock revive)": "Ein Stich taut sofort auf (die normale Wiederbelebung)",
+  "One jab adds vg_mode_ft_syringeboost percent to the thaw bar": "Ein Stich bringt vg_mode_ft_syringeboost Prozent auf den Auftau-Balken",
+  "Freeze Tag: the medic syringe on a frozen team mate": "Freeze Tag: die Sanitäter-Spritze bei einem eingefrorenen Teamkameraden",
+  "Freeze Tag: percent of a full thaw bar one syringe jab adds (with vg_mode_ft_syringe 2)": "Freeze Tag: Prozent eines vollen Auftau-Balkens pro Spritzenstich (mit vg_mode_ft_syringe 2)",
+  "Moved to the team spawn, still frozen": "An den Team-Spawn versetzt, weiter eingefroren",
+  "Thawed at the team spawn": "Am Team-Spawn aufgetaut",
+  "Freeze Tag: a body that takes damage from the map (water, lava, a death zone)": "Freeze Tag: ein Körper, der Schaden durch die Map nimmt (Wasser, Lava, Todeszone)",
+  "Freeze Tag: seconds before a body hit by the map is moved or thawed": "Freeze Tag: Sekunden, bevor ein von der Map getroffener Körper versetzt oder aufgetaut wird",
+  "Body view only": "Nur Körperansicht",
+  "Also orbit around the own body (player option cg_vgFtCam)": "Auch um den eigenen Körper kreisen (Spieler-Option cg_vgFtCam)",
+  "Also follow living team mates (planned; acts like 1 for now)": "Auch lebenden Teamkameraden folgen (geplant; wirkt vorerst wie 1)",
+  "Freeze Tag: views a frozen player may use": "Freeze Tag: Ansichten, die ein Eingefrorener nutzen darf",
+  "Wait for the next round": "Auf die nächste Runde warten",
+  "Join frozen at the team spawn": "Eingefroren am Team-Spawn beitreten",
+  "Freeze Tag: a player who joins while a round runs": "Freeze Tag: ein Spieler, der während einer Runde beitritt",
+  "Freeze Tag: engineers keep their landmines (off by default: a mine next to a frozen body is a trap the thawer cannot see)": "Freeze Tag: Pioniere behalten ihre Landminen (standardmäßig aus: eine Mine neben einem eingefrorenen Körper ist eine Falle, die der Auftauende nicht sieht)",
+  "Freeze Tag: air strikes and artillery are allowed": "Freeze Tag: Luftangriffe und Artillerie sind erlaubt",
+  "As g_friendlyFire": "Wie g_friendlyFire",
+  "Never": "Nie",
+  "Always": "Immer",
+  "Freeze Tag: damage between team mates": "Freeze Tag: Schaden zwischen Teamkameraden",
+  "Freeze Tag: remove landmines, dynamite, satchels, smoke and pending strikes at every round start": "Freeze Tag: Landminen, Dynamit, Sprengladungen, Rauch und laufende Angriffe bei jedem Rundenstart entfernen",
+  "Freeze Tag: battle-sense XP for every thawer when a thaw completes": "Freeze Tag: Battle-Sense-XP für jeden Auftauenden, wenn ein Auftauen fertig ist",
+  "Freeze Tag: battle-sense XP for every player of the team that wins the round": "Freeze Tag: Battle-Sense-XP für jeden Spieler des Teams, das die Runde gewinnt",
+  "Freeze Tag: extra battle-sense XP for every winner still standing at the end of the round": "Freeze Tag: zusätzliche Battle-Sense-XP für jeden Sieger, der am Rundenende noch steht",
+  "Freeze Tag: frozen players get a pale ice look": "Freeze Tag: Eingefrorene bekommen einen blassen Eis-Look",
+  "Freeze Tag: every class sees frozen team mates (the revive sprite and the command map icon), not only medics": "Freeze Tag: jede Klasse sieht eingefrorene Teamkameraden (Wiederbelebungs-Symbol und Kommandokarte), nicht nur Sanitäter",
+  "Freeze Tag: the loadout (class tools stay, so medics can heal and boost)": "Freeze Tag: die Ausrüstung (Klassen-Werkzeuge bleiben, Sanitäter können also heilen und den Auftau-Balken füllen)",
+  "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1": "vg_mode_ft_maptime 0 mit vg_mode_ft_rounds 0 und vg_mode_ft_wins 0: die Map würde nie enden, deshalb behält die Mod das Zeitlimit der Map und warnt; setz ein Runden- oder Siegeslimit oder vg_mode_ft_maptime -1",
   "{message} ({cvars}: not in this config, the default applies)": "{message} ({cvars}: nicht in dieser Konfiguration, es gilt der Standardwert)"
  }
 }

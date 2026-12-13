@@ -9,6 +9,25 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Added
+
+- **Freeze Tag (mod v0.25.0).** The game mode `freezetag` in the
+  `vg_mode` choices (label "(mod v0.25.0+)": an older mod plays the
+  normal game with it) and in the `vg_vote_modes` example, plus its 35
+  server cvars `vg_mode_ft_*` in the Fun tab: rounds, win limit, round
+  clock, sudden death, clock winner, countdown, banner, minimum players,
+  map time; thaw time, radius, line of sight, stacking, cap, decay,
+  auto-thaw, health and protection after a thaw, thaw spot, medic
+  syringe (`2` = boost, the default) and its boost; hazard rule and
+  delay, frozen view, late join; mines, strikes, team damage, round
+  cleanup, XP for thaws / wins / survivors, ice tint, markers and the
+  loadout. Defaults and ranges are the mod's settings table
+  (`bg_vg_freezetag.c`); every one needs `vg_fun 1`, the syringe boost
+  also `vg_mode_ft_syringe 2`. A new rule warns about
+  `vg_mode_ft_maptime 0` without a round or win limit (the map would
+  never end; the mod keeps the timelimit). Pinned counts 674 -> 709.
+  Goldens regenerated. EN + DE.
+
 ### Changed
 
 - **Public / private edition split.** The config-builder now ships in two

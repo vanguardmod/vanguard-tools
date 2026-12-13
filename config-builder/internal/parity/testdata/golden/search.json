@@ -412,7 +412,42 @@
    "vg_mode_oitc_headshot",
    "vg_mode_oitc_xp_kill",
    "vg_mode_oitc_xp_win",
-   "vg_mode_oitc_weapon"
+   "vg_mode_oitc_weapon",
+   "vg_mode_ft_rounds",
+   "vg_mode_ft_wins",
+   "vg_mode_ft_roundtime",
+   "vg_mode_ft_suddendeath",
+   "vg_mode_ft_timewin",
+   "vg_mode_ft_preptime",
+   "vg_mode_ft_endtime",
+   "vg_mode_ft_minplayers",
+   "vg_mode_ft_maptime",
+   "vg_mode_ft_thawtime",
+   "vg_mode_ft_thawradius",
+   "vg_mode_ft_thawsight",
+   "vg_mode_ft_thawstack",
+   "vg_mode_ft_thawmax",
+   "vg_mode_ft_thawdecay",
+   "vg_mode_ft_autothaw",
+   "vg_mode_ft_thawhealth",
+   "vg_mode_ft_thawprotect",
+   "vg_mode_ft_thawspot",
+   "vg_mode_ft_syringe",
+   "vg_mode_ft_syringeboost",
+   "vg_mode_ft_hazard",
+   "vg_mode_ft_hazarddelay",
+   "vg_mode_ft_frozenview",
+   "vg_mode_ft_latejoin",
+   "vg_mode_ft_mines",
+   "vg_mode_ft_airstrikes",
+   "vg_mode_ft_teamdamage",
+   "vg_mode_ft_cleanup",
+   "vg_mode_ft_xp_thaw",
+   "vg_mode_ft_xp_win",
+   "vg_mode_ft_xp_survive",
+   "vg_mode_ft_tint",
+   "vg_mode_ft_markers",
+   "vg_mode_ft_weapon"
   ]
  },
  {
@@ -668,7 +703,14 @@
    "vg_mode_oitc_hurrydamage",
    "vg_mode_oitc_refund",
    "vg_mode_oitc_knife",
-   "vg_mode_oitc_xp_kill"
+   "vg_mode_oitc_xp_kill",
+   "vg_mode_ft_thawdecay",
+   "vg_mode_ft_thawprotect",
+   "vg_mode_ft_hazard",
+   "vg_mode_ft_mines",
+   "vg_mode_ft_tint",
+   "vg_mode_ft_markers",
+   "vg_mode_ft_weapon"
   ]
  },
  {
@@ -707,7 +749,8 @@
    "vg_mode_zombie_humanweapon",
    "vg_mode_trickjump_loadout",
    "vg_mode_lms_weapon",
-   "vg_mode_duel_weapon"
+   "vg_mode_duel_weapon",
+   "vg_mode_ft_weapon"
   ]
  },
  {

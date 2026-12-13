@@ -6980,7 +6980,9 @@ cvars:
   # fourth, Last Man Standing ("lms") and 1v1 Duel ("duel", both mod
   # v0.21.0, own blocks after Trickjump) the fifth and sixth, One in the
   # Chamber ("oitc", mod v0.22.0, own block after Duel; was a Lua example
-  # before) the seventh; Lua modes (vg.mode_register) share the table.
+  # before) the seventh, Freeze Tag ("freezetag", mod v0.25.0, own block
+  # after One in the Chamber) the next one in the stable line; Lua modes
+  # (vg.mode_register) share the table.
   # Placed right after the Hide 'n Seek block because today hns is the
   # only mode and vg_fun_hns 1 is its old switch.
   #
@@ -7021,6 +7023,10 @@ cvars:
       # "oitc-teams"), so it gets the "(mod vX.Y.Z+)" suffix too: an older
       # mod without that Lua script plays the normal game with this word.
       - { value: "oitc", label: "One in the Chamber (one pistol bullet, a kill gives it back, mod v0.22.0+)" }
+      # Freeze Tag (mod v0.25.0, own block after One in the Chamber), same
+      # "(mod vX.Y.Z+)" rule: an older mod does not know the word and plays
+      # the normal game.
+      - { value: "freezetag", label: "Freeze Tag (killed players freeze, team mates thaw them, mod v0.25.0+)" }
     category: fun
     description: "Game mode of the fun server (also !mode and /callvote mode); a map's own vg_mode beats this value"
     archive: true
@@ -7054,15 +7060,16 @@ cvars:
   # extra requirement on vg_vote_allow_mode: with votes off, setting
   # the list earns the usual "has no effect" warning.
   # The example in the description names every built-in mode word
-  # (hns gungame zombie trickjump lms duel oitc) so an admin can copy it
-  # as a starting list; keep it in step when the mod adds a mode. oitc is
-  # built in since mod v0.22.0, hence listed now; Lua-only modes (such as
-  # the example "oitc-teams") are server-specific and stay out.
+  # (hns gungame zombie trickjump lms duel oitc freezetag) so an admin can
+  # copy it as a starting list; keep it in step when the mod adds a mode.
+  # oitc is built in since mod v0.22.0, freezetag since v0.25.0, hence
+  # listed; Lua-only modes (such as the example "oitc-teams") are
+  # server-specific and stay out.
   vg_vote_modes:
     type: string
     default: ""
     category: voting
-    description: "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc); empty or * = every mode, none can always be voted"
+    description: "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag); empty or * = every mode, none can always be voted"
     archive: true
     secret: false
     since_version: "v0.18.0"
@@ -8591,6 +8598,496 @@ cvars:
     requires:
       - { cvar: vg_fun, value: 1 }
 
+  # ---------------------------------------------------------------------------
+  # Freeze Tag (VanguardMod v0.25.0, game mode "freezetag" of the framework
+  # above; built dev-first on the dev line, docs/GAME_MODES.md "Freeze
+  # Tag"). Team rounds: a killed player is not dead but FROZEN where he
+  # fell (ET's wounded state, held down: no tap-out, no bleed-out, never
+  # gibbed); team mates thaw him by standing next to him, a medic's
+  # syringe boosts the bar, and the team that has nobody standing loses
+  # the round. Auto-thaw and sudden death make every round end. Runs on
+  # Last Man Standing's round machine (team variant), like One in the
+  # Chamber.
+  #
+  # Same rules as the LMS / Duel / OITC blocks: they require vg_fun 1 only
+  # (the mode is often started by vote, !mode or a map's own vg_mode), all
+  # are CVAR_ARCHIVE, fun-only and settable per map through .vgfun;
+  # defaults and ranges equal the mod's settings table
+  # (src/game/bg_vg_freezetag.c), which clamps every value. The defaults
+  # are the owner's choices of 2026-12-13 (syringe boost, objectives off,
+  # full-reset rounds) and stay changeable. Only the cvars the mod
+  # registers are listed: the later-phase ideas of the design (rolling
+  # rounds, a thaw beam, shattering, the objective hybrid) get their
+  # entries when the mod ships them. The two player options cg_vgFtHud
+  # and cg_vgFtCam are client cvars and, like cg_vgTjHud, not part of a
+  # server config.
+  # ---------------------------------------------------------------------------
+  vg_mode_ft_rounds:
+    type: int
+    default: 9
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: rounds per map (0 = until the timelimit or the win limit)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # The win limit is what makes the default a best of 9: the map ends
+  # as soon as one team cannot be caught any more.
+  vg_mode_ft_wins:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: a team with this many round wins ends the map early (0 = off); 9 rounds and 5 wins make a best of 9"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_roundtime:
+    type: int
+    default: 300
+    range: [0, 3600]
+    category: fun
+    description: "Freeze Tag: round clock in seconds (0 = none)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Sudden death is the genre's answer to endless rounds: frozen
+  # players stay frozen, so the round has to end. Needs a round clock
+  # (vg_mode_ft_roundtime above 0) to do anything.
+  vg_mode_ft_suddendeath:
+    type: int
+    default: 60
+    range: [0, 600]
+    category: fun
+    description: "Freeze Tag: last seconds of the round clock in which nobody thaws any more, not even by the syringe or the auto-thaw (0 = off; at least the round time = from the round start)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_timewin:
+    type: enum
+    default: "1"
+    options:
+      - { value: "1", label: "The team with more players standing wins (equal = draw)" }
+      - { value: "0", label: "Always a draw" }
+    category: fun
+    description: "Freeze Tag: who wins when the round clock runs out"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_preptime:
+    type: int
+    default: 8
+    range: [3, 60]
+    category: fun
+    description: "Freeze Tag: seconds of countdown before each round (nobody can be hurt)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_endtime:
+    type: int
+    default: 6
+    range: [3, 60]
+    category: fun
+    description: "Freeze Tag: seconds the round result banner shows"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_minplayers:
+    type: int
+    default: 2
+    range: [2, 64]
+    category: fun
+    description: "Freeze Tag: players on Axis and Allies needed to start a round, at least one per team (bots count)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same map-time rule as every built-in mode (mod v0.22.0): see
+  # vg_mode_oitc_maptime above and the rule at the end of this file.
+  vg_mode_ft_maptime:
+    type: int
+    default: -1
+    range: [-1, 1440]
+    category: fun
+    description: "Freeze Tag: map time in minutes (-1 = the map's timelimit, 0 = the round limit or the win limit ends the map, N = the map ends N minutes after the mode started)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawtime:
+    type: int
+    default: 3000
+    range: [250, 30000]
+    category: fun
+    description: "Freeze Tag: milliseconds one team mate needs to thaw a frozen player by standing next to him"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawradius:
+    type: int
+    default: 100
+    range: [32, 512]
+    category: fun
+    description: "Freeze Tag: distance in units around the body (also in height) within which team mates thaw it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawsight:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: a thawer needs a clear line of sight to the body (no thawing through walls or floors)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawstack:
+    type: int
+    default: 50
+    range: [0, 200]
+    category: fun
+    description: "Freeze Tag: extra thaw speed in percent for every additional thawer (0 = no stacking)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawmax:
+    type: int
+    default: 3
+    range: [1, 8]
+    category: fun
+    description: "Freeze Tag: most thawers that count at once"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawdecay:
+    type: int
+    default: 33
+    range: [0, 500]
+    category: fun
+    description: "Freeze Tag: percent of a full thaw bar lost per second while nobody thaws (0 = progress is kept)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_autothaw:
+    type: int
+    default: 90
+    range: [0, 600]
+    category: fun
+    description: "Freeze Tag: seconds after which a frozen player thaws by himself (0 = never; not in sudden death)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawhealth:
+    type: int
+    default: 100
+    range: [1, 100]
+    category: fun
+    description: "Freeze Tag: health after a thaw, in percent of the max health"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawprotect:
+    type: int
+    default: 2
+    range: [0, 10]
+    category: fun
+    description: "Freeze Tag: seconds of protection after a thaw; it ends early when the player fires (0 = none)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawspot:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Stand up at the body" }
+      - { value: "1", label: "Respawn at the team spawn" }
+    category: fun
+    description: "Freeze Tag: where a thawed player stands up"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # The owner's choice (2026-12-13) is the boost: medics stay useful,
+  # but every player can rescue every other; an instant thaw would make
+  # medics mandatory. All three stay selectable.
+  vg_mode_ft_syringe:
+    type: enum
+    default: "2"
+    options:
+      - { value: "0", label: "No effect on frozen team mates" }
+      - { value: "1", label: "One jab thaws at once (the stock revive)" }
+      - { value: "2", label: "One jab adds vg_mode_ft_syringeboost percent to the thaw bar" }
+    category: fun
+    description: "Freeze Tag: the medic syringe on a frozen team mate"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Only read with the boost (vg_mode_ft_syringe 2), hence the extra
+  # requirement: with 0 or 1 a set value earns the "no effect" warning.
+  vg_mode_ft_syringeboost:
+    type: int
+    default: 50
+    range: [1, 100]
+    category: fun
+    description: "Freeze Tag: percent of a full thaw bar one syringe jab adds (with vg_mode_ft_syringe 2)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_mode_ft_syringe, value: "2" }
+
+  # So a team never loses a frozen member nobody can reach.
+  vg_mode_ft_hazard:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Moved to the team spawn, still frozen" }
+      - { value: "1", label: "Thawed at the team spawn" }
+    category: fun
+    description: "Freeze Tag: a body that takes damage from the map (water, lava, a death zone)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_hazarddelay:
+    type: int
+    default: 3
+    range: [0, 30]
+    category: fun
+    description: "Freeze Tag: seconds before a body hit by the map is moved or thawed"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # 2 is a later phase; the mod accepts it today and plays it as 1, so
+  # a config written for the later version keeps working.
+  vg_mode_ft_frozenview:
+    type: enum
+    default: "1"
+    options:
+      - { value: "0", label: "Body view only" }
+      - { value: "1", label: "Also orbit around the own body (player option cg_vgFtCam)" }
+      - { value: "2", label: "Also follow living team mates (planned; acts like 1 for now)" }
+    category: fun
+    description: "Freeze Tag: views a frozen player may use"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_latejoin:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Wait for the next round" }
+      - { value: "1", label: "Join frozen at the team spawn" }
+    category: fun
+    description: "Freeze Tag: a player who joins while a round runs"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_mines:
+    type: bool
+    default: 0
+    category: fun
+    description: "Freeze Tag: engineers keep their landmines (off by default: a mine next to a frozen body is a trap the thawer cannot see)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_airstrikes:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: air strikes and artillery are allowed"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_teamdamage:
+    type: enum
+    default: "-1"
+    options:
+      - { value: "-1", label: "As g_friendlyFire" }
+      - { value: "0", label: "Never" }
+      - { value: "1", label: "Always" }
+    category: fun
+    description: "Freeze Tag: damage between team mates"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_cleanup:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: remove landmines, dynamite, satchels, smoke and pending strikes at every round start"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_thaw:
+    type: int
+    default: 3
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: battle-sense XP for every thawer when a thaw completes"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_win:
+    type: int
+    default: 10
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: battle-sense XP for every player of the team that wins the round"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_survive:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: extra battle-sense XP for every winner still standing at the end of the round"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_tint:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: frozen players get a pale ice look"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_markers:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: every class sees frozen team mates (the revive sprite and the command map icon), not only medics"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same choices and labels as vg_mode_lms_weapon (shared German
+  # texts); an unknown word means "class" in the mod.
+  vg_mode_ft_weapon:
+    type: enum
+    default: "class"
+    options:
+      - { value: "class", label: "Normal class weapons (a running weapon war included)" }
+      - { value: "knife", label: "Knife only" }
+      - { value: "pistol", label: "Luger / Colt (mod v0.14.0+)" }
+      - { value: "smg", label: "MP40 / Thompson (mod v0.14.0+)" }
+      - { value: "rifle", label: "Kar98 / M1 Carbine (no rifle grenades)" }
+      - { value: "sniper", label: "Scoped K43 / Garand" }
+      - { value: "panzer", label: "Panzerfaust / Bazooka" }
+      - { value: "grenade", label: "Hand grenades, 4 for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "riflenade", label: "GPG40 / M7 rifle grenades, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "flamethrower", label: "Flamethrower (mod v0.14.0+)" }
+      - { value: "poison", label: "Poison syringe for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "smoke", label: "Choking smoke grenades (mod v0.14.0+)" }
+      - { value: "binoculars", label: "Binocular artillery for every class (mod v0.14.0+)" }
+      - { value: "pliers", label: "Pliers instead of the knife (mod v0.14.0+)" }
+      - { value: "mortar", label: "Mortar (mod v0.14.0+)" }
+      - { value: "mg", label: "Mobile MG42 / Browning (mod v0.14.0+)" }
+      - { value: "venom", label: "Venom rotary gun, once its weapon assets are installed (mod v0.14.0+)" }
+    category: fun
+    description: "Freeze Tag: the loadout (class tools stay, so medics can heal and boost)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
 
 # =============================================================================
 # Cvars that exist but cannot be set from a server.cfg (0.6)
@@ -8870,6 +9367,22 @@ rules:
       - { cvar: vg_mode_oitc_maptime, op: "==", value: 0 }
       - { cvar: vg_mode_oitc_rounds, op: "==", value: 0 }
     message: "vg_mode_oitc_maptime 0 with vg_mode_oitc_rounds 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round limit or vg_mode_oitc_maptime -1"
+  # Freeze Tag (mod v0.25.0) has two map-end limits: the round count and
+  # the win limit (a team with vg_mode_ft_wins round wins ends the map).
+  # Either one is enough, so the rule needs all three conditions; with
+  # the defaults (rounds 9, wins 5) it never fires.
+  - id: vg-mode-ft-maptime-needs-limit
+    kind: conflict
+    severity: warning
+    use_defaults: true
+    description: >-
+      Freeze Tag: maptime 0 without a round limit and without a win limit
+      never ends the map; the mod keeps the map's timelimit instead and warns.
+    when:
+      - { cvar: vg_mode_ft_maptime, op: "==", value: 0 }
+      - { cvar: vg_mode_ft_rounds, op: "==", value: 0 }
+      - { cvar: vg_mode_ft_wins, op: "==", value: 0 }
+    message: "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1"
   # Trickjump has no rounds: maptime 0 there is always the fallback.
   - id: vg-mode-trickjump-maptime-zero
     kind: conflict

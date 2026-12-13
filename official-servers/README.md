@@ -35,7 +35,10 @@ Game modes on `fun` (and `insanity`, which extends it; needs mod
 v0.22.0 or later): players can vote every built-in mode (Hide 'n Seek,
 Gun Game, Zombie, Trickjump, Last Man Standing, 1v1 Duel and **One in
 the Chamber**, `/callvote mode oitc`; knife + one pistol bullet, a hit
-kills, a kill gives the bullet back, three lives per round). One in the
+kills, a kill gives the bullet back, three lives per round) and, with
+mod v0.25.0 or later, **Freeze Tag** (`/callvote mode freezetag`: a
+killed player freezes, team mates thaw him by standing next to him, the
+team that freezes every enemy wins the round; mod defaults). One in the
 Chamber is built into the mod since v0.22.0, so the profile loads no Lua
 script; `vg_vote_modes` lists the allowed modes. No
 mode is forced: without a vote the rotation plays the normal game.

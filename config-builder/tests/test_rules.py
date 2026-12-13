@@ -224,6 +224,8 @@ class TestBundledRules:
             "vg-mode-lms-maptime-needs-limit",
             "vg-mode-duel-maptime-needs-limit",
             "vg-mode-oitc-maptime-needs-limit",
+            # mod v0.25.0 Freeze Tag: round limit OR win limit is enough
+            "vg-mode-ft-maptime-needs-limit",
             "vg-mode-trickjump-maptime-zero",
         ]
 
@@ -277,6 +279,27 @@ class TestBundledRules:
         issues = m.validate({"vg_fun": 1, f"vg_mode_{mode}_maptime": 0,
                              f"vg_mode_{mode}_rounds": 0})
         assert len(issues) == 1 and "default applies" not in issues[0]
+
+    # Mod v0.25.0 Freeze Tag: two map-end limits (rounds and round wins);
+    # the warning needs both at 0, one of them ends the map.
+    def test_freezetag_maptime_needs_rounds_and_wins_zero(self) -> None:
+        # maptime 0 alone: rounds 9 / wins 5 by default, silent.
+        assert m.validate({"vg_fun": 1, "vg_mode_ft_maptime": 0}) == []
+        # rounds 0 with maptime 0: the win limit (default 5) still ends it.
+        assert m.validate({"vg_fun": 1, "vg_mode_ft_maptime": 0,
+                           "vg_mode_ft_rounds": 0}) == []
+        # wins 0 with maptime 0: the round limit (default 9) ends it.
+        assert m.validate({"vg_fun": 1, "vg_mode_ft_maptime": 0,
+                           "vg_mode_ft_wins": 0}) == []
+        # all three written: the warning, without the default note.
+        issues = m.validate({"vg_fun": 1, "vg_mode_ft_maptime": 0,
+                             "vg_mode_ft_rounds": 0, "vg_mode_ft_wins": 0})
+        assert issues == [
+            "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and "
+            "vg_mode_ft_wins 0: the map would never end, so the mod keeps "
+            "the map's timelimit and warns; set a round or win limit or "
+            "vg_mode_ft_maptime -1",
+        ]
 
     def test_use_defaults_needs_one_written_cvar(self) -> None:
         # A cfg that never mentions Hide 'n Seek is not warned about its

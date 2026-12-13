@@ -202,8 +202,12 @@ overrides:
   # rcon change would outlive a restart, same reason as the chaos
   # switches above) and to show what this server offers: the seven
   # built-in modes of mod v0.22.0 (Hide 'n Seek, Gun Game, Zombie,
-  # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber). A new
-  # built-in mode needs a new word here. Players vote with
-  # /callvote mode oitc (admins: !mode oitc). official-insanity
-  # inherits this list.
-  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc"
+  # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber) and
+  # Freeze Tag ("freezetag", mod v0.25.0: killed players freeze, team
+  # mates thaw them; its vg_mode_ft_* settings stay at the mod defaults,
+  # the owner's choices of 2026-12-13). A new built-in mode needs a new
+  # word here. Players vote with /callvote mode oitc (admins: !mode
+  # oitc). official-insanity inherits this list.
+  # NEEDS mod >= v0.25.0 for freezetag: an older mod does not know the
+  # word, so a vote for it is refused (the other modes still work).
+  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc freezetag"

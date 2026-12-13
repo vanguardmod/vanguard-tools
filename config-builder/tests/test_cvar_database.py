@@ -82,7 +82,9 @@ class TestBundledDatabase:
         # edition (covered by the private edition's own overlay test), so
         # the merged edition is byte-identical to the old single file plus
         # vg_banlist. Pinned on purpose: a lost entry must fail loudly.
-        assert len(db) == 674
+        # Mod v0.25.0 Freeze Tag (vg_mode freezetag): its 35 vg_mode_ft_*
+        # cvars, 674 + 35 = 709.
+        assert len(db) == 709
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via

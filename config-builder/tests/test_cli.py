@@ -158,9 +158,10 @@ class TestListCvars:
         # toggle vg_banlist added to the anticheat category at the same
         # time: 685 - 12 + 1 = 674. The private edition lists its 12 back
         # (covered by the private edition's own overlay test).
+        # Mod v0.25.0 Freeze Tag adds its 35 vg_mode_ft_* cvars: 709.
         # each non-empty line starts with the cvar name.
         cvar_lines = [ln for ln in out.splitlines() if ln and not ln.startswith(" ")]
-        assert len(cvar_lines) == 674
+        assert len(cvar_lines) == 709
 
     def test_category_filter(
         self, capsys: pytest.CaptureFixture[str],
@@ -192,7 +193,8 @@ class TestListCvars:
         # test above (historical 685 minus the 12 private anti-cheat
         # cvars moved to the edition overlay plus the public vg_banlist
         # toggle: 685 - 12 + 1 = 674).
-        assert len(data) == 674
+        # Mod v0.25.0 Freeze Tag: + 35 vg_mode_ft_* cvars = 709.
+        assert len(data) == 709
         names = {entry["name"] for entry in data}
         assert "sv_fps" in names
 
