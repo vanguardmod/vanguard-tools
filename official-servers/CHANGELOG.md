@@ -9,6 +9,15 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- Aim down sights on the fun server (needs mod v0.25.0 or later):
+  `official-fun` sets `vg_fun_ads 1` (mod defaults for spread, speed,
+  zoom, time and weapon groups), so the official fun server shows the
+  new fun feature; players aim with `+vg_ads`. `official-insanity`
+  inherits it like the other fun features (its YAML is unchanged); the
+  cup profile has no fun mode and is unchanged. An older mod ignores the
+  unknown cvar. `profile.cfg` of fun and insanity regenerated; README
+  EN + DE.
+
 - `profiles/official-fun.yaml`: comments name the real mod releases
   (trip mine in the engineer's limbo loadout since mod v0.16.0, seeker
   pistol default since mod v0.19.3) instead of "the release after v0.x";

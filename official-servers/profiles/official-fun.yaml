@@ -117,6 +117,18 @@ overrides:
   # Admin fun commands (!slap, !fling, ...) for levels with the
   # permission (only levels 4/5 of the official admin levels file).
   vg_fun_tyranny: 1
+  # Aim down sights (fun feature of mod v0.25.0): players hold +vg_ads
+  # (or toggle it with cg_vgAdsToggle 1) to aim over the sights for less
+  # spread at lower speed and a slight zoom. ON here so the official fun
+  # server shows the new feature; the mod defaults are kept (spread 0.6,
+  # speed 0.6, zoom 1.2, 200 ms, all five weapon groups). Stated
+  # explicitly for the CVAR_ARCHIVE reason below as well. NEEDS mod >=
+  # v0.25.0 (an older mod does not know the cvar and ignores it).
+  # official-insanity inherits it like the other fun features: the
+  # per-map wars mostly use weapons ADS leaves alone (scoped rifles keep
+  # their scope, panzer and knives never aim), a rifle war gets the
+  # sights. The cup profile never sees it (cup has no vg_fun).
+  vg_fun_ads: 1
   # --- chaos switches explicitly OFF (= mod defaults) ----------------
   # vg_fun_* cvars are CVAR_ARCHIVE: an `rcon vg_fun_weaponwar panzer`
   # typed during a map would otherwise survive in the archived server
