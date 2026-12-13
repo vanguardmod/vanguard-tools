@@ -83,6 +83,16 @@ and `not_configurable` entries; it may not redefine anything the public
 base already declares. The merged database is validated by the same
 schema as the base.
 
+<!-- 2026-12-13: the Go port got --edition for CLI parity (help texts,
+     exit codes); the overlay loader itself exists only in Python. -->
+**Go program (0.10.0 and later, the released binaries):** it accepts
+`--edition NAME` in the same places and exports the choice as
+`VGCB_EDITION`, but it does not load overlays yet. It embeds none (the
+private `data/overlays/` directory is not part of its `go:embed`
+globs), so every edition name lists the public base, and
+`VGCB_EXTENSION_DIR` is ignored. Merging an overlay works in the Python
+version (run from source) only.
+
 ## Subcommand overview
 
 | Command | Purpose |

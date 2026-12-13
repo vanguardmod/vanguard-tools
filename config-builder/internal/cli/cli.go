@@ -90,6 +90,21 @@ func Run(args []string, o Options) int {
 	}
 	out, errw := o.Stdout, o.Stderr
 
+	// Edition switch (Python main(): edition = args.edition or "public",
+	// exported as VGCB_EDITION so the GUI and anything loaded later see
+	// the same choice). The Go build embeds no overlay: data/embed.go
+	// globs only cvars.yaml, locale/ and profiles/, and the private
+	// overlays/ directory stays out on purpose. So every NAME loads the
+	// public base here, exactly like Python's public build when no
+	// overlays/<NAME>/ ships ("if this build ships one" in the help).
+	// Loading overlays (bundled, or from VGCB_EXTENSION_DIR) is not
+	// ported to Go yet; the Go loader below always reads the public base.
+	edition := str(ns, "edition")
+	if edition == "" {
+		edition = "public"
+	}
+	_ = os.Setenv("VGCB_EDITION", edition)
+
 	cmd, _ := ns["command"].(string)
 	if cmd == "" {
 		if RunGUI != nil {

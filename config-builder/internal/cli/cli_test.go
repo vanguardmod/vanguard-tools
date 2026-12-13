@@ -5,6 +5,7 @@ package cli
 
 import (
 	"bytes"
+	"os"
 	"strings"
 	"testing"
 )
@@ -52,5 +53,44 @@ func TestPathHelpers(t *testing.T) {
 		if got := pyParent(in); got != want {
 			t.Errorf("parent %q = %q", in, got)
 		}
+	}
+}
+
+// --edition (added 2026-12-13 for parity with the Python CLI) works
+// before and after the subcommand, takes any NAME, and exports the
+// choice as VGCB_EDITION like Python's main(). The Go build embeds no
+// overlay, so every edition lists exactly the public cvars: the output
+// with --edition must equal the output without it.
+func TestEditionFlag(t *testing.T) {
+	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	t.Setenv("VGCB_EDITION", "")
+	run := func(args ...string) (int, string, string) {
+		var out, errw bytes.Buffer
+		rc := Run(args, Options{Stdout: &out, Stderr: &errw})
+		return rc, out.String(), errw.String()
+	}
+	rc, base, _ := run("list-cvars", "--category", "anticheat")
+	if rc != ExitSuccess || base == "" {
+		t.Fatalf("base list-cvars: rc %d out %q", rc, base)
+	}
+	if got := os.Getenv("VGCB_EDITION"); got != "public" {
+		t.Errorf("no --edition: VGCB_EDITION %q, want public", got)
+	}
+	for _, args := range [][]string{
+		{"--edition", "public", "list-cvars", "--category", "anticheat"},
+		{"list-cvars", "--edition", "someprivate", "--category", "anticheat"},
+		{"--edition=other", "list-cvars", "--category", "anticheat"},
+	} {
+		rc, out, errw := run(args...)
+		if rc != ExitSuccess || out != base {
+			t.Errorf("%v: rc %d stderr %q, output differs from the public base", args, rc, errw)
+		}
+	}
+	if got := os.Getenv("VGCB_EDITION"); got != "other" {
+		t.Errorf("VGCB_EDITION %q, want the last --edition (other)", got)
+	}
+	// A missing NAME is an argparse error (exit 2), as in Python.
+	if rc, _, errw := run("list-cvars", "--edition"); rc != ExitValidation || !strings.Contains(errw, "--edition") {
+		t.Errorf("missing NAME: rc %d stderr %q", rc, errw)
 	}
 }

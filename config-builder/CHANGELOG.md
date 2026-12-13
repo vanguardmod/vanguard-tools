@@ -33,6 +33,18 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   ETLegacy 2.86.2. Cup and Practice keep the default box until it is
   tested in cup play. Goldens regenerated. EN + DE.
 
+### Fixed
+
+- **Go CLI: `--edition NAME`.** The Python CLI got `--edition` with the
+  public / private edition split, the Go CLI did not, so every help text
+  differed from the goldens and the Go parity test (`TestCLI`) failed.
+  The Go CLI now has the option on the top-level parser and on every
+  subcommand, like `--lang`, with the same help text (EN + DE), and
+  exports the choice as `VGCB_EDITION`. The Go build embeds no overlay,
+  so every name loads the public base, as in Python's public build;
+  loading overlays (bundled or `VGCB_EXTENSION_DIR`) is not ported to
+  Go yet (docs/CLI_USAGE.md says so). New Go test `TestEditionFlag`.
+
 ### Added
 
 - **`vg_banlist`** (bool, archived, default `1`) in the Anti-Cheat & Dev
