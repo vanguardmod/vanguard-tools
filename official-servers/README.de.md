@@ -331,8 +331,9 @@ erklärt jede Variable ausführlicher.
   Schlüssel nötig). Nur für Admins und für den Server-Besitzer
   unsichtbar: `ETL_ARCH` = `auto`, `PROFILE_REPO` =
   `vanguardmod/vanguard-tools`, `PROFILE_REF` = `main`.
-- **FastDL**: `FASTDL_URL` = `https://dl.vanguardmod.com` bei allen drei
-  Servern (ab Egg v1.1.0; siehe [FastDL](#fastdl-schnelle-downloads)).
+- **FastDL**: `FASTDL_URL` = `http://dl.vanguardmod.com` bei allen drei
+  Servern (ab Egg v1.1.0; bewusst normales http, siehe
+  [FastDL](#fastdl-schnelle-downloads)).
 - **Auto-Update**: `AUTO_UPDATE` = `1` (Standard, ab Egg v1.1.0). Jeder
   Neustart installiert dann ein neueres VanguardMod-Release (mit
   Prüfsummen-Kontrolle; die ersetzten Dateien bleiben in `.vg-previous/`)
@@ -509,18 +510,30 @@ andere Hoster dürfen das Wort nicht verwenden (siehe README des Eggs).
 Spieler, denen ein pk3 fehlt (eine neue VanguardMod-Version, eine eigene
 Map), würden es sonst über UDP mit ein paar hundert KB/s vom Gameserver
 laden. Mit FastDL leitet der Server sie zu einem Webspace um, und sie
-laden über HTTPS mit voller Geschwindigkeit. Die offiziellen Server
-nutzen **`https://dl.vanguardmod.com`** (bei allen drei dieselbe URL).
+laden über HTTP mit voller Geschwindigkeit. Die offiziellen Server
+nutzen **`http://dl.vanguardmod.com`** (bei allen drei dieselbe URL).
+
+Warum normales **http**: ET-2.60b-Clients bringen libcurl 7.12.2 ohne SSL
+mit und folgen keinen Weiterleitungen. Bei einer `https://`-URL oder einer
+`http://`-URL, die auf https weiterleitet, bekommt ein 2.60b-Spieler
+`wwwdl fail` und fällt auf den langsamen UDP-Download zurück (mit
+`sv_wwwDlDisconnected 1` endet der Download stattdessen mit einer
+Fehlermeldung). ETLegacy-Clients können beides, http funktioniert also
+für alle. `dl.vanguardmod.com` beantwortet normales http mit der Datei
+(ohne Weiterleitung); das muss so bleiben. Ab Egg v1.3.4 bekommt das Spiel
+die `http://`-Form, auch wenn in `FASTDL_URL` `https://` steht, und das
+Egg warnt, wenn die http-URL weiterleitet; ältere Eggs reichen die URL
+unverändert weiter.
 
 Aufbau des Webspace (ETLegacy fragt nach `<URL>/<Ordner>/<Datei>`, genau
 so geschrieben wie die Datei auf dem Gameserver heißt; Groß-/Kleinschreibung
 zählt):
 
 ```
-https://dl.vanguardmod.com/vanguard/vanguard_v<version>.pk3   die Mod (lädt der Release-Workflow von vanguard hoch;
+http://dl.vanguardmod.com/vanguard/vanguard_v<version>.pk3    die Mod (lädt der Release-Workflow von vanguard hoch;
                                                               seit v0.15.1 mit Nullen aufgefüllt: vanguard_v000.015.001.pk3)
-https://dl.vanguardmod.com/etmain/<map>.pk3                   eigene Maps (lädt der Owner hoch)
-https://dl.vanguardmod.com/etmain/maps.txt                    sha256-Manifest der eigenen Maps
+http://dl.vanguardmod.com/etmain/<map>.pk3                    eigene Maps (lädt der Owner hoch)
+http://dl.vanguardmod.com/etmain/maps.txt                     sha256-Manifest der eigenen Maps
 ```
 
 Das Mod-pk3 jedes veröffentlichten VanguardMod-Releases wird automatisch
@@ -538,7 +551,8 @@ Datei auf dem Webspace und die auf dem Gameserver identisch sein.
 ### Panel-Server
 
 Ab Egg v1.1.0: bei jedem der drei Server **`FASTDL_URL`** (FastDL URL)
-auf `https://dl.vanguardmod.com` setzen. Bei jedem Start schreibt das Egg
+auf `http://dl.vanguardmod.com` setzen (http, siehe oben; ein Egg vor
+v1.3.4 reicht eine https-URL unverändert an das Spiel weiter). Bei jedem Start schreibt das Egg
 dann die vier Cvars unten und kopiert jede in `maps.txt` gelistete Map,
 die fehlt oder sich geändert hat, nach `etmain/` (sha256-geprüft).
 FastDL-Probleme erzeugen nur `WARNING: FastDL: …`; der Server startet
@@ -554,9 +568,12 @@ In die `vanguard/local.cfg` jeder Instanz:
 // FastDL: send clients to the web space for missing pk3s
 set sv_allowDownload "1"
 set sv_wwwDownload "1"
-set sv_wwwBaseURL "https://dl.vanguardmod.com"
+set sv_wwwBaseURL "http://dl.vanguardmod.com"
 set sv_wwwDlDisconnected "1"
 ```
+
+`sv_wwwBaseURL` ist bewusst normales `http://` (ET-2.60b-Clients: kein
+TLS, keine Weiterleitungen, siehe oben).
 
 Warum diese Werte: `sv_allowDownload 1` ist Pflicht, sonst lehnt
 ETLegacy jeden Download ab, bevor es den Rest ansieht; `sv_wwwBaseURL`
@@ -582,6 +599,7 @@ Prüfsumme, unsicheren Namen, Original-Paks und Mod-pk3s werden
 
 ```bash
 # als der Benutzer, dem /opt/etlegacy gehört (systemd User=), danach die Instanzen neu starten
+# (https geht hier: das ist curl, nicht der Spiel-Client)
 URL=https://dl.vanguardmod.com
 cd /opt/etlegacy/etmain || exit 1
 curl -fsSL "$URL/etmain/maps.txt" -o maps.txt.new &&
