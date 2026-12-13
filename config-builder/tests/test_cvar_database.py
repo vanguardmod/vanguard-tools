@@ -79,12 +79,13 @@ class TestBundledDatabase:
         # the one public ban-list toggle vg_banlist that was added to the
         # anticheat category at the same time: 685 - 12 + 1 = 674.
         # Mod v0.25.0 adds two fun cvars (vg_fun_nocharge_firesupport,
-        # vg_fun_drop_self_grace): 676.
+        # vg_fun_drop_self_grace): 676, and the six aim-down-sights cvars
+        # (vg_fun_ads, _spread, _speed, _zoom, _time, _weapons): 682.
         # The private add-on adds its 12 cvars back for the private
         # edition (covered by the private edition's own overlay test), so
         # the merged edition is byte-identical to the old single file plus
         # vg_banlist. Pinned on purpose: a lost entry must fail loudly.
-        assert len(db) == 676
+        assert len(db) == 682
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via
@@ -123,6 +124,35 @@ class TestBundledDatabase:
         for name, value in expected.items():
             assert db[name].default == value, name
             assert db[name].category == "fun", name
+
+    def test_ads_cvars_match_the_mod_table(self) -> None:
+        # Mod v0.25.0 aim down sights: type, default and range of each
+        # cvar copied from the mod's one settings table
+        # (src/game/bg_vg_ads.c s_vg_ads_defs), all archived. Pinned so a
+        # typo in cvars.yaml cannot let the validator accept what the mod
+        # silently clamps (or reject what it accepts).
+        db = load_cvar_database(default_database_path())
+        expected = {
+            "vg_fun_ads":         ("bool",  0,   None),
+            "vg_fun_ads_spread":  ("float", 0.6, (0.1, 1.0)),
+            "vg_fun_ads_speed":   ("float", 0.6, (0.2, 1.0)),
+            "vg_fun_ads_zoom":    ("float", 1.2, (1.0, 2.0)),
+            "vg_fun_ads_time":    ("int",   200, (0, 1000)),
+        }
+        for name, (typ, default, rng) in expected.items():
+            cvar = db[name]
+            assert (cvar.type, cvar.default, cvar.archive, cvar.category) == (typ, default, True, "fun"), name
+            if rng is not None:
+                assert tuple(cvar.range) == rng, name
+        weapons = db["vg_fun_ads_weapons"]
+        # Bitmask of the five VG_ADS_GRP_* groups (1 pistols, 2 SMGs,
+        # 4 rifles, 8 FG42, 16 carried MG); default = all of them.
+        assert weapons.type == "bitmask"
+        assert [f.value for f in weapons.flags] == [1, 2, 4, 8, 16]
+        assert weapons.mask == 31 and weapons.default == 31 and weapons.archive
+        # The mod clamps 0 up to 1 (pistols only): the zero label must say
+        # that, not "none".
+        assert weapons.zero_label is not None and "pistols only" in weapons.zero_label
 
     def test_bundled_categories_are_ordered(self) -> None:
         db = load_cvar_database(default_database_path())

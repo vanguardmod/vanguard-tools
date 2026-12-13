@@ -3473,6 +3473,114 @@ cvars:
       - { cvar: vg_fun, value: 1 }
       - { cvar: vg_fun_slide, value: 1 }
 
+  # Mod v0.25.0 fun mode: aim down sights (iron sights). Why these
+  # entries: the builder must offer and range-check the six new cvars
+  # like the other fun cvars. All six come from ONE table in the mod
+  # (src/game/bg_vg_ads.c s_vg_ads_defs: name, default, min, max),
+  # registered CVAR_ARCHIVE through the fun registry and clamped there,
+  # so the ranges below are copied from that table and the validator
+  # flags what the mod would silently clamp. Only read while vg_fun is 1
+  # (a cup server always plays stock), settable per map (.vgfun /
+  # worldspawn) like every fun setting. The toggle defaults to 0 (fun
+  # features are opt-in); the five tunables only matter while it is on,
+  # hence the two-level `requires` like air control above. Players aim
+  # with the bind +vg_ads (hold; the client cvar cg_vgAdsToggle 1 makes
+  # it a toggle). The mod also switches ADS off while the Trickjump mode
+  # runs (it changes movement speed, records stay comparable) -- nothing
+  # to model here, the mode decides at run time.
+  vg_fun_ads:
+    type: bool
+    default: 0
+    category: fun
+    description: "Aim down sights: players can aim down the sights of their weapon (bind +vg_ads; hold, or toggle with cg_vgAdsToggle 1) for less spread at reduced speed and a slight zoom"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Server-side: the bullet spread is multiplied by this at full aim
+  # (scaled in between while the sights come up).
+  vg_fun_ads_spread:
+    type: float
+    default: 0.6
+    range: [0.1, 1.0]
+    category: fun
+    description: "Aim down sights: bullet spread multiplier at full aim (1.0 = no accuracy bonus)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # Minimum 0.2 in the mod: a server cannot root aiming players to the
+  # spot by accident.
+  vg_fun_ads_speed:
+    type: float
+    default: 0.6
+    range: [0.2, 1.0]
+    category: fun
+    description: "Aim down sights: movement speed multiplier at full aim (no sprinting while aiming)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # Maximum 2.0 in the mod: ADS must not turn every gun into a scope.
+  vg_fun_ads_zoom:
+    type: float
+    default: 1.2
+    range: [1.0, 2.0]
+    category: fun
+    description: "Aim down sights: view zoom factor at full aim (1.0 = no zoom)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  vg_fun_ads_time:
+    type: int
+    default: 200
+    range: [0, 1000]
+    category: fun
+    description: "Aim down sights: ms to raise the sights fully, and the same to lower them (0 = instant)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # The groups are VG_ADS_GRP_* in the mod (src/game/bg_vg_ads.h). The mod
+  # clamps the value to 1..31, so 0 (no box ticked) is raised to 1 =
+  # pistols only; zero_label says so instead of suggesting "none". Never
+  # aimable, whatever the mask: akimbo pistols, scoped rifles (they keep
+  # their scope), set-up / mounted MGs, mortar, Panzerfaust / Bazooka,
+  # flamethrower, knives, grenades, tools.
+  vg_fun_ads_weapons:
+    type: bitmask
+    default: 31
+    flags:
+      - { value: 1, label: "Pistols (Luger, Colt, silenced; not akimbo)" }
+      - { value: 2, label: "SMGs (MP40, Thompson, Sten, MP34)" }
+      - { value: 4, label: "Rifles without scope (Kar98, Carbine, Garand, K43)" }
+      - { value: 8, label: "FG42 without scope" }
+      - { value: 16, label: "Carried MG42 / Browning (not set up)" }
+    zero_label: "pistols only (the mod raises 0 to 1)"
+    category: fun
+    description: "Aim down sights: weapon groups that can aim (never: akimbo pistols, scoped rifles, set-up MGs, mortar, rocket launchers, flamethrower, knives, grenades, tools)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
   vg_fun_fastreload_multiplier:
     type: float
     default: 1.0

@@ -48,7 +48,27 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   a `/vg_drop` grenade or clip cannot take it back just by touching it
   (`+activate` always works). It was already a mod cvar but missing
   here. EN + DE.
-- Public cvar count 674 -> 676.
+- **Aim down sights** (fun feature of mod v0.25.0; all archived, Fun
+  category, ranges and defaults from the mod's settings table, settable
+  per map like every fun cvar):
+  - **`vg_fun_ads`** (bool, default `0`, needs `vg_fun 1`): players can
+    aim down the sights of their weapon (bind `+vg_ads`; hold, or toggle
+    with the client cvar `cg_vgAdsToggle 1`) for less spread at reduced
+    speed and a slight zoom.
+  - The tunables need `vg_fun 1` and `vg_fun_ads 1`:
+    **`vg_fun_ads_spread`** (float, `0.6`, `0.1`..`1.0`: bullet spread
+    multiplier at full aim), **`vg_fun_ads_speed`** (float, `0.6`,
+    `0.2`..`1.0`: movement speed multiplier at full aim, no sprinting
+    while aiming), **`vg_fun_ads_zoom`** (float, `1.2`, `1.0`..`2.0`:
+    view zoom at full aim), **`vg_fun_ads_time`** (int, `200` ms,
+    `0`..`1000`: time to raise and to lower the sights, `0` = instant),
+    **`vg_fun_ads_weapons`** (bitmask, `31`: 1 pistols, 2 SMGs, 4 rifles
+    without scope, 8 FG42 without scope, 16 carried MG42 / Browning; the
+    mod raises `0` to `1` = pistols only, which the zero label says).
+  - EN + DE. New tests pin the entries to the mod's table and the
+    two-level `requires`.
+- Public cvar count 674 -> 682 (676 with the two cvars above, plus the
+  six aim-down-sights cvars).
 
 ### Fixed
 

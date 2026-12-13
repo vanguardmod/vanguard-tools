@@ -18224,6 +18224,509 @@
    }
   ],
   [
+   "vg_fun_ads",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: players can aim down the sights of their weapon (bind +vg_ads; hold, or toggle with cg_vgAdsToggle 1) for less spread at reduced speed and a slight zoom"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_fun_ads_spread",
+   {
+    "dict": {
+     "type": {
+      "str": "float"
+     },
+     "default": {
+      "float": "0.6"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: bullet spread multiplier at full aim (1.0 = no accuracy bonus)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_ads"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "float": "0.1"
+      },
+      {
+       "float": "1.0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_ads_speed",
+   {
+    "dict": {
+     "type": {
+      "str": "float"
+     },
+     "default": {
+      "float": "0.6"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: movement speed multiplier at full aim (no sprinting while aiming)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_ads"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "float": "0.2"
+      },
+      {
+       "float": "1.0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_ads_zoom",
+   {
+    "dict": {
+     "type": {
+      "str": "float"
+     },
+     "default": {
+      "float": "1.2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: view zoom factor at full aim (1.0 = no zoom)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_ads"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "float": "1.0"
+      },
+      {
+       "float": "2.0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_ads_time",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "200"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: ms to raise the sights fully, and the same to lower them (0 = instant)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_ads"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "1000"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_fun_ads_weapons",
+   {
+    "dict": {
+     "type": {
+      "str": "bitmask"
+     },
+     "default": {
+      "int": "31"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Aim down sights: weapon groups that can aim (never: akimbo pistols, scoped rifles, set-up MGs, mortar, rocket launchers, flamethrower, knives, grenades, tools)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      },
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun_ads"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": [
+      {
+       "dict": {
+        "value": {
+         "int": "1"
+        },
+        "label": {
+         "str": "Pistols (Luger, Colt, silenced; not akimbo)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "int": "2"
+        },
+        "label": {
+         "str": "SMGs (MP40, Thompson, Sten, MP34)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "int": "4"
+        },
+        "label": {
+         "str": "Rifles without scope (Kar98, Carbine, Garand, K43)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "int": "8"
+        },
+        "label": {
+         "str": "FG42 without scope"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "int": "16"
+        },
+        "label": {
+         "str": "Carried MG42 / Browning (not set up)"
+        }
+       }
+      }
+     ],
+     "zero_label": {
+      "str": "pistols only (the mod raises 0 to 1)"
+     },
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "31"
+      }
+     ]
+    }
+   }
+  ],
+  [
    "vg_fun_fastreload_multiplier",
    {
     "dict": {
@@ -47894,6 +48397,18 @@
   "Crouch slide: ground friction during a slide as a fraction of the normal friction (lower = longer slide)": "Rutschen: Bodenreibung beim Rutschen als Anteil der normalen Reibung (niedriger = längeres Rutschen)",
   "Crouch slide: wait in ms after a slide before the next one can start": "Rutschen: Wartezeit in ms nach dem Rutschen, bevor erneut gerutscht werden kann",
   "Crouch slide: minimum speed (units per second) needed to start a slide": "Rutschen: Mindestgeschwindigkeit (Einheiten pro Sekunde), um eine Rutschpartie zu starten",
+  "Aim down sights: players can aim down the sights of their weapon (bind +vg_ads; hold, or toggle with cg_vgAdsToggle 1) for less spread at reduced speed and a slight zoom": "Zielen (ADS): Spieler können über Kimme und Korn ihrer Waffe zielen (Bind +vg_ads; gedrückt halten, oder umschalten mit cg_vgAdsToggle 1) für weniger Streuung bei geringerem Tempo und leichtem Zoom",
+  "Aim down sights: bullet spread multiplier at full aim (1.0 = no accuracy bonus)": "Zielen (ADS): Multiplikator für die Kugelstreuung bei vollem Zielen (1.0 = kein Genauigkeitsbonus)",
+  "Aim down sights: movement speed multiplier at full aim (no sprinting while aiming)": "Zielen (ADS): Multiplikator für das Lauftempo bei vollem Zielen (beim Zielen kein Sprint)",
+  "Aim down sights: view zoom factor at full aim (1.0 = no zoom)": "Zielen (ADS): Zoomfaktor der Sicht bei vollem Zielen (1.0 = kein Zoom)",
+  "Aim down sights: ms to raise the sights fully, and the same to lower them (0 = instant)": "Zielen (ADS): ms, bis die Waffe ganz im Anschlag ist, und ebenso lange zum Absetzen (0 = sofort)",
+  "Aim down sights: weapon groups that can aim (never: akimbo pistols, scoped rifles, set-up MGs, mortar, rocket launchers, flamethrower, knives, grenades, tools)": "Zielen (ADS): Waffengruppen, mit denen man zielen kann (nie: Akimbo-Pistolen, Gewehre mit Zielfernrohr, aufgebaute MGs, Mörser, Raketenwerfer, Flammenwerfer, Messer, Granaten, Werkzeuge)",
+  "Pistols (Luger, Colt, silenced; not akimbo)": "Pistolen (Luger, Colt, mit Schalldämpfer; nicht Akimbo)",
+  "SMGs (MP40, Thompson, Sten, MP34)": "MPs (MP40, Thompson, Sten, MP34)",
+  "Rifles without scope (Kar98, Carbine, Garand, K43)": "Gewehre ohne Zielfernrohr (Kar98, Carbine, Garand, K43)",
+  "FG42 without scope": "FG42 ohne Zielfernrohr",
+  "Carried MG42 / Browning (not set up)": "Getragenes MG42 / Browning (nicht aufgebaut)",
+  "pistols only (the mod raises 0 to 1)": "nur Pistolen (die Mod hebt 0 auf 1 an)",
   "Vertical velocity of the second jump (engine jump = 270)": "Vertikale Geschwindigkeit des zweiten Sprungs (Engine-Sprung = 270)",
   "Classes allowed to double-jump (0 = all classes)": "Klassen, die doppelt springen dürfen (0 = alle Klassen)",
   "Soldier": "Soldier",

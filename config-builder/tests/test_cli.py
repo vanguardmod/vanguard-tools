@@ -157,12 +157,13 @@ class TestListCvars:
         # split (owner decision 2026-12-10) plus the one public ban-list
         # toggle vg_banlist added to the anticheat category at the same
         # time: 685 - 12 + 1 = 674. Mod v0.25.0 adds two fun cvars,
-        # vg_fun_nocharge_firesupport and vg_fun_drop_self_grace: 676.
+        # vg_fun_nocharge_firesupport and vg_fun_drop_self_grace: 676,
+        # and the six aim-down-sights cvars (vg_fun_ads*): 682.
         # The private edition lists its 12 back (covered by the private
         # edition's own overlay test).
         # each non-empty line starts with the cvar name.
         cvar_lines = [ln for ln in out.splitlines() if ln and not ln.startswith(" ")]
-        assert len(cvar_lines) == 676
+        assert len(cvar_lines) == 682
 
     def test_category_filter(
         self, capsys: pytest.CaptureFixture[str],
@@ -194,8 +195,9 @@ class TestListCvars:
         # test above (historical 685 minus the 12 private anti-cheat
         # cvars moved to the edition overlay plus the public vg_banlist
         # toggle: 685 - 12 + 1 = 674; mod v0.25.0 adds
-        # vg_fun_nocharge_firesupport and vg_fun_drop_self_grace: 676).
-        assert len(data) == 676
+        # vg_fun_nocharge_firesupport and vg_fun_drop_self_grace: 676;
+        # plus the six aim-down-sights cvars vg_fun_ads*: 682).
+        assert len(data) == 682
         names = {entry["name"] for entry in data}
         assert "sv_fps" in names
 
