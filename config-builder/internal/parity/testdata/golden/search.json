@@ -487,6 +487,7 @@
    "vg_mode_bp_pickupms",
    "vg_mode_bp_killdrop",
    "vg_mode_bp_killdropprot",
+   "vg_mode_bp_killdropmode",
    "vg_mode_bp_droplife",
    "vg_mode_bp_dropmax",
    "vg_mode_bp_carrytimeout",
@@ -780,6 +781,7 @@
    "vg_mode_bp_powertime",
    "vg_mode_bp_killdrop",
    "vg_mode_bp_killdropprot",
+   "vg_mode_bp_killdropmode",
    "vg_mode_bp_weapon",
    "vg_mode_bp_xp_sabotage",
    "vg_mode_bp_markers"

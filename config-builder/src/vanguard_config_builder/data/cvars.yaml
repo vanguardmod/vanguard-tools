@@ -9602,6 +9602,25 @@ cvars:
     requires:
       - { cvar: vg_fun, value: 1 }
 
+  # Which kills drop (balance pass, mod v0.25.0-dev6): _killdrop stays
+  # the amount, _killdropprot the spawn guard in modes 1 and 2. Catch-up
+  # is the default because with every kill dropping the races ended in
+  # 3-6 minutes and the Foundry hardly mattered.
+  vg_mode_bp_killdropmode:
+    type: enum
+    default: "2"
+    options:
+      - { value: "2", label: "Catch-up: only kills of players whose team leads in stages" }
+      - { value: "1", label: "Every enemy kill" }
+      - { value: "0", label: "No kill drops" }
+    category: fun
+    description: "Blueprint: which kills drop salvage at the body"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
   vg_mode_bp_droplife:
     type: int
     default: 30

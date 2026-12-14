@@ -85,8 +85,9 @@ class TestBundledDatabase:
         # Mod v0.25.0 Freeze Tag (vg_mode freezetag): its 35 vg_mode_ft_*
         # cvars, 674 + 35 = 709.
         # Mod v0.25.0 Blueprint (vg_mode blueprint): its 64 vg_mode_bp_*
-        # cvars, 709 + 64 = 773.
-        assert len(db) == 773
+        # cvars, 709 + 64 = 773; plus vg_mode_bp_killdropmode (mod
+        # v0.25.0-dev6 balance pass) = 774.
+        assert len(db) == 774
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via

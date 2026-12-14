@@ -29,15 +29,16 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   Goldens regenerated. EN + DE.
 - **Blueprint (mod v0.25.0).** The game mode `blueprint` in the
   `vg_mode` choices (label "(mod v0.25.0+)") and in the `vg_vote_modes`
-  example, plus its 64 server cvars `vg_mode_bp_*` in the Fun tab: races,
+  example, plus its 65 server cvars `vg_mode_bp_*` in the Fun tab: races,
   win limit, race clock, overtime, countdown, banner, minimum players,
   map time (default 0: the race has its own clock), maps without a
   layout; respawn delay, base spawns and their radius; stages, costs,
   build times, stacking, cap, charge cost, decay; power-on arm time,
   countdown (default 30 s) and cost; satchel and dynamite sabotage (both
   on), knockdown, shield, floor, margin; Foundry tick, stock, capture
-  time and decay, contest pause; carry limit, pickup rate, kill drop and
-  its spawn protection, pile life and cap, carry timeout and speed;
+  time and decay, contest pause; carry limit, pickup rate, kill drop, its
+  spawn protection and which kills drop (`vg_mode_bp_killdropmode`:
+  catch-up by default, every kill, or none), pile life and cap, carry timeout and speed;
   catch-up and its cap; field ops supply boost, time and cap; default
   zone sizes; loadout, mines, strikes, race cleanup; XP for building,
   hauling, sabotage, capture, carrier saves and wins; markers, carrier
@@ -47,7 +48,7 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   game with `/vg_bp_place`). A new rule warns about
   `vg_mode_bp_maptime 0` without a race or win limit; since maptime 0 is
   the default, `vg_mode_bp_rounds 0` alone already triggers it (with the
-  "default applies" note). Pinned counts 709 -> 773. Goldens
+  "default applies" note). Pinned counts 709 -> 774. Goldens
   regenerated. EN + DE.
 
 ### Changed

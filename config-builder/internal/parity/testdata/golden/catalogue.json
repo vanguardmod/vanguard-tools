@@ -50885,6 +50885,107 @@
    }
   ],
   [
+   "vg_mode_bp_killdropmode",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: which kills drop salvage at the body"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "2"
+        },
+        "label": {
+         "str": "Catch-up: only kills of players whose team leads in stages"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Every enemy kill"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "No kill drops"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "2"
+      },
+      {
+       "str": "1"
+      },
+      {
+       "str": "0"
+      }
+     ]
+    }
+   }
+  ],
+  [
    "vg_mode_bp_droplife",
    {
     "dict": {
@@ -55768,6 +55869,10 @@
   "Blueprint: milliseconds between two salvage a player takes from the Foundry": "Blueprint: Millisekunden zwischen zwei Schrott, die ein Spieler an der Foundry nimmt",
   "Blueprint: extra salvage an enemy kill drops at the body (0 = off)": "Blueprint: zusätzlicher Schrott, den ein Abschuss am Körper fallen lässt (0 = aus)",
   "Blueprint: no kill drop from a victim who was alive for less than these seconds (no spawn farming)": "Blueprint: kein Abschuss-Schrott von einem Opfer, das kürzer als so viele Sekunden lebte (kein Spawn-Farmen)",
+  "Blueprint: which kills drop salvage at the body": "Blueprint: welche Abschüsse am Körper Schrott fallen lassen",
+  "Catch-up: only kills of players whose team leads in stages": "Aufholen: nur Abschüsse von Spielern, deren Team in Stufen führt",
+  "Every enemy kill": "Jeder gegnerische Abschuss",
+  "No kill drops": "Kein Abschuss-Schrott",
   "Blueprint: seconds a salvage pile lies on the ground": "Blueprint: Sekunden, die ein Schrotthaufen am Boden liegt",
   "Blueprint: most salvage piles on the map (the oldest goes first)": "Blueprint: Höchstzahl Schrotthaufen auf der Map (der älteste verschwindet zuerst)",
   "Blueprint: seconds a player may carry salvage without delivering it before it drops (0 = never)": "Blueprint: Sekunden, die ein Spieler Schrott tragen darf, ohne ihn abzuliefern, bevor er fällt (0 = nie)",
