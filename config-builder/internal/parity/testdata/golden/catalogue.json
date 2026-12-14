@@ -37632,6 +37632,16 @@
          "str": "Freeze Tag (killed players freeze, team mates thaw them, mod v0.25.0+)"
         }
        }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "blueprint"
+        },
+        "label": {
+         "str": "Blueprint (race to build a structure from Foundry salvage, mod v0.25.0+)"
+        }
+       }
       }
      ],
      "requires": [
@@ -37690,6 +37700,9 @@
       },
       {
        "str": "freezetag"
+      },
+      {
+       "str": "blueprint"
       }
      ]
     }
@@ -37769,7 +37782,7 @@
       "str": "voting"
      },
      "description": {
-      "str": "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag); empty or * = every mode, none can always be voted"
+      "str": "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag blueprint); empty or * = every mode, none can always be voted"
      },
      "archive": {
       "bool": true
@@ -48271,6 +48284,4495 @@
      ]
     }
    }
+  ],
+  [
+   "vg_mode_bp_rounds",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: races per map (0 = until the map clock or the win limit)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "20"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_wins",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: a team with this many race wins ends the map early (0 = off)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "20"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_roundtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1200"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: race clock in seconds; at its end more stages win, then more salvage, then the longer Foundry hold"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "60"
+      },
+      {
+       "int": "7200"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_overtime",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: a power-up countdown that still runs at the clock end may finish (overtime)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_preptime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "15"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds of countdown before each race (nobody can be hurt)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "3"
+      },
+      {
+       "int": "120"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_endtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds of the winner banner and the victory camera after each race"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "3"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_minplayers",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: players on Axis and Allies needed to start a race, at least one per team (bots count)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "2"
+      },
+      {
+       "int": "64"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_maptime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: map time in minutes (0 = the races end the map, the default; -1 = the map's timelimit; N = the map ends N minutes after the mode started)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "-1"
+      },
+      {
+       "int": "1440"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_nosites",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: a map without a Blueprint layout (Foundry and build sites)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Play the normal game (admins can place a layout with /vg_bp_place)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Wait (nothing happens until a layout exists)"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "1"
+      },
+      {
+       "str": "0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_respawn",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds until a downed player respawns unless a medic revives him first (-1 = the map's reinforcement waves, 0 = at once)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "-1"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_spawns",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: everybody spawns at the team base, never at a forward flag in the middle of the map"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_spawnradius",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "800"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: the map's spawn points within this many units of the layout's base form the team's spawn pool"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "100"
+      },
+      {
+       "int": "4000"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_stages",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: stages of the structure, the last one is the power-on (5 = Frame, Walls, Power coupling, Antenna, Power-on)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "2"
+      },
+      {
+       "int": "8"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_cost",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: salvage the first stage costs"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "50"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_coststep",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: extra salvage for every further stage"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "20"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_buildtime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds one engineer needs for the first stage"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "120"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_buildstep",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: extra build seconds for every further stage"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_buildstack",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "50"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: extra build speed in percent for every additional engineer"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "200"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_buildmax",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: most engineers that count at once"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "8"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_chargecost",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "50"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: percent of the engineer's charge bar one whole stage costs (shared between the builders)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "200"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_builddecay",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: percent of a stage's progress lost per second while nobody builds (0 = progress is kept)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_powerbuild",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds an engineer needs to arm the power-on"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_powertime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "30"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds of the power-up countdown that must survive to win (0 = arming the power-on wins at once)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "180"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_powercost",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: salvage the power-on costs"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "50"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_satchel",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: an enemy satchel that explodes in a build site sabotages it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_dynamite",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: enemy dynamite that explodes in a build site sabotages it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_knockdown",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: stages one sabotage takes away"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "3"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_sabotagecd",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "30"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds a build site is shielded after a sabotage (no further sabotage)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "300"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_sabotagefloor",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: stages that can never be sabotaged"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "7"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_sabotagemargin",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "32"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: extra units around a build site in which an explosion still counts"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "256"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_tick",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds per salvage the Foundry makes while a team owns it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "120"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_stockmax",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "6"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: most salvage waiting at the Foundry (production stops at the cap)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "50"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_capturetime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "6"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds to capture a neutral Foundry (twice that to flip an enemy one); more players do not capture faster"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "60"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_capturedecay",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: percent per second the capture meter drifts back to the owner while nobody is inside"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_contestpause",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: no production while an enemy of the owner stands in the Foundry"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_carry",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: most salvage one player carries"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "10"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_pickupms",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "750"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: milliseconds between two salvage a player takes from the Foundry"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "100"
+      },
+      {
+       "int": "5000"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_killdrop",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: extra salvage an enemy kill drops at the body (0 = off)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "5"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_killdropprot",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: no kill drop from a victim who was alive for less than these seconds (no spawn farming)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "30"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_droplife",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "30"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds a salvage pile lies on the ground"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "5"
+      },
+      {
+       "int": "300"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_dropmax",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "24"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: most salvage piles on the map (the oldest goes first)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "1"
+      },
+      {
+       "int": "64"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_carrytimeout",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "120"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds a player may carry salvage without delivering it before it drops (0 = never)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "600"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_carryspeed",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "100"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: move speed of a carrier in percent"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "50"
+      },
+      {
+       "int": "150"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_catchup",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "25"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: percent faster Foundry production for every stage its owner is behind (0 = off)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_catchupmax",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "75"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: cap of the catch-up bonus in percent"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "300"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_supplyboost",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "50"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: percent faster building while a build site is supplied (field ops ammo packs)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "300"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_supplytime",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "15"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: seconds of supply one ammo pack thrown into the own build site adds (0 = supply off)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "120"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_supplycap",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "45"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: most seconds of supply a build site can hold"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "300"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_siteradius",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "192"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: radius in units of a build site placed with /vg_bp_place without a radius"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "64"
+      },
+      {
+       "int": "1024"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_foundryradius",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "320"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: radius in units of a Foundry placed with /vg_bp_place without a radius"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "64"
+      },
+      {
+       "int": "2048"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_zoneheight",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "192"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: height in units of the build site and Foundry zones above their floor"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "64"
+      },
+      {
+       "int": "1024"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_weapon",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "class"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: the loadout (the class tools pliers, dynamite, satchel, ammo and health packs are always added)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "class"
+        },
+        "label": {
+         "str": "Normal class weapons (a running weapon war included)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "knife"
+        },
+        "label": {
+         "str": "Knife only"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "pistol"
+        },
+        "label": {
+         "str": "Luger / Colt (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "smg"
+        },
+        "label": {
+         "str": "MP40 / Thompson (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "rifle"
+        },
+        "label": {
+         "str": "Kar98 / M1 Carbine (no rifle grenades)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "sniper"
+        },
+        "label": {
+         "str": "Scoped K43 / Garand"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "panzer"
+        },
+        "label": {
+         "str": "Panzerfaust / Bazooka"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "grenade"
+        },
+        "label": {
+         "str": "Hand grenades, 4 for every class, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "riflenade"
+        },
+        "label": {
+         "str": "GPG40 / M7 rifle grenades, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "flamethrower"
+        },
+        "label": {
+         "str": "Flamethrower (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "poison"
+        },
+        "label": {
+         "str": "Poison syringe for every class, +1 every 5 s (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "smoke"
+        },
+        "label": {
+         "str": "Choking smoke grenades (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "binoculars"
+        },
+        "label": {
+         "str": "Binocular artillery for every class (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "pliers"
+        },
+        "label": {
+         "str": "Pliers instead of the knife (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "mortar"
+        },
+        "label": {
+         "str": "Mortar (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "mg"
+        },
+        "label": {
+         "str": "Mobile MG42 / Browning (mod v0.14.0+)"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "venom"
+        },
+        "label": {
+         "str": "Venom rotary gun, once its weapon assets are installed (mod v0.14.0+)"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "class"
+      },
+      {
+       "str": "knife"
+      },
+      {
+       "str": "pistol"
+      },
+      {
+       "str": "smg"
+      },
+      {
+       "str": "rifle"
+      },
+      {
+       "str": "sniper"
+      },
+      {
+       "str": "panzer"
+      },
+      {
+       "str": "grenade"
+      },
+      {
+       "str": "riflenade"
+      },
+      {
+       "str": "flamethrower"
+      },
+      {
+       "str": "poison"
+      },
+      {
+       "str": "smoke"
+      },
+      {
+       "str": "binoculars"
+      },
+      {
+       "str": "pliers"
+      },
+      {
+       "str": "mortar"
+      },
+      {
+       "str": "mg"
+      },
+      {
+       "str": "venom"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_mines",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: engineers keep their landmines (ET's own build-site defence)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_airstrikes",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: air strikes and artillery are allowed"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_cleanup",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: remove landmines, dynamite, satchels, smoke and pending strikes at every race start"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_build",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: construction XP per completed stage for every engineer who built at least 20 % of it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_haul",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: battle-sense XP per delivered salvage"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "20"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_sabotage",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "5"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: XP for a successful sabotage (construction for dynamite, covert ops for a satchel)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_capture",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: battle-sense XP for every player inside the Foundry when his team captures it"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_save",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "3"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: first-aid XP for a medic who revives a salvage carrier"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_xp_win",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "10"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: battle-sense XP for every player of the team that wins the race"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "100"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_markers",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: world markers and zone outlines are allowed (players can still switch them off with cg_vgBpHud)"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_carriervisible",
+   {
+    "dict": {
+     "type": {
+      "str": "enum"
+     },
+     "default": {
+      "str": "2"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: who sees the salvage crate on a carrier's back"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": [
+      {
+       "dict": {
+        "value": {
+         "str": "2"
+        },
+        "label": {
+         "str": "Everybody"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "1"
+        },
+        "label": {
+         "str": "Team mates only"
+        }
+       }
+      },
+      {
+       "dict": {
+        "value": {
+         "str": "0"
+        },
+        "label": {
+         "str": "Nobody"
+        }
+       }
+      }
+     ],
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "str": "2"
+      },
+      {
+       "str": "1"
+      },
+      {
+       "str": "0"
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "vg_mode_bp_victorycam",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "1"
+     },
+     "category": {
+      "str": "fun"
+     },
+     "description": {
+      "str": "Blueprint: after a race the camera circles the winning build site"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.0"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [
+      {
+       "dict": {
+        "cvar": {
+         "str": "vg_fun"
+        },
+        "value": {
+         "int": "1"
+        },
+        "message": null
+       }
+      }
+     ],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
   ]
  ],
  "rules": [
@@ -48820,6 +53322,69 @@
     ],
     "message": {
      "str": "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1"
+    },
+    "use_defaults": {
+     "bool": true
+    }
+   }
+  },
+  {
+   "dict": {
+    "id": {
+     "str": "vg-mode-bp-maptime-needs-limit"
+    },
+    "description": {
+     "str": "Blueprint: maptime 0 without a race limit and without a win limit never ends the map; the mod keeps the map's timelimit instead and warns."
+    },
+    "kind": {
+     "str": "conflict"
+    },
+    "severity": {
+     "str": "warning"
+    },
+    "when": [
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_bp_maptime"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_bp_rounds"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     },
+     {
+      "dict": {
+       "cvar": {
+        "str": "vg_mode_bp_wins"
+       },
+       "op": {
+        "str": "=="
+       },
+       "value": {
+        "int": "0"
+       }
+      }
+     }
+    ],
+    "message": {
+     "str": "vg_mode_bp_maptime 0 with vg_mode_bp_rounds 0 and vg_mode_bp_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a race or win limit or vg_mode_bp_maptime -1"
     },
     "use_defaults": {
      "bool": true
@@ -50970,7 +55535,7 @@
   "Hide 'n Seek": "Verstecken (Hide 'n Seek)",
   "Game mode of the fun server (also !mode and /callvote mode); a map's own vg_mode beats this value": "Spielmodus des Fun-Servers (auch !mode und /callvote mode); ein eigenes vg_mode der Map schlägt diesen Wert",
   "Allow votes for the game mode (/callvote mode <name|none>, fun servers only); referees and !mode always can": "Abstimmungen über den Spielmodus erlauben (/callvote mode <Name|none>, nur Fun-Server); Referees und !mode können es immer",
-  "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag); empty or * = every mode, none can always be voted": "Spielmodi, die eine Abstimmung wählen darf, getrennt durch Leerzeichen oder Kommas (z. B. hns gungame zombie trickjump lms duel oitc freezetag); leer oder * = jeder Modus, über none darf immer abgestimmt werden",
+  "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc freezetag blueprint); empty or * = every mode, none can always be voted": "Spielmodi, die eine Abstimmung wählen darf, getrennt durch Leerzeichen oder Kommas (z. B. hns gungame zombie trickjump lms duel oitc freezetag blueprint); leer oder * = jeder Modus, über none darf immer abgestimmt werden",
   "Gun Game (weapon ladder race)": "Gun Game (Waffen-Leiter-Rennen)",
   "Gun Game: the weapon ladder, 1 to 32 weapon names separated by blanks or commas (e.g. smg rifle sniper mg panzer pistol grenade knife; team words like smg give each team its own variant); unknown names are skipped, an empty ladder means the default": "Gun Game: die Waffen-Leiter, 1 bis 32 Waffennamen getrennt durch Leerzeichen oder Kommas (z. B. smg rifle sniper mg panzer pistol grenade knife; Team-Wörter wie smg geben jedem Team seine eigene Variante); unbekannte Namen werden übersprungen, eine leere Leiter bedeutet den Standard",
   "Gun Game: enemy kills needed for the next step (the last step always needs one)": "Gun Game: Kills an Gegnern bis zur nächsten Stufe (die letzte Stufe braucht immer einen)",
@@ -51161,6 +55726,76 @@
   "Freeze Tag: every class sees frozen team mates (the revive sprite and the command map icon), not only medics": "Freeze Tag: jede Klasse sieht eingefrorene Teamkameraden (Wiederbelebungs-Symbol und Kommandokarte), nicht nur Sanitäter",
   "Freeze Tag: the loadout (class tools stay, so medics can heal and boost)": "Freeze Tag: die Ausrüstung (Klassen-Werkzeuge bleiben, Sanitäter können also heilen und den Auftau-Balken füllen)",
   "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1": "vg_mode_ft_maptime 0 mit vg_mode_ft_rounds 0 und vg_mode_ft_wins 0: die Map würde nie enden, deshalb behält die Mod das Zeitlimit der Map und warnt; setz ein Runden- oder Siegeslimit oder vg_mode_ft_maptime -1",
+  "Blueprint (race to build a structure from Foundry salvage, mod v0.25.0+)": "Blueprint (Bauwettlauf mit Schrott aus der Foundry, ab Mod v0.25.0)",
+  "Blueprint: races per map (0 = until the map clock or the win limit)": "Blueprint: Rennen pro Map (0 = bis zur Map-Uhr oder zum Siegeslimit)",
+  "Blueprint: a team with this many race wins ends the map early (0 = off)": "Blueprint: ein Team mit so vielen Rennsiegen beendet die Map vorzeitig (0 = aus)",
+  "Blueprint: race clock in seconds; at its end more stages win, then more salvage, then the longer Foundry hold": "Blueprint: Rennuhr in Sekunden; an ihrem Ende gewinnen mehr Stufen, dann mehr Schrott, dann die längere Foundry-Haltezeit",
+  "Blueprint: a power-up countdown that still runs at the clock end may finish (overtime)": "Blueprint: ein Einschalt-Countdown, der bei Ablauf der Uhr noch läuft, darf zu Ende laufen (Verlängerung)",
+  "Blueprint: seconds of countdown before each race (nobody can be hurt)": "Blueprint: Sekunden Countdown vor jedem Rennen (niemand kann verletzt werden)",
+  "Blueprint: seconds of the winner banner and the victory camera after each race": "Blueprint: Sekunden Siegerbanner und Siegerkamera nach jedem Rennen",
+  "Blueprint: players on Axis and Allies needed to start a race, at least one per team (bots count)": "Blueprint: Spieler bei Achse und Alliierten, die ein Rennen braucht, mindestens einer pro Team (Bots zählen)",
+  "Blueprint: map time in minutes (0 = the races end the map, the default; -1 = the map's timelimit; N = the map ends N minutes after the mode started)": "Blueprint: Map-Zeit in Minuten (0 = die Rennen beenden die Map, Standard; -1 = Zeitlimit der Map; N = die Map endet N Minuten nach dem Start des Modus)",
+  "Blueprint: a map without a Blueprint layout (Foundry and build sites)": "Blueprint: eine Map ohne Blueprint-Layout (Foundry und Baustellen)",
+  "Play the normal game (admins can place a layout with /vg_bp_place)": "Normales Spiel (Admins können mit /vg_bp_place ein Layout platzieren)",
+  "Wait (nothing happens until a layout exists)": "Warten (nichts passiert, bis es ein Layout gibt)",
+  "Blueprint: seconds until a downed player respawns unless a medic revives him first (-1 = the map's reinforcement waves, 0 = at once)": "Blueprint: Sekunden, bis ein Gefallener neu spawnt, wenn ihn kein Sanitäter vorher wiederbelebt (-1 = Verstärkungswellen der Map, 0 = sofort)",
+  "Blueprint: everybody spawns at the team base, never at a forward flag in the middle of the map": "Blueprint: alle spawnen an der Teambasis, nie an einer vorgeschobenen Flagge in der Mitte der Map",
+  "Blueprint: the map's spawn points within this many units of the layout's base form the team's spawn pool": "Blueprint: die Spawnpunkte der Map in so vielen Einheiten um die Basis des Layouts bilden den Spawn-Pool des Teams",
+  "Blueprint: stages of the structure, the last one is the power-on (5 = Frame, Walls, Power coupling, Antenna, Power-on)": "Blueprint: Stufen des Bauwerks, die letzte ist das Einschalten (5 = Rahmen, Wände, Stromkopplung, Antenne, Einschalten)",
+  "Blueprint: salvage the first stage costs": "Blueprint: Schrott, den die erste Stufe kostet",
+  "Blueprint: extra salvage for every further stage": "Blueprint: zusätzlicher Schrott für jede weitere Stufe",
+  "Blueprint: seconds one engineer needs for the first stage": "Blueprint: Sekunden, die ein Pionier für die erste Stufe braucht",
+  "Blueprint: extra build seconds for every further stage": "Blueprint: zusätzliche Bausekunden für jede weitere Stufe",
+  "Blueprint: extra build speed in percent for every additional engineer": "Blueprint: zusätzliches Bautempo in Prozent für jeden weiteren Pionier",
+  "Blueprint: most engineers that count at once": "Blueprint: Höchstzahl gleichzeitig zählender Pioniere",
+  "Blueprint: percent of the engineer's charge bar one whole stage costs (shared between the builders)": "Blueprint: Prozent des Pionier-Aufladebalkens, die eine ganze Stufe kostet (auf die Bauenden verteilt)",
+  "Blueprint: percent of a stage's progress lost per second while nobody builds (0 = progress is kept)": "Blueprint: Prozent des Baufortschritts, die pro Sekunde verloren gehen, solange niemand baut (0 = Fortschritt bleibt)",
+  "Blueprint: seconds an engineer needs to arm the power-on": "Blueprint: Sekunden, die ein Pionier zum Scharfmachen des Einschaltens braucht",
+  "Blueprint: seconds of the power-up countdown that must survive to win (0 = arming the power-on wins at once)": "Blueprint: Sekunden des Einschalt-Countdowns, der zum Sieg überstanden werden muss (0 = schon das Scharfmachen gewinnt sofort)",
+  "Blueprint: salvage the power-on costs": "Blueprint: Schrott, den das Einschalten kostet",
+  "Blueprint: an enemy satchel that explodes in a build site sabotages it": "Blueprint: eine gegnerische Sprengladung, die in einer Baustelle explodiert, sabotiert sie",
+  "Blueprint: enemy dynamite that explodes in a build site sabotages it": "Blueprint: gegnerisches Dynamit, das in einer Baustelle explodiert, sabotiert sie",
+  "Blueprint: stages one sabotage takes away": "Blueprint: Stufen, die eine Sabotage abbaut",
+  "Blueprint: seconds a build site is shielded after a sabotage (no further sabotage)": "Blueprint: Sekunden, die eine Baustelle nach einer Sabotage geschützt ist (keine weitere Sabotage)",
+  "Blueprint: stages that can never be sabotaged": "Blueprint: Stufen, die nie sabotiert werden können",
+  "Blueprint: extra units around a build site in which an explosion still counts": "Blueprint: zusätzliche Einheiten um eine Baustelle, in denen eine Explosion noch zählt",
+  "Blueprint: seconds per salvage the Foundry makes while a team owns it": "Blueprint: Sekunden pro Schrott, den die Foundry erzeugt, solange ein Team sie besitzt",
+  "Blueprint: most salvage waiting at the Foundry (production stops at the cap)": "Blueprint: Höchstmenge Schrott, die an der Foundry wartet (an der Grenze stoppt die Erzeugung)",
+  "Blueprint: seconds to capture a neutral Foundry (twice that to flip an enemy one); more players do not capture faster": "Blueprint: Sekunden zum Erobern einer neutralen Foundry (doppelt so lang bei einer gegnerischen); mehr Spieler erobern nicht schneller",
+  "Blueprint: percent per second the capture meter drifts back to the owner while nobody is inside": "Blueprint: Prozent pro Sekunde, die die Eroberungsanzeige zum Besitzer zurückläuft, solange niemand drin ist",
+  "Blueprint: no production while an enemy of the owner stands in the Foundry": "Blueprint: keine Erzeugung, solange ein Gegner des Besitzers in der Foundry steht",
+  "Blueprint: most salvage one player carries": "Blueprint: Höchstmenge Schrott, die ein Spieler trägt",
+  "Blueprint: milliseconds between two salvage a player takes from the Foundry": "Blueprint: Millisekunden zwischen zwei Schrott, die ein Spieler an der Foundry nimmt",
+  "Blueprint: extra salvage an enemy kill drops at the body (0 = off)": "Blueprint: zusätzlicher Schrott, den ein Abschuss am Körper fallen lässt (0 = aus)",
+  "Blueprint: no kill drop from a victim who was alive for less than these seconds (no spawn farming)": "Blueprint: kein Abschuss-Schrott von einem Opfer, das kürzer als so viele Sekunden lebte (kein Spawn-Farmen)",
+  "Blueprint: seconds a salvage pile lies on the ground": "Blueprint: Sekunden, die ein Schrotthaufen am Boden liegt",
+  "Blueprint: most salvage piles on the map (the oldest goes first)": "Blueprint: Höchstzahl Schrotthaufen auf der Map (der älteste verschwindet zuerst)",
+  "Blueprint: seconds a player may carry salvage without delivering it before it drops (0 = never)": "Blueprint: Sekunden, die ein Spieler Schrott tragen darf, ohne ihn abzuliefern, bevor er fällt (0 = nie)",
+  "Blueprint: move speed of a carrier in percent": "Blueprint: Laufgeschwindigkeit eines Trägers in Prozent",
+  "Blueprint: percent faster Foundry production for every stage its owner is behind (0 = off)": "Blueprint: Prozent schnellere Foundry-Erzeugung für jede Stufe Rückstand ihres Besitzers (0 = aus)",
+  "Blueprint: cap of the catch-up bonus in percent": "Blueprint: Obergrenze der Aufholhilfe in Prozent",
+  "Blueprint: percent faster building while a build site is supplied (field ops ammo packs)": "Blueprint: Prozent schnelleres Bauen, solange eine Baustelle versorgt ist (Munitionspakete der Field Ops)",
+  "Blueprint: seconds of supply one ammo pack thrown into the own build site adds (0 = supply off)": "Blueprint: Sekunden Versorgung pro Munitionspaket, das in die eigene Baustelle geworfen wird (0 = keine Versorgung)",
+  "Blueprint: most seconds of supply a build site can hold": "Blueprint: höchste Versorgungszeit einer Baustelle in Sekunden",
+  "Blueprint: radius in units of a build site placed with /vg_bp_place without a radius": "Blueprint: Radius in Einheiten einer Baustelle, die mit /vg_bp_place ohne Radius platziert wird",
+  "Blueprint: radius in units of a Foundry placed with /vg_bp_place without a radius": "Blueprint: Radius in Einheiten einer Foundry, die mit /vg_bp_place ohne Radius platziert wird",
+  "Blueprint: height in units of the build site and Foundry zones above their floor": "Blueprint: Höhe in Einheiten der Baustellen- und Foundry-Zonen über ihrem Boden",
+  "Blueprint: the loadout (the class tools pliers, dynamite, satchel, ammo and health packs are always added)": "Blueprint: die Ausrüstung (die Klassen-Werkzeuge Zange, Dynamit, Sprengladung, Munitions- und Medipakete kommen immer dazu)",
+  "Blueprint: engineers keep their landmines (ET's own build-site defence)": "Blueprint: Pioniere behalten ihre Landminen (ETs eigene Verteidigung der Baustelle)",
+  "Blueprint: air strikes and artillery are allowed": "Blueprint: Luftangriffe und Artillerie sind erlaubt",
+  "Blueprint: remove landmines, dynamite, satchels, smoke and pending strikes at every race start": "Blueprint: Landminen, Dynamit, Sprengladungen, Rauch und laufende Angriffe bei jedem Rennstart entfernen",
+  "Blueprint: construction XP per completed stage for every engineer who built at least 20 % of it": "Blueprint: Pionier-XP pro fertiger Stufe für jeden Pionier, der mindestens 20 % davon gebaut hat",
+  "Blueprint: battle-sense XP per delivered salvage": "Blueprint: Battle-Sense-XP pro abgeliefertem Schrott",
+  "Blueprint: XP for a successful sabotage (construction for dynamite, covert ops for a satchel)": "Blueprint: XP für eine gelungene Sabotage (Pionier-XP für Dynamit, Covert-Ops-XP für eine Sprengladung)",
+  "Blueprint: battle-sense XP for every player inside the Foundry when his team captures it": "Blueprint: Battle-Sense-XP für jeden Spieler in der Foundry, wenn sein Team sie erobert",
+  "Blueprint: first-aid XP for a medic who revives a salvage carrier": "Blueprint: Sanitäter-XP für einen Sanitäter, der einen Schrott-Träger wiederbelebt",
+  "Blueprint: battle-sense XP for every player of the team that wins the race": "Blueprint: Battle-Sense-XP für jeden Spieler des Teams, das das Rennen gewinnt",
+  "Blueprint: world markers and zone outlines are allowed (players can still switch them off with cg_vgBpHud)": "Blueprint: Weltmarker und Zonenumrisse sind erlaubt (Spieler können sie mit cg_vgBpHud trotzdem abschalten)",
+  "Blueprint: who sees the salvage crate on a carrier's back": "Blueprint: wer die Schrott-Kiste auf dem Rücken eines Trägers sieht",
+  "Team mates only": "Nur Teamkameraden",
+  "Nobody": "Niemand",
+  "Blueprint: after a race the camera circles the winning build site": "Blueprint: nach einem Rennen kreist die Kamera um die siegreiche Baustelle",
+  "vg_mode_bp_maptime 0 with vg_mode_bp_rounds 0 and vg_mode_bp_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a race or win limit or vg_mode_bp_maptime -1": "vg_mode_bp_maptime 0 mit vg_mode_bp_rounds 0 und vg_mode_bp_wins 0: die Map würde nie enden, deshalb behält die Mod das Zeitlimit der Map und warnt; setz ein Renn- oder Siegeslimit oder vg_mode_bp_maptime -1",
   "{message} ({cvars}: not in this config, the default applies)": "{message} ({cvars}: nicht in dieser Konfiguration, es gilt der Standardwert)"
  }
 }

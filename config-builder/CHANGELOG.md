@@ -27,6 +27,28 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   `vg_mode_ft_maptime 0` without a round or win limit (the map would
   never end; the mod keeps the timelimit). Pinned counts 674 -> 709.
   Goldens regenerated. EN + DE.
+- **Blueprint (mod v0.25.0).** The game mode `blueprint` in the
+  `vg_mode` choices (label "(mod v0.25.0+)") and in the `vg_vote_modes`
+  example, plus its 64 server cvars `vg_mode_bp_*` in the Fun tab: races,
+  win limit, race clock, overtime, countdown, banner, minimum players,
+  map time (default 0: the race has its own clock), maps without a
+  layout; respawn delay, base spawns and their radius; stages, costs,
+  build times, stacking, cap, charge cost, decay; power-on arm time,
+  countdown (default 30 s) and cost; satchel and dynamite sabotage (both
+  on), knockdown, shield, floor, margin; Foundry tick, stock, capture
+  time and decay, contest pause; carry limit, pickup rate, kill drop and
+  its spawn protection, pile life and cap, carry timeout and speed;
+  catch-up and its cap; field ops supply boost, time and cap; default
+  zone sizes; loadout, mines, strikes, race cleanup; XP for building,
+  hauling, sabotage, capture, carrier saves and wins; markers, carrier
+  visibility, victory camera. Defaults and ranges are the mod's settings
+  table (`bg_vg_blueprint.c`); every one needs `vg_fun 1`. The Foundry
+  and build site positions are not cvars (per-map layout files, placed in
+  game with `/vg_bp_place`). A new rule warns about
+  `vg_mode_bp_maptime 0` without a race or win limit; since maptime 0 is
+  the default, `vg_mode_bp_rounds 0` alone already triggers it (with the
+  "default applies" note). Pinned counts 709 -> 773. Goldens
+  regenerated. EN + DE.
 
 ### Changed
 

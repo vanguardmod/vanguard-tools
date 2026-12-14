@@ -84,7 +84,9 @@ class TestBundledDatabase:
         # vg_banlist. Pinned on purpose: a lost entry must fail loudly.
         # Mod v0.25.0 Freeze Tag (vg_mode freezetag): its 35 vg_mode_ft_*
         # cvars, 674 + 35 = 709.
-        assert len(db) == 709
+        # Mod v0.25.0 Blueprint (vg_mode blueprint): its 64 vg_mode_bp_*
+        # cvars, 709 + 64 = 773.
+        assert len(db) == 773
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via

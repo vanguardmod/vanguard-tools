@@ -205,9 +205,18 @@ overrides:
   # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber) and
   # Freeze Tag ("freezetag", mod v0.25.0: killed players freeze, team
   # mates thaw them; its vg_mode_ft_* settings stay at the mod defaults,
-  # the owner's choices of 2026-12-13). A new built-in mode needs a new
+  # the owner's choices of 2026-12-13) and Blueprint ("blueprint", mod
+  # v0.25.0: both teams race to build a structure from Foundry salvage;
+  # its vg_mode_bp_* settings stay at the mod defaults, including the
+  # owner's choices of 2026-12-14). A new built-in mode needs a new
   # word here. Players vote with /callvote mode oitc (admins: !mode
   # oitc). official-insanity inherits this list.
-  # NEEDS mod >= v0.25.0 for freezetag: an older mod does not know the
-  # word, so a vote for it is refused (the other modes still work).
-  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc freezetag"
+  # NEEDS mod >= v0.25.0 for freezetag and blueprint: an older mod does
+  # not know the words, so a vote for them is refused (the other modes
+  # still work).
+  # Blueprint also needs a layout file per map (blueprint/<map>.vgbp):
+  # the mod ships oasis, radar, railgun and goldrush, which are four of
+  # the six maps of this rotation; on battery and fueldump the mod
+  # refuses the vote ("no Blueprint layout for this map") until an admin
+  # places one with /vg_bp_place, so nothing breaks there.
+  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc freezetag blueprint"

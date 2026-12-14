@@ -19,6 +19,18 @@ Not released as a tool archive yet: hosts use a checkout of `main`
   Mod v0.25.0): `freezetag` in `vg_vote_modes`, `profile.cfg` neu
   erzeugt, README EN + DE; die Einstellungen bleiben auf den Standardwerten
   der Mod.
+- Blueprint can be voted on `fun` and `insanity` (needs mod v0.25.0):
+  `blueprint` in `vg_vote_modes` of `profiles/official-fun.yaml`
+  (insanity inherits it), `profile.cfg` of both regenerated, README EN +
+  DE. Its `vg_mode_bp_*` settings stay at the mod defaults. The mod ships
+  layouts for oasis, radar, railgun and goldrush (four of the six fun
+  maps); on battery and fueldump it refuses the vote until an admin places
+  a layout with `/vg_bp_place`. / Blueprint ist auf `fun` und `insanity`
+  wählbar (braucht Mod v0.25.0): `blueprint` in `vg_vote_modes`,
+  `profile.cfg` neu erzeugt, README EN + DE; die Einstellungen bleiben auf
+  den Standardwerten der Mod. Layouts bringt die Mod für oasis, radar,
+  railgun und goldrush mit; auf battery und fueldump lehnt sie die
+  Abstimmung ab, bis ein Admin mit `/vg_bp_place` ein Layout setzt.
 - README (EN + DE): the systemd setup must also install the new
   [banlist](../banlist/) timer per instance, because the mod enforces the
   global ban list only from a file on disk and nothing else puts it there

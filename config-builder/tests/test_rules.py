@@ -226,6 +226,8 @@ class TestBundledRules:
             "vg-mode-oitc-maptime-needs-limit",
             # mod v0.25.0 Freeze Tag: round limit OR win limit is enough
             "vg-mode-ft-maptime-needs-limit",
+            # mod v0.25.0 Blueprint: race limit OR win limit is enough
+            "vg-mode-bp-maptime-needs-limit",
             "vg-mode-trickjump-maptime-zero",
         ]
 
@@ -299,6 +301,34 @@ class TestBundledRules:
             "vg_mode_ft_wins 0: the map would never end, so the mod keeps "
             "the map's timelimit and warns; set a round or win limit or "
             "vg_mode_ft_maptime -1",
+        ]
+
+    # Mod v0.25.0 Blueprint: two map-end limits (races and race wins)
+    # like Freeze Tag, but its maptime DEFAULT is 0 (the race has its own
+    # clock). So a cfg that only sets the race limit to 0 already never
+    # ends the map (wins 0 and maptime 0 by default): the rule fires with
+    # the default note. With the defaults (rounds 1) it stays silent.
+    def test_blueprint_maptime_needs_rounds_and_wins_zero(self) -> None:
+        # maptime 0 written, rounds 1 by default: silent.
+        assert m.validate({"vg_fun": 1, "vg_mode_bp_maptime": 0}) == []
+        # rounds 0 with a win limit: the win limit ends the map, silent.
+        assert m.validate({"vg_fun": 1, "vg_mode_bp_rounds": 0,
+                           "vg_mode_bp_wins": 2}) == []
+        # rounds 0 with maptime -1: the map's timelimit ends it, silent.
+        assert m.validate({"vg_fun": 1, "vg_mode_bp_rounds": 0,
+                           "vg_mode_bp_maptime": -1}) == []
+        # rounds 0 alone: wins 0 and maptime 0 are the defaults -> warned,
+        # and the message says which values were taken from the defaults.
+        issues = m.validate({"vg_fun": 1, "vg_mode_bp_rounds": 0})
+        assert len(issues) == 1 and "default applies" in issues[0]
+        # all three written: the warning, without the default note.
+        issues = m.validate({"vg_fun": 1, "vg_mode_bp_maptime": 0,
+                             "vg_mode_bp_rounds": 0, "vg_mode_bp_wins": 0})
+        assert issues == [
+            "vg_mode_bp_maptime 0 with vg_mode_bp_rounds 0 and "
+            "vg_mode_bp_wins 0: the map would never end, so the mod keeps "
+            "the map's timelimit and warns; set a race or win limit or "
+            "vg_mode_bp_maptime -1",
         ]
 
     def test_use_defaults_needs_one_written_cvar(self) -> None:

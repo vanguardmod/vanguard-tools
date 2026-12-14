@@ -40,7 +40,11 @@ oitc`; Messer + eine Pistolenkugel, ein Treffer tötet, ein Abschuss gibt
 die Kugel zurück, drei Leben pro Runde) und ab Mod v0.25.0 **Freeze Tag**
 (`/callvote mode freezetag`: wer getötet wird, friert ein, Teamkameraden
 tauen ihn auf, indem sie neben ihm stehen, das Team, das alle Gegner
-einfriert, gewinnt die Runde; Standardwerte der Mod). One in the Chamber ist seit
+einfriert, gewinnt die Runde; Standardwerte der Mod) und **Blueprint**
+(`/callvote mode blueprint`: beide Teams bauen um die Wette ein Bauwerk an
+ihrer Baustelle, aus Schrott, den die Foundry in der Mitte erzeugt;
+Standardwerte der Mod; auf oasis, radar, railgun und goldrush, für die die
+Mod ein Layout mitbringt, anderswo lehnt die Mod die Abstimmung ab). One in the Chamber ist seit
 v0.22.0 in den Mod eingebaut, das Profil lädt also kein Lua-Skript;
 `vg_vote_modes` nennt die erlaubten Modi. Kein Modus ist fest
 eingestellt: ohne Abstimmung spielt die Rotation das normale Spiel.

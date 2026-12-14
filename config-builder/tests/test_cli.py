@@ -159,9 +159,10 @@ class TestListCvars:
         # time: 685 - 12 + 1 = 674. The private edition lists its 12 back
         # (covered by the private edition's own overlay test).
         # Mod v0.25.0 Freeze Tag adds its 35 vg_mode_ft_* cvars: 709.
+        # Mod v0.25.0 Blueprint adds its 64 vg_mode_bp_* cvars: 773.
         # each non-empty line starts with the cvar name.
         cvar_lines = [ln for ln in out.splitlines() if ln and not ln.startswith(" ")]
-        assert len(cvar_lines) == 709
+        assert len(cvar_lines) == 773
 
     def test_category_filter(
         self, capsys: pytest.CaptureFixture[str],
@@ -194,7 +195,8 @@ class TestListCvars:
         # cvars moved to the edition overlay plus the public vg_banlist
         # toggle: 685 - 12 + 1 = 674).
         # Mod v0.25.0 Freeze Tag: + 35 vg_mode_ft_* cvars = 709.
-        assert len(data) == 709
+        # Mod v0.25.0 Blueprint: + 64 vg_mode_bp_* cvars = 773.
+        assert len(data) == 773
         names = {entry["name"] for entry in data}
         assert "sv_fps" in names
 

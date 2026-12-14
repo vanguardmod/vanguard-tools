@@ -38,7 +38,11 @@ the Chamber**, `/callvote mode oitc`; knife + one pistol bullet, a hit
 kills, a kill gives the bullet back, three lives per round) and, with
 mod v0.25.0 or later, **Freeze Tag** (`/callvote mode freezetag`: a
 killed player freezes, team mates thaw him by standing next to him, the
-team that freezes every enemy wins the round; mod defaults). One in the
+team that freezes every enemy wins the round; mod defaults) and
+**Blueprint** (`/callvote mode blueprint`: both teams race to build a
+structure at their own site from salvage that the Foundry in the middle
+makes; mod defaults; on oasis, radar, railgun and goldrush, the maps the
+mod ships a layout for, elsewhere the mod refuses the vote). One in the
 Chamber is built into the mod since v0.22.0, so the profile loads no Lua
 script; `vg_vote_modes` lists the allowed modes. No
 mode is forced: without a vote the rotation plays the normal game.
