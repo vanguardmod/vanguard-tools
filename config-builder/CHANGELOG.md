@@ -9,6 +9,22 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.23.0] — 2026-12-15
+
+Cvar database for mod v0.25.0: the game modes Juggernaut, Freeze Tag
+and Blueprint, aim down sights, fun fire support without charge cost,
+the `/vg_drop` self-pickup grace and the bot freeze; the dev cvars the
+stable mod no longer has are removed. Pinned public cvar count
+674 -> 792.
+
+### Changed (release)
+
+- Release status snapshot (`tests/data/release_status.json`) re-synced
+  from the reference of manual v0.23.0 (mod v0.25.0, commit 9b5d09f;
+  the same 7 cvar marks, only the provenance names the new release).
+- VERSION, pyproject, `__version__`, READMEs EN + DE and the root table
+  name v0.23.0 and mod v0.25.0; parity goldens regenerated.
+
 ### Added
 
 - **Freeze Tag (mod v0.25.0).** The game mode `freezetag` in the

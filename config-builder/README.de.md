@@ -4,10 +4,17 @@ Desktop-GUI und CLI, um `server.cfg`-Dateien für VanguardMod zu erzeugen und zu
 prüfen — ohne Cvars von Hand im Texteditor zu pflegen. Die ausführliche
 Dokumentation ist auf Englisch: [README.md](README.md).
 
-**Stand:** aktuelles Release **v0.22.1** (`config-builder-v0.22.1`: die
+**Stand:** aktuelles Release **v0.23.0** (`config-builder-v0.23.0`: die
+Cvar-Datenbank folgt Mod v0.25.0 - die Spielmodi Juggernaut
+(`vg_mode_jug_*`), Freeze Tag (`vg_mode_ft_*`) und Blueprint
+(`vg_mode_bp_*`) in `vg_mode` und im Fun-Tab, Zielen über Kimme und Korn
+(`vg_fun_ads*`), `vg_fun_nocharge_firesupport`, `vg_fun_drop_self_grace`
+und das Einfrieren der Bots `vg_bot_freeze`; die Dev-Cvars
+`vanguard_dev`, `vanguard_hitbox_debug` und `vanguard_diag_dump`
+entfallen wie in der Mod). v0.22.1: die
 Cvar-Datenbank folgt Mod v0.24.1, einem Bugfix-Release mit denselben
 Cvars wie v0.24.0; nur der Release-Build-Schnappschuss nennt das neue
-Mod-Release). v0.22.0: die
+Mod-Release. v0.22.0: die
 Cvar-Datenbank folgt Mod v0.24.0 - Messerrunde und Map-Veto
 (`vg_kniferound*`, `vg_veto*`) im Match-Tab, Luftsteuerung und Rutschen
 (`vg_fun_aircontrol*`, `vg_fun_slide*`) im Fun-Tab sowie die
@@ -190,7 +197,7 @@ Fertige Programme gibt es unter
 `config-builder-v*`), je eine eigenständige Datei pro Plattform, nichts
 zu installieren:
 
-| Plattform | Datei (`<version>` z. B. `v0.22.1`) | GUI | Hinweise |
+| Plattform | Datei (`<version>` z. B. `v0.23.0`) | GUI | Hinweise |
 |---|---|---|---|
 | Linux x64 | `vanguard-config-builder-linux-x64-<version>` | ja | in jedem Release; glibc 2.35+ (Ubuntu 22.04+, Debian 12+), Desktop-Bibliotheken siehe unten |
 | Linux ARM64 | `vanguard-config-builder-linux-arm64-<version>` | ja | Raspberry Pi 3/4/5 mit 64-Bit-System, ARM-Server; glibc 2.35+ |
