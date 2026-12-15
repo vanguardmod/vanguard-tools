@@ -17,6 +17,7 @@ changelog, not here:**
 | updater (`vanguard-update`) | [updater/CHANGELOG.md](updater/CHANGELOG.md) |
 | stats-shipper | [stats-shipper/CHANGELOG.md](stats-shipper/CHANGELOG.md) |
 | banlist | [banlist/CHANGELOG.md](banlist/CHANGELOG.md) |
+| official-servers | [official-servers/CHANGELOG.md](official-servers/CHANGELOG.md) |
 
 Every change adds a line under `[Unreleased]` in the matching
 changelog; when a batch of repository-level changes is done, the
@@ -26,6 +27,8 @@ section here is renamed to the date.
 
 ### Added
 
+- README: YouTube row (`youtube.com/@vanguardmod`, the official channel created 2026-12-15) in the shared project table, as in the other READMEs.
+  Deutsch: README: Zeile für den offiziellen YouTube-Kanal in der gemeinsamen Projekttabelle.
 - New tool `banlist/` (`fetch-banlist.sh`: keeps the VanguardMod global
   ban list current on servers outside the Pterodactyl egg; systemd timer,
   cron example) with its own CI workflow (`banlist-ci.yml`); README row.
@@ -39,6 +42,11 @@ section here is renamed to the date.
   `stats-shipper-v*`); README row.
 
 ### Changed
+
+- README: title and layout use the repository name `vanguard-tools`; the
+  tools table and the changelog list name `official-servers/`; the
+  layout lists the leak-guard workflow; the shared "Project repositories"
+  table links the media player at `vanguardmod.github.io/vanguard-media/`.
 
 - README: the `vanguardmod/vanguard-media` row of the repository table mentions the videos (trailer, gameplay videos, feature clips and the player on GitHub Pages); it still said only screenshots and GIFs.
 
