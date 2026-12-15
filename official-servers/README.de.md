@@ -13,7 +13,7 @@ führst du selbst aus.
 | Instanz | Port (UDP) | Modus | Spieler | Bots | Rangliste |
 |---|---|---|---|---|---|
 | **Official Cup** (`cup`) | 27960 | 6v6 Stopwatch, Cup-Regeln, `vg_fun 0` | 12 + 2 private Slots | keine | Cup |
-| **Official Fun** (`fun`) | 27961 | Public-Fun-Modus: Doppelsprung, Wurfmesser, Dog Tags, Kill-Serien, Killer-Info, Goomba, Schubsen, Verwundete ziehen, tot stellen, Granaten wegkicken, Stolperdraht-Minen für Pioniere, Admin-Spaßbefehle | 24 + 2 private | Omni-bot füllt bis 12 Spieler auf, Stärke 4 | Fun |
+| **Official Fun** (`fun`) | 27961 | Public-Fun-Modus: Doppelsprung, Wurfmesser, Dog Tags, Kill-Serien, Killer-Info, Goomba, Schubsen, Verwundete ziehen, tot stellen, Granaten wegkicken, Stolperdraht-Minen für Pioniere, Zielen über Kimme und Korn (`+vg_ads`, ab Mod v0.25.0), Admin-Spaßbefehle | 24 + 2 private | Omni-bot füllt bis 12 Spieler auf, Stärke 4 | Fun |
 | **Official Insanity/War** (`insanity`) | 27962 | Fun-Basis + auf jeder Map ein anderer Waffenkrieg und andere Insanity-Schalter (`maps/<map>.vgfun`) | 20 + 2 private | Omni-bot füllt bis 10 Spieler auf, Stärke 5 | Fun |
 
 Map-Rotation aller drei: die sechs Original-W:ET-Maps aus `pak0.pk3`
@@ -37,7 +37,16 @@ v0.22.0 oder neuer): Spieler können jeden eingebauten Modus abstimmen
 (Hide 'n Seek, Gun Game, Zombie, Trickjump, Last Man Standing, 1v1
 Duell und **One in the Chamber** („Eine im Lauf“, `/callvote mode
 oitc`; Messer + eine Pistolenkugel, ein Treffer tötet, ein Abschuss gibt
-die Kugel zurück, drei Leben pro Runde). One in the Chamber ist seit
+die Kugel zurück, drei Leben pro Runde) und ab Mod v0.25.0 **Juggernaut**
+(`/callvote mode juggernaut`: ein verstärkter Spieler mit schwerer Waffe,
+wer ihn tötet, übernimmt die Krone; Standardwerte der Mod), **Freeze Tag**
+(`/callvote mode freezetag`: wer getötet wird, friert ein, Teamkameraden
+tauen ihn auf, indem sie neben ihm stehen, das Team, das alle Gegner
+einfriert, gewinnt die Runde; Standardwerte der Mod) und **Blueprint**
+(`/callvote mode blueprint`: beide Teams bauen um die Wette ein Bauwerk an
+ihrer Baustelle, aus Schrott, den die Foundry in der Mitte erzeugt;
+Standardwerte der Mod; auf oasis, radar, railgun und goldrush, für die die
+Mod ein Layout mitbringt, anderswo lehnt die Mod die Abstimmung ab). One in the Chamber ist seit
 v0.22.0 in den Mod eingebaut, das Profil lädt also kein Lua-Skript;
 `vg_vote_modes` nennt die erlaubten Modi. Kein Modus ist fest
 eingestellt: ohne Abstimmung spielt die Rotation das normale Spiel.
