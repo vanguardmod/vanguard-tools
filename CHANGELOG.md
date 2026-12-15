@@ -27,6 +27,8 @@ section here is renamed to the date.
 
 ### Added
 
+- README: YouTube row (`youtube.com/@vanguardmod`, the official channel created 2026-12-15) in the shared project table, as in the other READMEs.
+  Deutsch: README: Zeile für den offiziellen YouTube-Kanal in der gemeinsamen Projekttabelle.
 - New tool `banlist/` (`fetch-banlist.sh`: keeps the VanguardMod global
   ban list current on servers outside the Pterodactyl egg; systemd timer,
   cron example) with its own CI workflow (`banlist-ci.yml`); README row.
