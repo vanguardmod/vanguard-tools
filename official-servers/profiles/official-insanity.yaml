@@ -27,8 +27,11 @@
 # so the per-map behaviour does not change.
 #
 # Game modes are inherited too (2026-12-08): vg_vote_modes lets players
-# vote the seven built-in modes, One in the Chamber ("oitc", built in
-# since mod v0.22.0, no Lua script any more) included. That fits here
+# vote the built-in modes, One in the Chamber ("oitc", built in since mod
+# v0.22.0, no Lua script any more), Juggernaut ("juggernaut", mod
+# v0.25.0), Freeze Tag ("freezetag", mod
+# v0.25.0) and Blueprint ("blueprint", mod v0.25.0, on maps with a
+# layout file) included. That fits here
 # as well: a mode is chosen by a vote (or an admin), never forced on the
 # rotation, and the per-map sidecars stay the base whenever no mode runs; fun add-ons such
 # as the map's weapon war combine with a mode (the mode decides rounds,

@@ -9,6 +9,52 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- **Waits for the official-server edition update to mod v0.25.0.** The
+  official servers read these profiles from `main`, so this batch is
+  merged only together with that update. / **Wartet auf das Update der
+  Official-Server-Edition auf Mod v0.25.0.** Die offiziellen Server lesen
+  diese Profile von `main`, daher wird dieser Block erst zusammen mit
+  diesem Update gemergt.
+- Juggernaut can be voted on `fun` and `insanity` (needs mod v0.25.0):
+  `juggernaut` in `vg_vote_modes` of `profiles/official-fun.yaml`
+  (insanity inherits it), README EN + DE; its `vg_mode_jug_*` settings
+  stay at the mod defaults. / Juggernaut ist auf `fun` und `insanity`
+  wählbar (braucht Mod v0.25.0): `juggernaut` in `vg_vote_modes`, README
+  EN + DE; die Einstellungen bleiben auf den Standardwerten der Mod.
+- Aim down sights on the fun server (needs mod v0.25.0): `official-fun`
+  sets `vg_fun_ads 1` with the mod defaults (weapon groups 23: sniper
+  rifles and the FG42 keep their scope only); `official-insanity`
+  inherits it, the cup profile has no fun mode. README EN + DE. / Zielen
+  über Kimme und Korn auf dem Fun-Server (braucht Mod v0.25.0):
+  `vg_fun_ads 1` mit den Standardwerten der Mod; Insanity erbt es.
+- `profile.cfg` of all three instances regenerated with the config
+  builder for mod v0.25.0: the base preset no longer writes
+  `vanguard_dev "0"` / `vanguard_hitbox_debug "0"` (mod v0.25.0 removed
+  these dev cvars). / `profile.cfg` aller drei Instanzen neu erzeugt:
+  `vanguard_dev` / `vanguard_hitbox_debug` entfallen (in Mod v0.25.0
+  entfernt).
+- Freeze Tag can be voted on `fun` and `insanity` (needs mod v0.25.0):
+  `profiles/official-fun.yaml` adds `freezetag` to `vg_vote_modes`
+  (insanity inherits it), `profile.cfg` of both regenerated, README EN +
+  DE. Its `vg_mode_ft_*` settings stay at the mod defaults (medic
+  syringe boost, rounds decide the map, everybody respawns each round).
+  An older mod refuses the vote for the unknown word; the other modes
+  keep working. / Freeze Tag ist auf `fun` und `insanity` wählbar (braucht
+  Mod v0.25.0): `freezetag` in `vg_vote_modes`, `profile.cfg` neu
+  erzeugt, README EN + DE; die Einstellungen bleiben auf den Standardwerten
+  der Mod.
+- Blueprint can be voted on `fun` and `insanity` (needs mod v0.25.0):
+  `blueprint` in `vg_vote_modes` of `profiles/official-fun.yaml`
+  (insanity inherits it), `profile.cfg` of both regenerated, README EN +
+  DE. Its `vg_mode_bp_*` settings stay at the mod defaults. The mod ships
+  layouts for oasis, radar, railgun and goldrush (four of the six fun
+  maps); on battery and fueldump it refuses the vote until an admin places
+  a layout with `/vg_bp_place`. / Blueprint ist auf `fun` und `insanity`
+  wählbar (braucht Mod v0.25.0): `blueprint` in `vg_vote_modes`,
+  `profile.cfg` neu erzeugt, README EN + DE; die Einstellungen bleiben auf
+  den Standardwerten der Mod. Layouts bringt die Mod für oasis, radar,
+  railgun und goldrush mit; auf battery und fueldump lehnt sie die
+  Abstimmung ab, bis ein Admin mit `/vg_bp_place` ein Layout setzt.
 - README (EN + DE): the systemd setup must also install the new
   [banlist](../banlist/) timer per instance, because the mod enforces the
   global ban list only from a file on disk and nothing else puts it there

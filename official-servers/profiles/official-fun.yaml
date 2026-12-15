@@ -138,6 +138,21 @@ overrides:
   # Admin fun commands (!slap, !fling, ...) for levels with the
   # permission (only levels 4/5 of the official admin levels file).
   vg_fun_tyranny: 1
+  # Aim down sights (fun feature of mod v0.25.0): players hold +vg_ads
+  # (or toggle it with cg_vgAdsToggle 1; by default the Alt Weapon key
+  # aims too on weapons without a usable alt function, cg_vgAdsOnAlt) to
+  # aim over the sights for less spread at lower speed and a slight zoom.
+  # ON here so the official fun server shows the new feature; the mod
+  # defaults are kept (spread 0.6, speed 0.6, zoom 1.2, 200 ms, weapon
+  # groups 23 = pistols, SMGs, engineer rifles, carried MGs; sniper
+  # rifles and the FG42 keep their scope only). Stated explicitly for
+  # the CVAR_ARCHIVE reason below as well. NEEDS mod >= v0.25.0 (an
+  # older mod does not know the cvar and ignores it).
+  # official-insanity inherits it like the other fun features: the
+  # per-map wars mostly use weapons ADS leaves alone (scoped rifles keep
+  # their scope, panzer and knives never aim), a rifle war gets the
+  # sights. The cup profile never sees it (cup has no vg_fun).
+  vg_fun_ads: 1
   # --- chaos switches explicitly OFF (= mod defaults) ----------------
   # vg_fun_* cvars are CVAR_ARCHIVE: an `rcon vg_fun_weaponwar panzer`
   # typed during a map would otherwise survive in the archived server
@@ -202,8 +217,23 @@ overrides:
   # rcon change would outlive a restart, same reason as the chaos
   # switches above) and to show what this server offers: the seven
   # built-in modes of mod v0.22.0 (Hide 'n Seek, Gun Game, Zombie,
-  # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber). A new
-  # built-in mode needs a new word here. Players vote with
-  # /callvote mode oitc (admins: !mode oitc). official-insanity
-  # inherits this list.
-  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc"
+  # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber),
+  # Juggernaut ("juggernaut", mod v0.25.0: one buffed player, his killer
+  # takes the crown; its vg_mode_jug_* settings stay at the mod
+  # defaults), Freeze Tag ("freezetag", mod v0.25.0: killed players freeze, team
+  # mates thaw them; its vg_mode_ft_* settings stay at the mod defaults,
+  # the owner's choices of 2026-12-13) and Blueprint ("blueprint", mod
+  # v0.25.0: both teams race to build a structure from Foundry salvage;
+  # its vg_mode_bp_* settings stay at the mod defaults, including the
+  # owner's choices of 2026-12-14). A new built-in mode needs a new
+  # word here. Players vote with /callvote mode oitc (admins: !mode
+  # oitc). official-insanity inherits this list.
+  # NEEDS mod >= v0.25.0 for juggernaut, freezetag and blueprint: an older mod does
+  # not know the words, so a vote for them is refused (the other modes
+  # still work).
+  # Blueprint also needs a layout file per map (blueprint/<map>.vgbp):
+  # the mod ships oasis, radar, railgun and goldrush, which are four of
+  # the six maps of this rotation; on battery and fueldump the mod
+  # refuses the vote ("no Blueprint layout for this map") until an admin
+  # places one with /vg_bp_place, so nothing breaks there.
+  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc juggernaut freezetag blueprint"

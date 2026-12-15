@@ -12,7 +12,7 @@ opens a port or starts a server on its own: you run each step yourself.
 | Instance | Port (UDP) | Mode | Players | Bots | Leaderboard |
 |---|---|---|---|---|---|
 | **Official Cup** (`cup`) | 27960 | 6v6 stopwatch, cup rules, `vg_fun 0` | 12 + 2 private slots | none | cup |
-| **Official Fun** (`fun`) | 27961 | public fun mode: double jump, throwing knives, dog tags, kill sprees, killer info, goomba, shove, body drag, play dead, grenade kick, trip mines for engineers, admin fun commands | 24 + 2 private | Omni-bot fills up to 12 players, difficulty 4 | fun |
+| **Official Fun** (`fun`) | 27961 | public fun mode: double jump, throwing knives, dog tags, kill sprees, killer info, goomba, shove, body drag, play dead, grenade kick, trip mines for engineers, aim down sights (`+vg_ads`, mod v0.25.0+), admin fun commands | 24 + 2 private | Omni-bot fills up to 12 players, difficulty 4 | fun |
 | **Official Insanity/War** (`insanity`) | 27962 | fun base + a different weapon war and insanity switches on every map (`maps/<map>.vgfun`) | 20 + 2 private | Omni-bot fills up to 10 players, difficulty 5 | fun |
 
 Map rotation of all three: the six stock W:ET maps from `pak0.pk3`
@@ -35,7 +35,16 @@ Game modes on `fun` (and `insanity`, which extends it; needs mod
 v0.22.0 or later): players can vote every built-in mode (Hide 'n Seek,
 Gun Game, Zombie, Trickjump, Last Man Standing, 1v1 Duel and **One in
 the Chamber**, `/callvote mode oitc`; knife + one pistol bullet, a hit
-kills, a kill gives the bullet back, three lives per round). One in the
+kills, a kill gives the bullet back, three lives per round) and, with
+mod v0.25.0 or later, **Juggernaut** (`/callvote mode juggernaut`: one
+buffed player with a heavy weapon, whoever kills him takes the crown;
+mod defaults), **Freeze Tag** (`/callvote mode freezetag`: a
+killed player freezes, team mates thaw him by standing next to him, the
+team that freezes every enemy wins the round; mod defaults) and
+**Blueprint** (`/callvote mode blueprint`: both teams race to build a
+structure at their own site from salvage that the Foundry in the middle
+makes; mod defaults; on oasis, radar, railgun and goldrush, the maps the
+mod ships a layout for, elsewhere the mod refuses the vote). One in the
 Chamber is built into the mod since v0.22.0, so the profile loads no Lua
 script; `vg_vote_modes` lists the allowed modes. No
 mode is forced: without a vote the rotation plays the normal game.
