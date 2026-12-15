@@ -82,7 +82,13 @@ class TestBundledDatabase:
         # edition (covered by the private edition's own overlay test), so
         # the merged edition is byte-identical to the old single file plus
         # vg_banlist. Pinned on purpose: a lost entry must fail loudly.
-        assert len(db) == 674
+        # Mod v0.25.0: + 2 fun cvars (fire support, drop self grace), + 6
+        # aim-down-sights vg_fun_ads*, + 12 Juggernaut vg_mode_jug_*, + 35
+        # Freeze Tag vg_mode_ft_*, + 65 Blueprint vg_mode_bp_*, + 1
+        # vg_bot_freeze, - 3 dev cvars removed from the stable build
+        # (vanguard_dev, vanguard_hitbox_debug, vanguard_diag_dump):
+        # 674 + 121 - 3 = 792.
+        assert len(db) == 792
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via
@@ -121,6 +127,66 @@ class TestBundledDatabase:
         for name, value in expected.items():
             assert db[name].default == value, name
             assert db[name].category == "fun", name
+
+    def test_ads_cvars_match_the_mod_table(self) -> None:
+        # Mod v0.25.0 aim down sights: type, default and range of each
+        # cvar copied from the mod's one settings table
+        # (src/game/bg_vg_ads.c s_vg_ads_defs), all archived. Pinned so a
+        # typo in cvars.yaml cannot let the validator accept what the mod
+        # silently clamps (or reject what it accepts).
+        db = load_cvar_database(default_database_path())
+        expected = {
+            "vg_fun_ads":         ("bool",  0,   None),
+            "vg_fun_ads_spread":  ("float", 0.6, (0.1, 1.0)),
+            "vg_fun_ads_speed":   ("float", 0.6, (0.2, 1.0)),
+            "vg_fun_ads_zoom":    ("float", 1.2, (1.0, 2.0)),
+            "vg_fun_ads_time":    ("int",   200, (0, 1000)),
+        }
+        for name, (typ, default, rng) in expected.items():
+            cvar = db[name]
+            assert (cvar.type, cvar.default, cvar.archive, cvar.category) == (typ, default, True, "fun"), name
+            if rng is not None:
+                assert tuple(cvar.range) == rng, name
+        weapons = db["vg_fun_ads_weapons"]
+        # Bitmask of the live VG_ADS_GRP_* groups of mod v0.25.0
+        # (bg_vg_ads.h "Sniper split"): 1 pistols, 2 SMGs, 4 engineer
+        # rifles, 16 carried MG, 32 sniper rifles, 64 FG42. Bit 8 is
+        # retired (the mod drops it), so it must NOT be a flag: the
+        # validator then rejects it instead of writing a dead bit.
+        # Default 1 + 2 + 4 + 16 = 23 (no sniper rifles, no FG42).
+        assert weapons.type == "bitmask"
+        assert [f.value for f in weapons.flags] == [1, 2, 4, 16, 32, 64]
+        assert weapons.mask == 119 and weapons.default == 23 and weapons.archive
+        # The mod accepts 0 (range 0..127) as "no weapon can aim"; the
+        # zero label must say that, not "pistols only" (the dev-era rule).
+        assert weapons.zero_label == "no weapon can aim"
+
+    def test_v025_juggernaut_bot_freeze_and_removed_dev_cvars(self) -> None:
+        # Mod v0.25.0: the 12 Juggernaut cvars (src/game/bg_vg_juggernaut.c
+        # s_vg_jug_settings + the weapon word) with the mod's defaults and
+        # clamp ranges; vg_bot_freeze (bit mask 0..7, not archived); and
+        # the three dev cvars the stable build no longer has.
+        db = load_cvar_database(default_database_path())
+        jug = {
+            "health": (250, (50, 5000)), "dmg_taken": (70, (5, 100)),
+            "dmg_dealt": (150, (25, 1000)), "speed": (110, (50, 250)),
+            "score_sec": (1, (0, 100)), "score_kill": (2, (0, 100)),
+            "bounty": (5, (0, 100)), "winscore": (100, (0, 100000)),
+            "startdelay": (5, (0, 60)), "minplayers": (2, (2, 64)),
+            "maptime": (-1, (-1, 1440)),
+        }
+        for key, (default, rng) in jug.items():
+            cvar = db[f"vg_mode_jug_{key}"]
+            assert (cvar.type, cvar.default, tuple(cvar.range)) == ("int", default, rng), key
+            assert cvar.archive and cvar.category == "fun" and cvar.since_version == "v0.25.0", key
+        weapon = db["vg_mode_jug_weapon"]
+        assert weapon.type == "enum" and weapon.default == "flamer"
+        assert [o.value for o in weapon.options] == ["flamer", "mg", "panzer", "venom", "stock"]
+        freeze = db["vg_bot_freeze"]
+        assert freeze.type == "bitmask" and freeze.default == 0 and freeze.mask == 7
+        assert not freeze.archive and freeze.category == "bots"
+        for gone in ("vanguard_dev", "vanguard_hitbox_debug", "vanguard_diag_dump"):
+            assert gone not in db, gone
 
     def test_bundled_categories_are_ordered(self) -> None:
         db = load_cvar_database(default_database_path())

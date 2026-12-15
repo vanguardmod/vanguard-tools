@@ -89,12 +89,10 @@ class TestBundledProfiles:
             "team_maxFieldops": 1,
             "team_maxCovertops": 1,
             "vanguard_hitbox_strict": 1,
-            "vanguard_hitbox_debug": 0,
             "vanguard_netcode_profile": "cup",
             # Added in config-builder 0.5.0 (mod v0.8.1): explicit, so the
             # cup cfg states that the client cvar rules are on.
             "vanguard_cup_cvarrules": 1,
-            "vanguard_dev": 0,
             "vg_fun": 0,
             # 0.10.1: stated instead of coming from defaultpublic.config.
             "team_maxplayers": 6,
@@ -127,9 +125,7 @@ class TestBundledProfiles:
             "team_maxFieldops": -1,
             "team_maxCovertops": -1,
             "vanguard_hitbox_strict": 1,
-            "vanguard_hitbox_debug": 0,
             "vanguard_netcode_profile": "public",
-            "vanguard_dev": 0,
             "vg_fun": 1,
             "vg_fun_falldmg_dmg_10": 8,
             "vg_fun_falldmg_dmg_15": 12,
@@ -151,10 +147,12 @@ class TestBundledProfiles:
         ps = load_profile_set(default_profiles_path())
         resolved = ps.resolve("scrim")
         assert resolved.profile_name == "Practice / Scrim"
-        # Flag the two flips relative to _base explicitly so a
-        # regression here points at the right line.
-        assert resolved.values["vanguard_hitbox_debug"] == 1
-        assert resolved.values["vanguard_dev"] == 1
+        # Mod v0.25.0 removed the dev switches vanguard_hitbox_debug and
+        # vanguard_dev from the stable build ("dev functions removed"),
+        # so no preset may write them any more (they used to be the two
+        # Practice flips relative to _base).
+        assert "vanguard_hitbox_debug" not in resolved.values
+        assert "vanguard_dev" not in resolved.values
         # And the full shape — same key set the v0.1.0 inline dict had.
         assert resolved.values == {
             # From _base (0.6): placeholder instead of "ETLHost".
@@ -177,12 +175,10 @@ class TestBundledProfiles:
             "team_maxFieldops": -1,
             "team_maxCovertops": -1,
             "vanguard_hitbox_strict": 1,
-            "vanguard_hitbox_debug": 1,
             "vanguard_netcode_profile": "cup",
             # Scrim also runs the cup netcode profile, so it pins the
             # client cvar rules on as well (config-builder 0.5.0).
             "vanguard_cup_cvarrules": 1,
-            "vanguard_dev": 1,
             # 0.10.1: cup netcode profile -> engine anti-wallhack on.
             "sv_wh_active": 1,
         }

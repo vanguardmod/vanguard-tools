@@ -215,8 +215,11 @@ class TestBundledRequires:
         # cam cvars of mod v0.17.1 (vg_fun_hns_hidecam*) + the Hide 'n Seek
         # map time of mod v0.22.0 (vg_fun_hns_maptime; the vg_mode_*_maptime
         # cvars are not vg_fun_* and are not counted here) + the 9 fun
-        # movement cvars of mod v0.24.0 (vg_fun_aircontrol*, vg_fun_slide*).
-        assert len(subs) == 271
+        # movement cvars of mod v0.24.0 (vg_fun_aircontrol*, vg_fun_slide*)
+        # + the 2 cvars of mod v0.25.0 (vg_fun_nocharge_firesupport,
+        # vg_fun_drop_self_grace) + the 6 aim-down-sights cvars of mod
+        # v0.25.0 (vg_fun_ads*).
+        assert len(subs) == 279
         for name in subs:
             assert ("vg_fun", 1) in [(r.cvar, r.value) for r in db[name].requires], name
 
@@ -226,6 +229,17 @@ class TestBundledRequires:
                      "vg_fun_doublejump_stamina"):
             pairs = [(r.cvar, r.value) for r in db[name].requires]
             assert pairs == [("vg_fun", 1), ("vg_fun_doublejump", 1)], name
+
+    def test_ads_tunables_also_require_ads(self) -> None:
+        # Mod v0.25.0 aim down sights: the five tunables are only read
+        # while fun mode AND the ADS toggle are on (two-level requires,
+        # like double jump), the toggle itself only needs fun mode.
+        db = load_cvar_database(default_database_path())
+        assert [(r.cvar, r.value) for r in db["vg_fun_ads"].requires] == [("vg_fun", 1)]
+        for name in ("vg_fun_ads_spread", "vg_fun_ads_speed", "vg_fun_ads_zoom",
+                     "vg_fun_ads_time", "vg_fun_ads_weapons"):
+            pairs = [(r.cvar, r.value) for r in db[name].requires]
+            assert pairs == [("vg_fun", 1), ("vg_fun_ads", 1)], name
 
     def test_warmup_requires_dowarmup(self) -> None:
         db = load_cvar_database(default_database_path())

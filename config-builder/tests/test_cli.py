@@ -158,9 +158,19 @@ class TestListCvars:
         # toggle vg_banlist added to the anticheat category at the same
         # time: 685 - 12 + 1 = 674. The private edition lists its 12 back
         # (covered by the private edition's own overlay test).
+        # Mod v0.25.0 (dev functions removed, new modes and fun cvars):
+        #   + vg_fun_nocharge_firesupport, vg_fun_drop_self_grace  (2)
+        #   + six aim-down-sights cvars vg_fun_ads*                (6)
+        #   + Juggernaut vg_mode_jug_*                            (12)
+        #   + Freeze Tag vg_mode_ft_*                              (35)
+        #   + Blueprint vg_mode_bp_*                               (65)
+        #   + vg_bot_freeze                                        (1)
+        #   - vanguard_dev, vanguard_hitbox_debug, vanguard_diag_dump
+        #     (dev functions removed from the stable build)        (-3)
+        #   = 674 + 121 - 3 = 792.
         # each non-empty line starts with the cvar name.
         cvar_lines = [ln for ln in out.splitlines() if ln and not ln.startswith(" ")]
-        assert len(cvar_lines) == 674
+        assert len(cvar_lines) == 792
 
     def test_category_filter(
         self, capsys: pytest.CaptureFixture[str],
@@ -191,8 +201,10 @@ class TestListCvars:
         # 674 cvars in the PUBLIC base — same count as the text listing
         # test above (historical 685 minus the 12 private anti-cheat
         # cvars moved to the edition overlay plus the public vg_banlist
-        # toggle: 685 - 12 + 1 = 674).
-        assert len(data) == 674
+        # toggle: 685 - 12 + 1 = 674). Mod v0.25.0: + 121 new cvars
+        # (fun, ADS, Juggernaut, Freeze Tag, Blueprint, bot freeze) - 3
+        # removed dev cvars = 792 (breakdown in the text listing test).
+        assert len(data) == 792
         names = {entry["name"] for entry in data}
         assert "sv_fps" in names
 

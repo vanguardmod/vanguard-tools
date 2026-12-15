@@ -9,6 +9,46 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+### Added
+
+- **Freeze Tag (mod v0.25.0).** The game mode `freezetag` in the
+  `vg_mode` choices (label "(mod v0.25.0+)": an older mod plays the
+  normal game with it) and in the `vg_vote_modes` example, plus its 35
+  server cvars `vg_mode_ft_*` in the Fun tab: rounds, win limit, round
+  clock, sudden death, clock winner, countdown, banner, minimum players,
+  map time; thaw time, radius, line of sight, stacking, cap, decay,
+  auto-thaw, health and protection after a thaw, thaw spot, medic
+  syringe (`2` = boost, the default) and its boost; hazard rule and
+  delay, frozen view, late join; mines, strikes, team damage, round
+  cleanup, XP for thaws / wins / survivors, ice tint, markers and the
+  loadout. Defaults and ranges are the mod's settings table
+  (`bg_vg_freezetag.c`); every one needs `vg_fun 1`, the syringe boost
+  also `vg_mode_ft_syringe 2`. A new rule warns about
+  `vg_mode_ft_maptime 0` without a round or win limit (the map would
+  never end; the mod keeps the timelimit). EN + DE.
+- **Blueprint (mod v0.25.0).** The game mode `blueprint` in the
+  `vg_mode` choices (label "(mod v0.25.0+)") and in the `vg_vote_modes`
+  example, plus its 65 server cvars `vg_mode_bp_*` in the Fun tab: races,
+  win limit, race clock, overtime, countdown, banner, minimum players,
+  map time (default 0: the race has its own clock), maps without a
+  layout; respawn delay, base spawns and their radius; stages, costs,
+  build times, stacking, cap, charge cost, decay; power-on arm time,
+  countdown (default 30 s) and cost; satchel and dynamite sabotage (both
+  on), knockdown, shield, floor, margin; Foundry tick, stock, capture
+  time and decay, contest pause; carry limit, pickup rate, kill drop, its
+  spawn protection and which kills drop (`vg_mode_bp_killdropmode`:
+  catch-up by default, every kill, or none), pile life and cap, carry timeout and speed;
+  catch-up and its cap; field ops supply boost, time and cap; default
+  zone sizes; loadout, mines, strikes, race cleanup; XP for building,
+  hauling, sabotage, capture, carrier saves and wins; markers, carrier
+  visibility, victory camera. Defaults and ranges are the mod's settings
+  table (`bg_vg_blueprint.c`); every one needs `vg_fun 1`. The Foundry
+  and build site positions are not cvars (per-map layout files, placed in
+  game with `/vg_bp_place`). A new rule warns about
+  `vg_mode_bp_maptime 0` without a race or win limit; since maptime 0 is
+  the default, `vg_mode_bp_rounds 0` alone already triggers it (with the
+  "default applies" note). EN + DE.
+
 ### Changed
 
 - **Public / private edition split.** The config-builder now ships in two
@@ -59,6 +99,78 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
   cvar database into the private edition overlay. Public cvar count
   685 -> 674 (the 12 private cvars left, the public `vg_banlist` toggle
   joined). The private edition merges the 12 back.
+
+### Added (mod v0.25.0 cvars)
+
+- **`vg_fun_nocharge_firesupport`** (int, archived, default `30`, range
+  `-1`..`600`, Fun category, needs `vg_fun 1` and `vg_fun_nocharge 1`):
+  airstrikes and artillery strikes (each) per team and minute while no
+  charge cost is on; `0` = the stock budget, `-1` = no limit; never lower
+  than the stock budget. EN + DE.
+- **`vg_fun_drop_self_grace`** (int, archived, default `3000` ms, range
+  `0`..`60000`, Fun category, needs `vg_fun 1`): how long the dropper of
+  a `/vg_drop` grenade or clip cannot take it back just by touching it
+  (`+activate` always works). It was already a mod cvar but missing
+  here. EN + DE.
+- **Aim down sights** (fun feature of mod v0.25.0; all archived, Fun
+  category, ranges and defaults from the mod's settings table, settable
+  per map like every fun cvar):
+  - **`vg_fun_ads`** (bool, default `0`, needs `vg_fun 1`): players can
+    aim down the sights of their weapon (bind `+vg_ads`; hold, or toggle
+    with the client cvar `cg_vgAdsToggle 1`) for less spread at reduced
+    speed and a slight zoom.
+  - The tunables need `vg_fun 1` and `vg_fun_ads 1`:
+    **`vg_fun_ads_spread`** (float, `0.6`, `0.1`..`1.0`: bullet spread
+    multiplier at full aim), **`vg_fun_ads_speed`** (float, `0.6`,
+    `0.2`..`1.0`: movement speed multiplier at full aim, no sprinting
+    while aiming), **`vg_fun_ads_zoom`** (float, `1.2`, `1.0`..`2.0`:
+    view zoom at full aim), **`vg_fun_ads_time`** (int, `200` ms,
+    `0`..`1000`: time to raise and to lower the sights, `0` = instant),
+    **`vg_fun_ads_weapons`** (bitmask, default `23`, range `0`..`127`:
+    1 pistols, 2 SMGs, 4 engineer rifles Kar98 / Carbine, 16 carried
+    MG42 / Browning, 32 sniper rifles K43 / Garand without scope, 64 FG42
+    without scope; sniper rifles and FG42 are off by default; bit 8 is
+    retired in the mod and not offered; `0` = no weapon can aim).
+  - EN + DE. New tests pin the entries to the mod's table and the
+    two-level `requires`.
+- **Juggernaut (mod v0.25.0).** The game mode `juggernaut` in the
+  `vg_mode` choices (label "(mod v0.25.0+)") and in the `vg_vote_modes`
+  example, plus its 12 server cvars `vg_mode_jug_*` in the Fun tab:
+  health, damage taken / dealt, speed, points per second / kill, bounty,
+  win score, start delay, minimum players, map time and the heavy weapon
+  (`flamer`, `mg`, `panzer`, `venom`, `stock`). Defaults and ranges are
+  the mod's settings table (`bg_vg_juggernaut.c`); every one needs
+  `vg_fun 1`. A new rule warns about `vg_mode_jug_maptime 0` with
+  `vg_mode_jug_winscore 0` (the map would never end; the mod keeps the
+  timelimit). EN + DE.
+- **`vg_bot_freeze`** (bitmask, default `0`, not archived, Bots tab):
+  bot freeze for tests and practice; 1 bots don't move, 2 hold fire,
+  4 don't turn (3 = standing targets, 7 = statues). Humans are never
+  affected; a server restart switches it off. EN + DE.
+- Public cvar count 674 -> 792: + 2 fun cvars, + 6 aim-down-sights,
+  + 12 Juggernaut, + 35 Freeze Tag, + 65 Blueprint, + 1 bot freeze,
+  - 3 removed dev cvars (see Removed). Goldens regenerated.
+
+### Removed (mod v0.25.0: dev functions removed)
+
+- **`vanguard_dev`, `vanguard_hitbox_debug`, `vanguard_diag_dump`.**
+  Mod v0.25.0 removed its dev and diagnostic functions from the stable
+  build, so the catalogue no longer lists these three cvars. The
+  **Practice / Scrim** preset no longer writes `vanguard_dev 1` and
+  `vanguard_hitbox_debug 1` (and the base preset no longer writes them
+  as `0`); its description now reads "Fast practice loop: no warmup,
+  open classes, cup netcode". `docs/CLI_USAGE.md` and
+  `docs/PROFILE_FORMAT.md` examples updated.
+  EN + DE.
+
+### Fixed
+
+- **`team_maxAirstrikes` / `team_maxArtillery` descriptions.** They said
+  "0 = no limit". `0` means the stock budget (field ops in the team,
+  counted 2 to 6, x players x `g_heavyWeaponRestriction` %); there is no
+  limit only when `g_heavyWeaponRestriction` is `0` as well. The
+  `vg_fun_nocharge` description now points to the new fire-support
+  cvar. EN + DE.
 
 ## [0.22.1] — 2026-12-09
 
