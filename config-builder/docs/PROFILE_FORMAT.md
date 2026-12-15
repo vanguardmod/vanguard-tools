@@ -12,7 +12,7 @@ config-builder/src/vanguard_config_builder/data/profiles/
 ├── _base.yaml      # shared defaults inherited by every concrete profile
 ├── cup.yaml        # ESL-ready competitive setup
 ├── public.yaml     # 32-slot pub setup
-└── scrim.yaml      # Practice/Scrim with diagnostics on
+└── scrim.yaml      # Practice/Scrim: no warmup, open classes, cup netcode
 ```
 
 Each `*.yaml` file becomes a profile. The filename stem (without the
@@ -174,7 +174,7 @@ Example — a "small private LAN" profile:
 ```yaml
 # config-builder/src/vanguard_config_builder/data/profiles/lan.yaml
 profile_name: "Private LAN"
-description: "8-slot LAN scrim, fast restart, dev features off"
+description: "8-slot LAN scrim, fast restart"
 extends: _base
 
 overrides:

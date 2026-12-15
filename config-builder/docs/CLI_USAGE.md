@@ -307,13 +307,13 @@ listed.
 $ vanguard-config-builder list-profiles
 cup         Cup / Tournament
             ESL-ready competitive setup (40fps, 6v6, strict class limits)
-            (chain: cup <- _base, 19 cvars)
+            (chain: cup <- _base, 24 cvars)
 public      Public Server
             32-slot pub setup (20fps, no friendly fire, unlimited classes)
-            (chain: public <- _base, 19 cvars)
+            (chain: public <- _base, 31 cvars)
 scrim       Practice / Scrim
-            Fast practice loop with diagnostics enabled
-            (chain: scrim <- _base, 19 cvars)
+            Fast practice loop: no warmup, open classes, cup netcode
+            (chain: scrim <- _base, 21 cvars)
 ```
 
 Exit code: always `0` unless a profile YAML is broken.
@@ -392,7 +392,7 @@ produce identical output (good for `git diff`-style review).
 $ vanguard-config-builder diff /etc/vanguard/server.cfg.before \
                                /etc/vanguard/server.cfg.after
 # /etc/vanguard/server.cfg.before vs /etc/vanguard/server.cfg.after (3 change(s))
-+ vanguard_dev = 1
++ vg_bot_freeze = 3
 - g_warmup = 30
 ~ sv_fps: 20 -> 40
 ```

@@ -1,18 +1,20 @@
 # =============================================================================
-# Practice / Scrim profile — fast iteration, diagnostics on.
+# Practice / Scrim profile — fast iteration.
 # -----------------------------------------------------------------------------
 # Inherits the shared baseline from _base.yaml. Differs from cup in
 # that warmup is off (faster restart loops), unlimited classes,
-# slightly larger slot count, and the strict-hitbox debug log + dev
-# features are enabled so players can capture VG_DIAG output during
-# practice rounds.
+# slightly larger slot count. Until mod v0.24.1 it also switched on the
+# strict-hitbox debug log and the dev mode (vanguard_hitbox_debug 1,
+# vanguard_dev 1); mod v0.25.0 removed both from the stable build ("dev
+# functions removed"), so the preset no longer writes them (they would
+# only create inert cvars).
 #
 # Like public.yaml, g_warmup is explicitly overridden to 0 to keep
 # the validator's warmup-vs-doWarmup cross-cvar rule clean.
 # =============================================================================
 
 profile_name: "Practice / Scrim"
-description: "Fast practice loop with diagnostics enabled"
+description: "Fast practice loop: no warmup, open classes, cup netcode"
 extends: _base
 
 overrides:
@@ -26,13 +28,11 @@ overrides:
   team_maxEngineers: -1
   team_maxFieldops: -1
   team_maxCovertops: -1
-  vanguard_hitbox_debug: 1
   vanguard_netcode_profile: cup
   # Explicit although 1 is the mod default (v0.8.1): the cup netcode
   # profile's client cvar rules are part of what this preset promises,
   # so the generated cfg states it instead of relying on the default.
   vanguard_cup_cvarrules: 1
-  vanguard_dev: 1
   # 0.10.1: practice runs the cup netcode profile, so it gets the cup's
   # engine anti-wallhack too (the mod's integrity check flags the server
   # as less protected otherwise).

@@ -2,10 +2,10 @@
 # Base profile — shared baseline for all concrete VanguardMod profiles.
 # -----------------------------------------------------------------------------
 # Carries the cvar values that are identical across the v0.1.0 Cup,
-# Public, and Practice profiles, plus a couple of cvar defaults that
-# concrete profiles selectively override (vanguard_hitbox_debug,
-# vanguard_dev — Practice flips these to 1; everyone else keeps the
-# base value of 0).
+# Public, and Practice profiles. Until mod v0.24.1 it also carried
+# vanguard_hitbox_debug 0 / vanguard_dev 0 for Practice to flip to 1;
+# mod v0.25.0 removed both dev switches from the stable build ("dev
+# functions removed"), so no profile sets them any more.
 #
 # By naming convention this file starts with `_`, which means
 # ProfileSet.list_names() filters it out — server admins selecting a
@@ -35,5 +35,3 @@ values:
   g_antiwarp: 1
   g_warmup: 30                  # NOT the engine default (60); concrete profiles override
   vanguard_hitbox_strict: 1
-  vanguard_hitbox_debug: 0
-  vanguard_dev: 0

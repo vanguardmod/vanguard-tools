@@ -1671,7 +1671,7 @@ cvars:
     default: 0.0
     range: [0.0, 60.0]
     category: teams
-    description: "Airstrikes per team per minute; 0 = no limit"
+    description: "Airstrikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
     archive: false
     secret: false
 
@@ -1680,7 +1680,7 @@ cvars:
     default: 0.0
     range: [0.0, 60.0]
     category: teams
-    description: "Artillery strikes per team per minute; 0 = no limit"
+    description: "Artillery strikes per team per minute; 0 = the stock budget (field ops in the team, 2 to 6, x players x g_heavyWeaponRestriction %); no limit only when g_heavyWeaponRestriction is 0 too"
     archive: false
     secret: false
 
@@ -2587,6 +2587,27 @@ cvars:
     # snapshot: tests/data/release_status.json).
     release: { status: unavailable, reason: "ETLEGACY_DEBUG, FEATURE_OMNIBOT" }
 
+  # Mod v0.25.0 bot freeze (src/game/g_vg_botfreeze.c / _core.c, ADMIN.md
+  # "Bot freeze"): a test and practice tool, the game filters every bot's
+  # command. A bit mask 0..7; the mod clamps anything else and writes the
+  # clamped value back. Registered without CVAR_ARCHIVE on purpose (a
+  # server restart switches it off), hence archive: false. No requires:
+  # it works without Omni-bot loaded and on cup servers too (rcon / !bot
+  # freeze / admin BOT FREEZE page switch it at runtime as well).
+  vg_bot_freeze:
+    type: bitmask
+    default: 0
+    flags:
+      - { value: 1, label: "Bots do not move" }
+      - { value: 2, label: "Bots hold fire" }
+      - { value: 4, label: "Bots do not turn" }
+    zero_label: "off (bots move and fight normally)"
+    category: bots
+    description: "Bot freeze for tests / practice (bit mask): 1 bots don't move, 2 hold fire, 4 don't turn; 3 = standing targets, 7 = statues, 0 = off. Humans are never affected; not saved."
+    archive: false
+    secret: false
+    since_version: "v0.25.0"
+
   # ---------------------------------------------------------------------------
   # Engine, Lua & Debug
   # Memory, watchdog, Lua, server time and ETLegacy debug switches
@@ -2804,21 +2825,10 @@ cvars:
     archive: true
     secret: false
 
-  vanguard_hitbox_debug:
-    type: bool
-    default: 0
-    category: hitbox
-    description: "Print VG_DIAG strict-hitbox reject lines to log"
-    archive: false
-    secret: false
-
-  vanguard_diag_dump:
-    type: bool
-    default: 0
-    category: hitbox
-    description: "One-shot capsule diagnostic dump (auto-resets)"
-    archive: false
-    secret: false
+  # vanguard_hitbox_debug and vanguard_diag_dump were listed here until
+  # mod v0.24.1. Mod v0.25.0 removed them from the stable build ("dev
+  # functions removed": the hitbox debug overlay and the diagnostic
+  # prints are dev-only now), so the catalogue no longer offers them.
 
   vanguard_dmg_head:
     type: float
@@ -2944,15 +2954,10 @@ cvars:
   # Anti-Cheat / Dev
   # ETLegacy anti-wallhack and VanguardMod diagnostics
   # sv_wh_* need an engine built with FEATURE_ANTICHEAT (ETLegacy default: on).
+  # vanguard_dev (the dev-mode switch) was listed here until mod v0.24.1;
+  # mod v0.25.0 removed it from the stable build together with the other
+  # dev functions, so it is gone from the catalogue too.
   # ---------------------------------------------------------------------------
-  vanguard_dev:
-    type: bool
-    default: 0
-    category: anticheat
-    description: "Enable dev features (gates cg_vanguardDevMultibox etc.)"
-    archive: false
-    secret: false
-
   vanguard_perf_stats:
     type: bool
     default: 0
@@ -3493,6 +3498,122 @@ cvars:
     requires:
       - { cvar: vg_fun, value: 1 }
       - { cvar: vg_fun_slide, value: 1 }
+
+  # Mod v0.25.0 fun mode: aim down sights (iron sights). Why these
+  # entries: the builder must offer and range-check the six new cvars
+  # like the other fun cvars. All six come from ONE table in the mod
+  # (src/game/bg_vg_ads.c s_vg_ads_defs: name, default, min, max),
+  # registered CVAR_ARCHIVE through the fun registry and clamped there,
+  # so the ranges below are copied from that table and the validator
+  # flags what the mod would silently clamp. Only read while vg_fun is 1
+  # (a cup server always plays stock), settable per map (.vgfun /
+  # worldspawn) like every fun setting. The toggle defaults to 0 (fun
+  # features are opt-in); the five tunables only matter while it is on,
+  # hence the two-level `requires` like air control above. Players aim
+  # with the bind +vg_ads (hold; the client cvar cg_vgAdsToggle 1 makes
+  # it a toggle). The mod also switches ADS off while the Trickjump mode
+  # runs (it changes movement speed, records stay comparable) -- nothing
+  # to model here, the mode decides at run time.
+  vg_fun_ads:
+    type: bool
+    default: 0
+    category: fun
+    description: "Aim down sights: players can aim down the sights of their weapon (bind +vg_ads; hold, or toggle with cg_vgAdsToggle 1) for less spread at reduced speed and a slight zoom"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Server-side: the bullet spread is multiplied by this at full aim
+  # (scaled in between while the sights come up).
+  vg_fun_ads_spread:
+    type: float
+    default: 0.6
+    range: [0.1, 1.0]
+    category: fun
+    description: "Aim down sights: bullet spread multiplier at full aim (1.0 = no accuracy bonus)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # Minimum 0.2 in the mod: a server cannot root aiming players to the
+  # spot by accident.
+  vg_fun_ads_speed:
+    type: float
+    default: 0.6
+    range: [0.2, 1.0]
+    category: fun
+    description: "Aim down sights: movement speed multiplier at full aim (no sprinting while aiming)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # Maximum 2.0 in the mod: ADS must not turn every gun into a scope.
+  vg_fun_ads_zoom:
+    type: float
+    default: 1.2
+    range: [1.0, 2.0]
+    category: fun
+    description: "Aim down sights: view zoom factor at full aim (1.0 = no zoom)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  vg_fun_ads_time:
+    type: int
+    default: 200
+    range: [0, 1000]
+    category: fun
+    description: "Aim down sights: ms to raise the sights fully, and the same to lower them (0 = instant)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
+
+  # The groups are VG_ADS_GRP_* in the mod (src/game/bg_vg_ads.h). The mod
+  # clamps the value to 1..31, so 0 (no box ticked) is raised to 1 =
+  # pistols only; zero_label says so instead of suggesting "none". Never
+  # aimable, whatever the mask: akimbo pistols, scoped rifles (they keep
+  # their scope), set-up / mounted MGs, mortar, Panzerfaust / Bazooka,
+  # flamethrower, knives, grenades, tools.
+  # Mod v0.25.0 bit layout (src/game/bg_vg_ads.h, "Sniper split"): the
+  # covert ops' K43 / Garand got their own bit 32 and the FG42 moved to
+  # bit 64, both off by default, so the default is 1 + 2 + 4 + 16 = 23.
+  # Bit 8 is RETIRED (the mod drops it before it publishes the mask), so
+  # it is not offered as a flag: the builder then rejects a value with
+  # bit 8 as an unknown bit instead of writing a bit the mod ignores.
+  # 0 is legal in the mod (range 0..127) and means "no weapon can aim".
+  vg_fun_ads_weapons:
+    type: bitmask
+    default: 23
+    flags:
+      - { value: 1, label: "Pistols (Luger, Colt, silenced; not akimbo)" }
+      - { value: 2, label: "SMGs (MP40, Thompson, Sten, MP34)" }
+      - { value: 4, label: "Engineer rifles (Kar98, Carbine; not in rifle-grenade mode)" }
+      - { value: 16, label: "Carried MG42 / Browning (not set up)" }
+      - { value: 32, label: "Sniper rifles K43 / Garand without scope" }
+      - { value: 64, label: "FG42 without scope" }
+    zero_label: "no weapon can aim"
+    category: fun
+    description: "Aim down sights: weapon groups that can aim (never: akimbo pistols, scoped rifles, set-up MGs, mortar, rocket launchers, flamethrower, knives, grenades, tools)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_ads, value: 1 }
 
   vg_fun_fastreload_multiplier:
     type: float
@@ -4318,7 +4439,7 @@ cvars:
     type: bool
     default: 0
     category: fun
-    description: "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay"
+    description: "The charge bar never empties (packs, mines, airstrikes, panzer, ...); team limits stay, the airstrike and artillery budget is raised by vg_fun_nocharge_firesupport"
     archive: false
     secret: false
     since_version: "v0.13.0"
@@ -4355,6 +4476,23 @@ cvars:
     since_version: "v0.13.0"
     requires:
       - { cvar: vg_fun, value: 1 }
+
+  # v0.25.0: the fire-support budget while no charge cost is on (mod:
+  # src/game/g_weapon.c G_VG_FunFireSupport, docs/VG_FUN_MODE.md "Fire
+  # support with no charge cost"). Registered CVAR_ARCHIVE through
+  # vg_Fun_RegisterCvar, clamped to -1..600 by the mod (vg_FS_Clamp).
+  vg_fun_nocharge_firesupport:
+    type: int
+    default: 30
+    range: [-1, 600]
+    category: fun
+    description: "Airstrikes and artillery strikes (each) per team and minute while no charge cost is on; 0 = the stock budget, -1 = no limit; never lower than the stock budget"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_fun_nocharge, value: 1 }
 
   vg_fun_crazygravity:
     type: bool
@@ -5623,6 +5761,20 @@ cvars:
     archive: true
     secret: false
     since_version: "v0.13.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # v0.25.0: the self-pickup grace of /vg_drop became a cvar (mod:
+  # src/game/g_vg_fun_a.c, registered CVAR_ARCHIVE, clamped 0..60000).
+  vg_fun_drop_self_grace:
+    type: int
+    default: 3000
+    range: [0, 60000]
+    category: fun
+    description: "/vg_drop: ms before the dropper picks his own drop up again by touching it (0 = at once; +activate always works)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
     requires:
       - { cvar: vg_fun, value: 1 }
 
@@ -6980,7 +7132,11 @@ cvars:
   # fourth, Last Man Standing ("lms") and 1v1 Duel ("duel", both mod
   # v0.21.0, own blocks after Trickjump) the fifth and sixth, One in the
   # Chamber ("oitc", mod v0.22.0, own block after Duel; was a Lua example
-  # before) the seventh; Lua modes (vg.mode_register) share the table.
+  # before) the seventh, Juggernaut ("juggernaut", mod v0.25.0, own
+  # block after One in the Chamber), Freeze Tag ("freezetag", mod v0.25.0,
+  # own block after Juggernaut) and Blueprint ("blueprint", mod v0.25.0, own
+  # block after Freeze Tag) the next ones in the stable line; Lua modes
+  # (vg.mode_register) share the table.
   # Placed right after the Hide 'n Seek block because today hns is the
   # only mode and vg_fun_hns 1 is its old switch.
   #
@@ -7021,6 +7177,20 @@ cvars:
       # "oitc-teams"), so it gets the "(mod vX.Y.Z+)" suffix too: an older
       # mod without that Lua script plays the normal game with this word.
       - { value: "oitc", label: "One in the Chamber (one pistol bullet, a kill gives it back, mod v0.22.0+)" }
+      # Juggernaut (mod v0.25.0, own block after One in the Chamber), same
+      # "(mod vX.Y.Z+)" rule: an older mod does not know the word and plays
+      # the normal game.
+      - { value: "juggernaut", label: "Juggernaut (one buffed player, his killer takes the crown, mod v0.25.0+)" }
+      # Freeze Tag (mod v0.25.0, own block after Juggernaut), same
+      # "(mod vX.Y.Z+)" rule: an older mod does not know the word and plays
+      # the normal game.
+      - { value: "freezetag", label: "Freeze Tag (killed players freeze, team mates thaw them, mod v0.25.0+)" }
+      # Blueprint (mod v0.25.0, own block after Freeze Tag), same
+      # "(mod vX.Y.Z+)" rule. A map also needs a layout file
+      # (blueprint/<map>.vgbp; the mod ships oasis, radar, railgun and
+      # goldrush): without one the mod plays the normal game until an
+      # admin places it with /vg_bp_place (vg_mode_bp_nosites 1).
+      - { value: "blueprint", label: "Blueprint (race to build a structure from Foundry salvage, mod v0.25.0+)" }
     category: fun
     description: "Game mode of the fun server (also !mode and /callvote mode); a map's own vg_mode beats this value"
     archive: true
@@ -7054,15 +7224,16 @@ cvars:
   # extra requirement on vg_vote_allow_mode: with votes off, setting
   # the list earns the usual "has no effect" warning.
   # The example in the description names every built-in mode word
-  # (hns gungame zombie trickjump lms duel oitc) so an admin can copy it
-  # as a starting list; keep it in step when the mod adds a mode. oitc is
-  # built in since mod v0.22.0, hence listed now; Lua-only modes (such as
-  # the example "oitc-teams") are server-specific and stay out.
+  # (hns gungame zombie trickjump lms duel oitc juggernaut freezetag blueprint) so an
+  # admin can copy it as a starting list; keep it in step when the mod adds
+  # a mode. oitc is built in since mod v0.22.0, juggernaut, freezetag and
+  # blueprint since v0.25.0, hence listed; Lua-only modes (such as the example
+  # "oitc-teams") are server-specific and stay out.
   vg_vote_modes:
     type: string
     default: ""
     category: voting
-    description: "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc); empty or * = every mode, none can always be voted"
+    description: "Game modes a vote may pick, separated by blanks or commas (e.g. hns gungame zombie trickjump lms duel oitc juggernaut freezetag blueprint); empty or * = every mode, none can always be voted"
     archive: true
     secret: false
     since_version: "v0.18.0"
@@ -8591,6 +8762,1513 @@ cvars:
     requires:
       - { cvar: vg_fun, value: 1 }
 
+  # ---------------------------------------------------------------------------
+  # Juggernaut (VanguardMod v0.25.0, game mode "juggernaut" of the framework
+  # above; docs/GAME_MODES.md "Juggernaut"). Free-for-all, no rounds: one
+  # player is crowned the Juggernaut (more health, takes less and deals
+  # more damage, a little faster, a heavy weapon); whoever kills him takes
+  # the crown and a bounty. Points for every second survived as the
+  # Juggernaut and for his kills; first to the win score wins the map.
+  #
+  # Same rules as the LMS / Duel / OITC blocks: they require vg_fun 1 only
+  # (the mode is often started by vote, !mode or a map's own vg_mode), all
+  # are CVAR_ARCHIVE, fun-only and settable per map through .vgfun;
+  # defaults and ranges equal the mod's settings table
+  # (src/game/bg_vg_juggernaut.c), which clamps every value.
+  # ---------------------------------------------------------------------------
+  vg_mode_jug_health:
+    type: int
+    default: 250
+    range: [50, 5000]
+    category: fun
+    description: "Juggernaut: max health of the Juggernaut"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_dmg_taken:
+    type: int
+    default: 70
+    range: [5, 100]
+    category: fun
+    description: "Juggernaut: percent of incoming damage the Juggernaut takes (below 100 = tougher)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_dmg_dealt:
+    type: int
+    default: 150
+    range: [25, 1000]
+    category: fun
+    description: "Juggernaut: percent of the Juggernaut's outgoing damage (above 100 = harder hits)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_speed:
+    type: int
+    default: 110
+    range: [50, 250]
+    category: fun
+    description: "Juggernaut: the Juggernaut's move speed in percent of normal"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_score_sec:
+    type: int
+    default: 1
+    range: [0, 100]
+    category: fun
+    description: "Juggernaut: points per second the Juggernaut survives"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_score_kill:
+    type: int
+    default: 2
+    range: [0, 100]
+    category: fun
+    description: "Juggernaut: points per kill of the Juggernaut"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_bounty:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Juggernaut: points for the player who kills the Juggernaut (and takes the crown)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_winscore:
+    type: int
+    default: 100
+    range: [0, 100000]
+    category: fun
+    description: "Juggernaut: first to this score wins the map (0 = no score cap, the map clock decides)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_startdelay:
+    type: int
+    default: 5
+    range: [0, 60]
+    category: fun
+    description: "Juggernaut: seconds before the first Juggernaut is crowned"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_jug_minplayers:
+    type: int
+    default: 2
+    range: [2, 64]
+    category: fun
+    description: "Juggernaut: players on Axis / Allies needed to start (bots count)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Map clock of the framework, same meaning as vg_mode_oitc_maptime.
+  # Juggernaut has no rounds: its map-end limit is the win score, so
+  # maptime 0 together with winscore 0 never ends the map (rule
+  # vg-mode-jug-maptime-needs-limit at the end of this file).
+  vg_mode_jug_maptime:
+    type: int
+    default: -1
+    range: [-1, 1440]
+    category: fun
+    description: "Juggernaut: map time in minutes (-1 = the map's timelimit, 0 = the win score ends the map, N = the map ends N minutes after the mode started)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # A word, not a number (bg_vg_juggernaut.c vg_Jug_WeaponWord): the mod
+  # reads it case-insensitively and turns any unknown word into the
+  # default flamer, so the builder offers exactly the five known words.
+  # venom needs the server's Venom fun weapon, else the mod falls back
+  # to the flamer.
+  vg_mode_jug_weapon:
+    type: enum
+    default: "flamer"
+    options:
+      - { value: "flamer", label: "Flamethrower" }
+      - { value: "mg", label: "MG42 / Browning" }
+      - { value: "panzer", label: "Panzerfaust / Bazooka" }
+      - { value: "venom", label: "Venom minigun (needs the Venom fun weapon, else the flamethrower)" }
+      - { value: "stock", label: "No special weapon, only the buffs" }
+    category: fun
+    description: "Juggernaut: the heavy weapon the Juggernaut carries"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # ---------------------------------------------------------------------------
+  # Freeze Tag (VanguardMod v0.25.0, game mode "freezetag" of the framework
+  # above; docs/GAME_MODES.md "Freeze Tag"). Team rounds: a killed player is not dead but FROZEN where he
+  # fell (ET's wounded state, held down: no tap-out, no bleed-out, never
+  # gibbed); team mates thaw him by standing next to him, a medic's
+  # syringe boosts the bar, and the team that has nobody standing loses
+  # the round. Auto-thaw and sudden death make every round end. Runs on
+  # Last Man Standing's round machine (team variant), like One in the
+  # Chamber.
+  #
+  # Same rules as the LMS / Duel / OITC blocks: they require vg_fun 1 only
+  # (the mode is often started by vote, !mode or a map's own vg_mode), all
+  # are CVAR_ARCHIVE, fun-only and settable per map through .vgfun;
+  # defaults and ranges equal the mod's settings table
+  # (src/game/bg_vg_freezetag.c), which clamps every value. The defaults
+  # are the owner's choices of 2026-12-13 (syringe boost, objectives off,
+  # full-reset rounds) and stay changeable. Only the cvars the mod
+  # registers are listed: the later-phase ideas of the design (rolling
+  # rounds, a thaw beam, shattering, the objective hybrid) get their
+  # entries when the mod ships them. The two player options cg_vgFtHud
+  # and cg_vgFtCam are client cvars and, like cg_vgTjHud, not part of a
+  # server config.
+  # ---------------------------------------------------------------------------
+  vg_mode_ft_rounds:
+    type: int
+    default: 9
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: rounds per map (0 = until the timelimit or the win limit)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # The win limit is what makes the default a best of 9: the map ends
+  # as soon as one team cannot be caught any more.
+  vg_mode_ft_wins:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: a team with this many round wins ends the map early (0 = off); 9 rounds and 5 wins make a best of 9"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_roundtime:
+    type: int
+    default: 300
+    range: [0, 3600]
+    category: fun
+    description: "Freeze Tag: round clock in seconds (0 = none)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Sudden death is the genre's answer to endless rounds: frozen
+  # players stay frozen, so the round has to end. Needs a round clock
+  # (vg_mode_ft_roundtime above 0) to do anything.
+  vg_mode_ft_suddendeath:
+    type: int
+    default: 60
+    range: [0, 600]
+    category: fun
+    description: "Freeze Tag: last seconds of the round clock in which nobody thaws any more, not even by the syringe or the auto-thaw (0 = off; at least the round time = from the round start)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_timewin:
+    type: enum
+    default: "1"
+    options:
+      - { value: "1", label: "The team with more players standing wins (equal = draw)" }
+      - { value: "0", label: "Always a draw" }
+    category: fun
+    description: "Freeze Tag: who wins when the round clock runs out"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_preptime:
+    type: int
+    default: 8
+    range: [3, 60]
+    category: fun
+    description: "Freeze Tag: seconds of countdown before each round (nobody can be hurt)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_endtime:
+    type: int
+    default: 6
+    range: [3, 60]
+    category: fun
+    description: "Freeze Tag: seconds the round result banner shows"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_minplayers:
+    type: int
+    default: 2
+    range: [2, 64]
+    category: fun
+    description: "Freeze Tag: players on Axis and Allies needed to start a round, at least one per team (bots count)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same map-time rule as every built-in mode (mod v0.22.0): see
+  # vg_mode_oitc_maptime above and the rule at the end of this file.
+  vg_mode_ft_maptime:
+    type: int
+    default: -1
+    range: [-1, 1440]
+    category: fun
+    description: "Freeze Tag: map time in minutes (-1 = the map's timelimit, 0 = the round limit or the win limit ends the map, N = the map ends N minutes after the mode started)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawtime:
+    type: int
+    default: 3000
+    range: [250, 30000]
+    category: fun
+    description: "Freeze Tag: milliseconds one team mate needs to thaw a frozen player by standing next to him"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawradius:
+    type: int
+    default: 100
+    range: [32, 512]
+    category: fun
+    description: "Freeze Tag: distance in units around the body (also in height) within which team mates thaw it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawsight:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: a thawer needs a clear line of sight to the body (no thawing through walls or floors)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawstack:
+    type: int
+    default: 50
+    range: [0, 200]
+    category: fun
+    description: "Freeze Tag: extra thaw speed in percent for every additional thawer (0 = no stacking)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawmax:
+    type: int
+    default: 3
+    range: [1, 8]
+    category: fun
+    description: "Freeze Tag: most thawers that count at once"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawdecay:
+    type: int
+    default: 33
+    range: [0, 500]
+    category: fun
+    description: "Freeze Tag: percent of a full thaw bar lost per second while nobody thaws (0 = progress is kept)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_autothaw:
+    type: int
+    default: 90
+    range: [0, 600]
+    category: fun
+    description: "Freeze Tag: seconds after which a frozen player thaws by himself (0 = never; not in sudden death)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawhealth:
+    type: int
+    default: 100
+    range: [1, 100]
+    category: fun
+    description: "Freeze Tag: health after a thaw, in percent of the max health"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawprotect:
+    type: int
+    default: 2
+    range: [0, 10]
+    category: fun
+    description: "Freeze Tag: seconds of protection after a thaw; it ends early when the player fires (0 = none)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_thawspot:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Stand up at the body" }
+      - { value: "1", label: "Respawn at the team spawn" }
+    category: fun
+    description: "Freeze Tag: where a thawed player stands up"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # The owner's choice (2026-12-13) is the boost: medics stay useful,
+  # but every player can rescue every other; an instant thaw would make
+  # medics mandatory. All three stay selectable.
+  vg_mode_ft_syringe:
+    type: enum
+    default: "2"
+    options:
+      - { value: "0", label: "No effect on frozen team mates" }
+      - { value: "1", label: "One jab thaws at once (the stock revive)" }
+      - { value: "2", label: "One jab adds vg_mode_ft_syringeboost percent to the thaw bar" }
+    category: fun
+    description: "Freeze Tag: the medic syringe on a frozen team mate"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Only read with the boost (vg_mode_ft_syringe 2), hence the extra
+  # requirement: with 0 or 1 a set value earns the "no effect" warning.
+  vg_mode_ft_syringeboost:
+    type: int
+    default: 50
+    range: [1, 100]
+    category: fun
+    description: "Freeze Tag: percent of a full thaw bar one syringe jab adds (with vg_mode_ft_syringe 2)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+      - { cvar: vg_mode_ft_syringe, value: "2" }
+
+  # So a team never loses a frozen member nobody can reach.
+  vg_mode_ft_hazard:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Moved to the team spawn, still frozen" }
+      - { value: "1", label: "Thawed at the team spawn" }
+    category: fun
+    description: "Freeze Tag: a body that takes damage from the map (water, lava, a death zone)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_hazarddelay:
+    type: int
+    default: 3
+    range: [0, 30]
+    category: fun
+    description: "Freeze Tag: seconds before a body hit by the map is moved or thawed"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # 2 is a later phase; the mod accepts it today and plays it as 1, so
+  # a config written for the later version keeps working.
+  vg_mode_ft_frozenview:
+    type: enum
+    default: "1"
+    options:
+      - { value: "0", label: "Body view only" }
+      - { value: "1", label: "Also orbit around the own body (player option cg_vgFtCam)" }
+      - { value: "2", label: "Also follow living team mates (planned; acts like 1 for now)" }
+    category: fun
+    description: "Freeze Tag: views a frozen player may use"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_latejoin:
+    type: enum
+    default: "0"
+    options:
+      - { value: "0", label: "Wait for the next round" }
+      - { value: "1", label: "Join frozen at the team spawn" }
+    category: fun
+    description: "Freeze Tag: a player who joins while a round runs"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_mines:
+    type: bool
+    default: 0
+    category: fun
+    description: "Freeze Tag: engineers keep their landmines (off by default: a mine next to a frozen body is a trap the thawer cannot see)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_airstrikes:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: air strikes and artillery are allowed"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_teamdamage:
+    type: enum
+    default: "-1"
+    options:
+      - { value: "-1", label: "As g_friendlyFire" }
+      - { value: "0", label: "Never" }
+      - { value: "1", label: "Always" }
+    category: fun
+    description: "Freeze Tag: damage between team mates"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_cleanup:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: remove landmines, dynamite, satchels, smoke and pending strikes at every round start"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_thaw:
+    type: int
+    default: 3
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: battle-sense XP for every thawer when a thaw completes"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_win:
+    type: int
+    default: 10
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: battle-sense XP for every player of the team that wins the round"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_xp_survive:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Freeze Tag: extra battle-sense XP for every winner still standing at the end of the round"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_tint:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: frozen players get a pale ice look"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_ft_markers:
+    type: bool
+    default: 1
+    category: fun
+    description: "Freeze Tag: every class sees frozen team mates (the revive sprite and the command map icon), not only medics"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same choices and labels as vg_mode_lms_weapon (shared German
+  # texts); an unknown word means "class" in the mod.
+  vg_mode_ft_weapon:
+    type: enum
+    default: "class"
+    options:
+      - { value: "class", label: "Normal class weapons (a running weapon war included)" }
+      - { value: "knife", label: "Knife only" }
+      - { value: "pistol", label: "Luger / Colt (mod v0.14.0+)" }
+      - { value: "smg", label: "MP40 / Thompson (mod v0.14.0+)" }
+      - { value: "rifle", label: "Kar98 / M1 Carbine (no rifle grenades)" }
+      - { value: "sniper", label: "Scoped K43 / Garand" }
+      - { value: "panzer", label: "Panzerfaust / Bazooka" }
+      - { value: "grenade", label: "Hand grenades, 4 for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "riflenade", label: "GPG40 / M7 rifle grenades, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "flamethrower", label: "Flamethrower (mod v0.14.0+)" }
+      - { value: "poison", label: "Poison syringe for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "smoke", label: "Choking smoke grenades (mod v0.14.0+)" }
+      - { value: "binoculars", label: "Binocular artillery for every class (mod v0.14.0+)" }
+      - { value: "pliers", label: "Pliers instead of the knife (mod v0.14.0+)" }
+      - { value: "mortar", label: "Mortar (mod v0.14.0+)" }
+      - { value: "mg", label: "Mobile MG42 / Browning (mod v0.14.0+)" }
+      - { value: "venom", label: "Venom rotary gun, once its weapon assets are installed (mod v0.14.0+)" }
+    category: fun
+    description: "Freeze Tag: the loadout (class tools stay, so medics can heal and boost)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # ---------------------------------------------------------------------------
+  # Blueprint (VanguardMod v0.25.0, game mode "blueprint" of the framework
+  # above; docs/GAME_MODES.md "Blueprint"). Two teams race to BUILD a five-stage
+  # structure (Frame, Walls, Power coupling, Antenna, Power-on) at their
+  # own build site from salvage that only the contested Foundry in the
+  # middle makes (enemy kills drop a little); salvage is carried on foot,
+  # engineers build with the pliers, an enemy satchel or dynamite knocks a
+  # site back exactly one stage, and a power-on that survives a 30 s
+  # countdown wins at once (otherwise stages, salvage and Foundry hold
+  # time decide at the clock).
+  #
+  # Same rules as the LMS / Duel / OITC / Freeze Tag blocks: they require
+  # vg_fun 1 only (the mode is often started by vote, !mode or a map's own
+  # vg_mode), all are CVAR_ARCHIVE, fun-only and settable per map through
+  # .vgfun; defaults and ranges equal the mod's settings table
+  # (src/game/bg_vg_blueprint.c), which clamps every value. The defaults
+  # include the owner's decisions of 2026-12-14 (dynamite sabotages too,
+  # power-on = arm 5 s + a 30 s defended countdown) and stay changeable.
+  # The positions of the Foundry and the build sites are NOT cvars: they
+  # live in the per-map layout file blueprint/<map>.vgbp, placed in game
+  # with /vg_bp_place (the .vgfun value rules fit tuning, not
+  # coordinates). Only the cvars the mod registers are listed: the
+  # stopwatch variant and solid stages of a later phase get their entries
+  # when the mod ships them. The player option cg_vgBpHud is a client
+  # cvar and, like cg_vgFtHud, not part of a server config.
+  # ---------------------------------------------------------------------------
+  # One race is the map by default: the race has its own 20-minute clock.
+  vg_mode_bp_rounds:
+    type: int
+    default: 1
+    range: [0, 20]
+    category: fun
+    description: "Blueprint: races per map (0 = until the map clock or the win limit)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_wins:
+    type: int
+    default: 0
+    range: [0, 20]
+    category: fun
+    description: "Blueprint: a team with this many race wins ends the map early (0 = off)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_roundtime:
+    type: int
+    default: 1200
+    range: [60, 7200]
+    category: fun
+    description: "Blueprint: race clock in seconds; at its end more stages win, then more salvage, then the longer Foundry hold"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_overtime:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: a power-up countdown that still runs at the clock end may finish (overtime)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_preptime:
+    type: int
+    default: 15
+    range: [3, 120]
+    category: fun
+    description: "Blueprint: seconds of countdown before each race (nobody can be hurt)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_endtime:
+    type: int
+    default: 10
+    range: [3, 60]
+    category: fun
+    description: "Blueprint: seconds of the winner banner and the victory camera after each race"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_minplayers:
+    type: int
+    default: 2
+    range: [2, 64]
+    category: fun
+    description: "Blueprint: players on Axis and Allies needed to start a race, at least one per team (bots count)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same map-time rule as every built-in mode (mod v0.22.0), but the
+  # default is 0 like Hide 'n Seek: the race has its own 20-minute clock,
+  # and a 30-minute map timelimit around it would only cut it short.
+  # See the rule vg-mode-bp-maptime-needs-limit at the end of this file.
+  vg_mode_bp_maptime:
+    type: int
+    default: 0
+    range: [-1, 1440]
+    category: fun
+    description: "Blueprint: map time in minutes (0 = the races end the map, the default; -1 = the map's timelimit; N = the map ends N minutes after the mode started)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # A map needs a layout file blueprint/<map>.vgbp (the mod ships oasis,
+  # radar, railgun and goldrush); without one the mode cannot race.
+  vg_mode_bp_nosites:
+    type: enum
+    default: "1"
+    options:
+      - { value: "1", label: "Play the normal game (admins can place a layout with /vg_bp_place)" }
+      - { value: "0", label: "Wait (nothing happens until a layout exists)" }
+    category: fun
+    description: "Blueprint: a map without a Blueprint layout (Foundry and build sites)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Per player instead of the map's waves: stock wave times differ per
+  # team on most maps, and a fixed delay keeps a revive window for "the
+  # medic saves the carrier's salvage".
+  vg_mode_bp_respawn:
+    type: int
+    default: 10
+    range: [-1, 60]
+    category: fun
+    description: "Blueprint: seconds until a downed player respawns unless a medic revives him first (-1 = the map's reinforcement waves, 0 = at once)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_spawns:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: everybody spawns at the team base, never at a forward flag in the middle of the map"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_spawnradius:
+    type: int
+    default: 800
+    range: [100, 4000]
+    category: fun
+    description: "Blueprint: the map's spawn points within this many units of the layout's base form the team's spawn pool"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_stages:
+    type: int
+    default: 5
+    range: [2, 8]
+    category: fun
+    description: "Blueprint: stages of the structure, the last one is the power-on (5 = Frame, Walls, Power coupling, Antenna, Power-on)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Rising costs (3/4/5/6): a late knockdown hurts more than an early one.
+  vg_mode_bp_cost:
+    type: int
+    default: 3
+    range: [0, 50]
+    category: fun
+    description: "Blueprint: salvage the first stage costs"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_coststep:
+    type: int
+    default: 1
+    range: [0, 20]
+    category: fun
+    description: "Blueprint: extra salvage for every further stage"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_buildtime:
+    type: int
+    default: 10
+    range: [1, 120]
+    category: fun
+    description: "Blueprint: seconds one engineer needs for the first stage"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_buildstep:
+    type: int
+    default: 2
+    range: [0, 60]
+    category: fun
+    description: "Blueprint: extra build seconds for every further stage"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_buildstack:
+    type: int
+    default: 50
+    range: [0, 200]
+    category: fun
+    description: "Blueprint: extra build speed in percent for every additional engineer"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_buildmax:
+    type: int
+    default: 3
+    range: [1, 8]
+    category: fun
+    description: "Blueprint: most engineers that count at once"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_chargecost:
+    type: int
+    default: 50
+    range: [0, 200]
+    category: fun
+    description: "Blueprint: percent of the engineer's charge bar one whole stage costs (shared between the builders)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_builddecay:
+    type: int
+    default: 0
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: percent of a stage's progress lost per second while nobody builds (0 = progress is kept)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_powerbuild:
+    type: int
+    default: 5
+    range: [1, 60]
+    category: fun
+    description: "Blueprint: seconds an engineer needs to arm the power-on"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Owner decision 2026-12-14: arm 5 s + a 30 s defended countdown (ET's
+  # "dynamite planted, 30 s to defuse" tension); 0 = the instant win.
+  vg_mode_bp_powertime:
+    type: int
+    default: 30
+    range: [0, 180]
+    category: fun
+    description: "Blueprint: seconds of the power-up countdown that must survive to win (0 = arming the power-on wins at once)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_powercost:
+    type: int
+    default: 0
+    range: [0, 50]
+    category: fun
+    description: "Blueprint: salvage the power-on costs"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_satchel:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: an enemy satchel that explodes in a build site sabotages it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Owner decision 2026-12-14: dynamite sabotages too (ET's plant and
+  # defuse duel at the site); 0 = the satchel only.
+  vg_mode_bp_dynamite:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: enemy dynamite that explodes in a build site sabotages it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_knockdown:
+    type: int
+    default: 1
+    range: [1, 3]
+    category: fun
+    description: "Blueprint: stages one sabotage takes away"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_sabotagecd:
+    type: int
+    default: 30
+    range: [0, 300]
+    category: fun
+    description: "Blueprint: seconds a build site is shielded after a sabotage (no further sabotage)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_sabotagefloor:
+    type: int
+    default: 0
+    range: [0, 7]
+    category: fun
+    description: "Blueprint: stages that can never be sabotaged"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_sabotagemargin:
+    type: int
+    default: 32
+    range: [0, 256]
+    category: fun
+    description: "Blueprint: extra units around a build site in which an explosion still counts"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_tick:
+    type: int
+    default: 10
+    range: [1, 120]
+    category: fun
+    description: "Blueprint: seconds per salvage the Foundry makes while a team owns it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_stockmax:
+    type: int
+    default: 6
+    range: [1, 50]
+    category: fun
+    description: "Blueprint: most salvage waiting at the Foundry (production stops at the cap)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_capturetime:
+    type: int
+    default: 6
+    range: [1, 60]
+    category: fun
+    description: "Blueprint: seconds to capture a neutral Foundry (twice that to flip an enemy one); more players do not capture faster"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_capturedecay:
+    type: int
+    default: 10
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: percent per second the capture meter drifts back to the owner while nobody is inside"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_contestpause:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: no production while an enemy of the owner stands in the Foundry"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_carry:
+    type: int
+    default: 3
+    range: [1, 10]
+    category: fun
+    description: "Blueprint: most salvage one player carries"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_pickupms:
+    type: int
+    default: 750
+    range: [100, 5000]
+    category: fun
+    description: "Blueprint: milliseconds between two salvage a player takes from the Foundry"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_killdrop:
+    type: int
+    default: 1
+    range: [0, 5]
+    category: fun
+    description: "Blueprint: extra salvage an enemy kill drops at the body (0 = off)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_killdropprot:
+    type: int
+    default: 5
+    range: [0, 30]
+    category: fun
+    description: "Blueprint: no kill drop from a victim who was alive for less than these seconds (no spawn farming)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Which kills drop (balance pass before mod v0.25.0): _killdrop stays
+  # the amount, _killdropprot the spawn guard in modes 1 and 2. Catch-up
+  # is the default because with every kill dropping the races ended in
+  # 3-6 minutes and the Foundry hardly mattered.
+  vg_mode_bp_killdropmode:
+    type: enum
+    default: "2"
+    options:
+      - { value: "2", label: "Catch-up: only kills of players whose team leads in stages" }
+      - { value: "1", label: "Every enemy kill" }
+      - { value: "0", label: "No kill drops" }
+    category: fun
+    description: "Blueprint: which kills drop salvage at the body"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_droplife:
+    type: int
+    default: 30
+    range: [5, 300]
+    category: fun
+    description: "Blueprint: seconds a salvage pile lies on the ground"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_dropmax:
+    type: int
+    default: 24
+    range: [1, 64]
+    category: fun
+    description: "Blueprint: most salvage piles on the map (the oldest goes first)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_carrytimeout:
+    type: int
+    default: 120
+    range: [0, 600]
+    category: fun
+    description: "Blueprint: seconds a player may carry salvage without delivering it before it drops (0 = never)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_carryspeed:
+    type: int
+    default: 100
+    range: [50, 150]
+    category: fun
+    description: "Blueprint: move speed of a carrier in percent"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Catch-up only for the Foundry owner: a trailing team gets help only
+  # when it fights for the centre, never for turtling at its own site.
+  vg_mode_bp_catchup:
+    type: int
+    default: 25
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: percent faster Foundry production for every stage its owner is behind (0 = off)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_catchupmax:
+    type: int
+    default: 75
+    range: [0, 300]
+    category: fun
+    description: "Blueprint: cap of the catch-up bonus in percent"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_supplyboost:
+    type: int
+    default: 50
+    range: [0, 300]
+    category: fun
+    description: "Blueprint: percent faster building while a build site is supplied (field ops ammo packs)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_supplytime:
+    type: int
+    default: 15
+    range: [0, 120]
+    category: fun
+    description: "Blueprint: seconds of supply one ammo pack thrown into the own build site adds (0 = supply off)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_supplycap:
+    type: int
+    default: 45
+    range: [0, 300]
+    category: fun
+    description: "Blueprint: most seconds of supply a build site can hold"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_siteradius:
+    type: int
+    default: 192
+    range: [64, 1024]
+    category: fun
+    description: "Blueprint: radius in units of a build site placed with /vg_bp_place without a radius"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_foundryradius:
+    type: int
+    default: 320
+    range: [64, 2048]
+    category: fun
+    description: "Blueprint: radius in units of a Foundry placed with /vg_bp_place without a radius"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_zoneheight:
+    type: int
+    default: 192
+    range: [64, 1024]
+    category: fun
+    description: "Blueprint: height in units of the build site and Foundry zones above their floor"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  # Same choices and labels as vg_mode_lms_weapon (shared German texts);
+  # an unknown word means "class" in the mod. Unlike the other modes a
+  # weapon war always keeps the class tools: without pliers, dynamite,
+  # satchels and packs the mode cannot be played.
+  vg_mode_bp_weapon:
+    type: enum
+    default: "class"
+    options:
+      - { value: "class", label: "Normal class weapons (a running weapon war included)" }
+      - { value: "knife", label: "Knife only" }
+      - { value: "pistol", label: "Luger / Colt (mod v0.14.0+)" }
+      - { value: "smg", label: "MP40 / Thompson (mod v0.14.0+)" }
+      - { value: "rifle", label: "Kar98 / M1 Carbine (no rifle grenades)" }
+      - { value: "sniper", label: "Scoped K43 / Garand" }
+      - { value: "panzer", label: "Panzerfaust / Bazooka" }
+      - { value: "grenade", label: "Hand grenades, 4 for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "riflenade", label: "GPG40 / M7 rifle grenades, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "flamethrower", label: "Flamethrower (mod v0.14.0+)" }
+      - { value: "poison", label: "Poison syringe for every class, +1 every 5 s (mod v0.14.0+)" }
+      - { value: "smoke", label: "Choking smoke grenades (mod v0.14.0+)" }
+      - { value: "binoculars", label: "Binocular artillery for every class (mod v0.14.0+)" }
+      - { value: "pliers", label: "Pliers instead of the knife (mod v0.14.0+)" }
+      - { value: "mortar", label: "Mortar (mod v0.14.0+)" }
+      - { value: "mg", label: "Mobile MG42 / Browning (mod v0.14.0+)" }
+      - { value: "venom", label: "Venom rotary gun, once its weapon assets are installed (mod v0.14.0+)" }
+    category: fun
+    description: "Blueprint: the loadout (the class tools pliers, dynamite, satchel, ammo and health packs are always added)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_mines:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: engineers keep their landmines (ET's own build-site defence)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_airstrikes:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: air strikes and artillery are allowed"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_cleanup:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: remove landmines, dynamite, satchels, smoke and pending strikes at every race start"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_build:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: construction XP per completed stage for every engineer who built at least 20 % of it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_haul:
+    type: int
+    default: 1
+    range: [0, 20]
+    category: fun
+    description: "Blueprint: battle-sense XP per delivered salvage"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_sabotage:
+    type: int
+    default: 5
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: XP for a successful sabotage (construction for dynamite, covert ops for a satchel)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_capture:
+    type: int
+    default: 3
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: battle-sense XP for every player inside the Foundry when his team captures it"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_save:
+    type: int
+    default: 3
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: first-aid XP for a medic who revives a salvage carrier"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_xp_win:
+    type: int
+    default: 10
+    range: [0, 100]
+    category: fun
+    description: "Blueprint: battle-sense XP for every player of the team that wins the race"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_markers:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: world markers and zone outlines are allowed (players can still switch them off with cg_vgBpHud)"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_carriervisible:
+    type: enum
+    default: "2"
+    options:
+      - { value: "2", label: "Everybody" }
+      - { value: "1", label: "Team mates only" }
+      - { value: "0", label: "Nobody" }
+    category: fun
+    description: "Blueprint: who sees the salvage crate on a carrier's back"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
+  vg_mode_bp_victorycam:
+    type: bool
+    default: 1
+    category: fun
+    description: "Blueprint: after a race the camera circles the winning build site"
+    archive: true
+    secret: false
+    since_version: "v0.25.0"
+    requires:
+      - { cvar: vg_fun, value: 1 }
+
 
 # =============================================================================
 # Cvars that exist but cannot be set from a server.cfg (0.6)
@@ -8870,6 +10548,56 @@ rules:
       - { cvar: vg_mode_oitc_maptime, op: "==", value: 0 }
       - { cvar: vg_mode_oitc_rounds, op: "==", value: 0 }
     message: "vg_mode_oitc_maptime 0 with vg_mode_oitc_rounds 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round limit or vg_mode_oitc_maptime -1"
+  # Juggernaut (mod v0.25.0) has no rounds; its only map-end limit is the
+  # win score (vg_mode_jug_winscore). maptime 0 with winscore 0 leaves the
+  # map without an end, the mod keeps the map's timelimit and warns
+  # (docs/GAME_MODES.md "Juggernaut"). Defaults (maptime -1, winscore
+  # 100) never fire.
+  - id: vg-mode-jug-maptime-needs-limit
+    kind: conflict
+    severity: warning
+    use_defaults: true
+    description: >-
+      Juggernaut: maptime 0 without a win score never ends the map; the mod
+      keeps the map's timelimit instead and warns.
+    when:
+      - { cvar: vg_mode_jug_maptime, op: "==", value: 0 }
+      - { cvar: vg_mode_jug_winscore, op: "==", value: 0 }
+    message: "vg_mode_jug_maptime 0 with vg_mode_jug_winscore 0: the map would never end, so the mod keeps the map's timelimit and warns; set a win score or vg_mode_jug_maptime -1"
+  # Freeze Tag (mod v0.25.0) has two map-end limits: the round count and
+  # the win limit (a team with vg_mode_ft_wins round wins ends the map).
+  # Either one is enough, so the rule needs all three conditions; with
+  # the defaults (rounds 9, wins 5) it never fires.
+  - id: vg-mode-ft-maptime-needs-limit
+    kind: conflict
+    severity: warning
+    use_defaults: true
+    description: >-
+      Freeze Tag: maptime 0 without a round limit and without a win limit
+      never ends the map; the mod keeps the map's timelimit instead and warns.
+    when:
+      - { cvar: vg_mode_ft_maptime, op: "==", value: 0 }
+      - { cvar: vg_mode_ft_rounds, op: "==", value: 0 }
+      - { cvar: vg_mode_ft_wins, op: "==", value: 0 }
+    message: "vg_mode_ft_maptime 0 with vg_mode_ft_rounds 0 and vg_mode_ft_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a round or win limit or vg_mode_ft_maptime -1"
+  # Blueprint (mod v0.25.0) has two map-end limits like Freeze Tag: the
+  # race count and the win limit. Its maptime DEFAULT is 0 (the race has
+  # its own clock), so unlike the other modes the rule can fire on a cfg
+  # that only sets the limits: vg_mode_bp_rounds 0 plus vg_mode_bp_wins 0
+  # (maptime 0 by default) never ends the map. With the defaults (rounds
+  # 1, wins 0) it stays silent.
+  - id: vg-mode-bp-maptime-needs-limit
+    kind: conflict
+    severity: warning
+    use_defaults: true
+    description: >-
+      Blueprint: maptime 0 without a race limit and without a win limit
+      never ends the map; the mod keeps the map's timelimit instead and warns.
+    when:
+      - { cvar: vg_mode_bp_maptime, op: "==", value: 0 }
+      - { cvar: vg_mode_bp_rounds, op: "==", value: 0 }
+      - { cvar: vg_mode_bp_wins, op: "==", value: 0 }
+    message: "vg_mode_bp_maptime 0 with vg_mode_bp_rounds 0 and vg_mode_bp_wins 0: the map would never end, so the mod keeps the map's timelimit and warns; set a race or win limit or vg_mode_bp_maptime -1"
   # Trickjump has no rounds: maptime 0 there is always the fallback.
   - id: vg-mode-trickjump-maptime-zero
     kind: conflict
