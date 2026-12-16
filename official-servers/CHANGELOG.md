@@ -7,6 +7,16 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ## [Unreleased]
 
+### Fixed
+
+- Players who had to download the next map hung at "0 bytes" after a map
+  change on every server with `g_warmup 0`: the mod restarted the map one
+  second after loading it and the download request got lost. `server.cfg` of
+  every instance except cup (its profile has 60) now sets `g_warmup 15`, a
+  15 s countdown without waiting for players. / Wer die nächste Map laden
+  musste, blieb nach dem Mapwechsel bei „0 bytes“ hängen; alle Server außer
+  Cup haben jetzt 15 s Countdown.
+
 ### Changed
 
 - README (EN + DE): the systemd setup must also install the new
