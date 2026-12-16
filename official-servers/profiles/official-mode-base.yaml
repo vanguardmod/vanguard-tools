@@ -1,0 +1,66 @@
+# =============================================================================
+# Common base of the one-mode servers (hns, gungame, ..., blueprint, crazy)
+# -----------------------------------------------------------------------------
+# Not an instance itself: official-<mode>.yaml extends it and adds name,
+# slots and the mode's own settings.
+#
+# Why it extends `public` and not `official-fun`: a change on the fun server
+# (a new feature, another list of votable modes) must not change eleven other
+# servers by accident. The values below are those of official-fun on which the
+# mode servers were tested with mod v0.25.0; the long reasons for each of them
+# are in official-fun.yaml.
+# =============================================================================
+
+profile_name: "Mode server base"
+description: "Common settings of the VanguardMod one-mode servers (public preset + fun features)"
+extends: public
+
+overrides:
+  # Objective, one map after the other from mapcycle.cfg.
+  g_gametype: "2"
+  # 2 of the slots are private admin slots (sv_privatePassword).
+  sv_privateClients: 2
+  g_teamForceBalance: 1
+  g_log: "games.log"
+  # "" = no defaultpublic.config at map load, it would undo values from here.
+  g_customConfig: ""
+  g_pronedelay: 1
+  omnibot_enable: 1
+  # XP, prestige and skill rating stay over maps and restarts (vg_progress.db).
+  g_xpSaver: 15
+  g_xpSaverMaxAge: 0
+  g_prestige: 1
+  g_skillRating: "2"
+  # --- fun features, as on the fun server ----------------------------------
+  vg_fun_doublejump: 1
+  vg_fun_throwknives: 1
+  vg_fun_dogtags: 1
+  vg_fun_sprees: 63
+  vg_fun_killerhp: 3
+  vg_fun_goomba: 1
+  vg_fun_shove: 1
+  vg_fun_dragbodies: 1
+  vg_fun_playdead: 1
+  vg_fun_kick: 3
+  vg_fun_tyranny: 1
+  # --- switches stated although they are the mod defaults ------------------
+  # vg_fun_* cvars are archived: without these lines an rcon change would
+  # still be active after a restart.
+  vg_fun_weaponwar: ""
+  vg_fun_instantspawn: 0
+  vg_fun_infiniteammo: 0
+  vg_fun_nocharge: 0
+  vg_fun_crazygravity: 0
+  vg_fun_headshotonly: 0
+  vg_fun_instagib: 0
+  vg_fun_lowgrav: 1.0
+  vg_fun_infinitesprint: 0
+  vg_fun_hns_hider_weapon: "knife"
+  vg_fun_hns_seeker_weapon: "pistol"
+  # --- one server, one mode --------------------------------------------------
+  # Settings that come with a map (maps/<map>.vgfun) are ignored: such a file
+  # could switch to another mode (the one for adlernest_hns does).
+  vg_fun_mapsettings: 0
+  # No votes for another mode: the server is named after this one. Admins can
+  # still use !mode.
+  vg_vote_allow_mode: 0

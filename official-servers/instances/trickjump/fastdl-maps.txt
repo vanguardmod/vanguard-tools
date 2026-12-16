@@ -1,0 +1,15 @@
+# =============================================================================
+# VanguardMod Trickjump: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# The stock maps are not listed, every installation has them.
+# =============================================================================
+chocojump1_3 chocojump1_3.pk3
+criclejump_b2 CricleJump_B2.pk3
+mAkeMeJump-B3 makemejumpb3.pk3
+myrax myrax.pk3
+relaxx-jumps_b1 relaxx-jumps_b1.pk3
+Magic_Jumps Magic_Jumps.pk3

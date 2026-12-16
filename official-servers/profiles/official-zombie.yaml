@@ -1,0 +1,29 @@
+# =============================================================================
+# VanguardMod Zombie server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/zombie/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 10 players, difficulty 3 (instances/zombie/omni-bot.cfg).
+# Map rotation: instances/zombie/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Zombie"
+description: "VanguardMod Zombie server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^1Zombie"
+  g_motd: "Zombie: survive three minutes or join the horde. Medics can save the fallen."
+  # 24 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 24
+  vg_mode: "zombie"
+  # 1 patient zero, or 10 percent of the players if that is more (defaults, written out on purpose).
+  vg_mode_zombie_first: 1
+  vg_mode_zombie_firstpct: 10
+  # 3 minutes per round, 5 rounds, no map clock: about 17 minutes per map.
+  vg_mode_zombie_roundtime: 180
+  vg_mode_zombie_rounds: 5
+  vg_mode_zombie_maptime: 0
+  # Trip mines in a doorway would stop a horde that has only knives: off.
+  vg_fun_tripmines: 0

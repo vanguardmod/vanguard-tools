@@ -1,0 +1,9 @@
+# =============================================================================
+# VanguardMod Blueprint: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# Empty on purpose: this rotation has only stock maps.
+# =============================================================================

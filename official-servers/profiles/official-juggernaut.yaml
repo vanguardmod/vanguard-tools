@@ -1,0 +1,28 @@
+# =============================================================================
+# VanguardMod Juggernaut server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/juggernaut/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 8 players, difficulty 3 (instances/juggernaut/omni-bot.cfg).
+# Map rotation: instances/juggernaut/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Juggernaut"
+description: "VanguardMod Juggernaut server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^1Juggernaut"
+  g_motd: "Juggernaut: one wears the crown, everybody hunts him. Kill him to take it."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "juggernaut"
+  # 300 points (default 100): in a test with 8 bots 200 points took only 5 minutes.
+  vg_mode_jug_winscore: 300
+  # Safety net: the map ends after 20 minutes at the latest, the best score wins.
+  vg_mode_jug_maptime: 20
+  # Flamethrower for the Juggernaut (default): strong up close, the hunters can outrange him.
+  vg_mode_jug_weapon: "flamer"
+  # Trip mines would kill the Juggernaut without a fight: off.
+  vg_fun_tripmines: 0

@@ -1,0 +1,16 @@
+# =============================================================================
+# VanguardMod 1v1 Duel: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# The stock maps are not listed, every installation has them.
+# =============================================================================
+1v1_garage 1v1_garage.pk3
+1v1_garage _1v1_garage_textures.pk3
+1v1_matrix 1v1_matrix.pk3
+1v1_matrix _1v1_matrix_textures.pk3
+purefrag purefrag.pk3
+te_valhalla te_valhalla.pk3
+1v1DM 1v1dm.pk3

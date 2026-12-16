@@ -1,0 +1,37 @@
+# =============================================================================
+# VanguardMod Hide 'n Seek server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/hns/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 5 players, difficulty 3 (instances/hns/omni-bot.cfg).
+# Map rotation: instances/hns/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Hide 'n Seek"
+description: "VanguardMod Hide 'n Seek server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^2Hide 'n Seek"
+  g_motd: "Hide 'n Seek: hide first, then stay alive. Bots seek until enough humans are here."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "hns"
+  # Bots always SEEK (1), so a single human has a full game at once: he hides, the bots hunt him.
+  # Bots cannot hide sensibly, that is why they never get the hider role.
+  vg_fun_hns_bots: "1"
+  # Two human seekers once the bots have left the server.
+  vg_fun_hns_seekers: 2
+  # 45 s to hide (default 60): long enough for a roof, short enough for a player who waits alone.
+  vg_fun_hns_hidetime: 45
+  # 4 minutes of seeking (default 5): keeps the wait short for hiders who were found.
+  vg_fun_hns_seektime: 240
+  # Taunt = sound + radar ping (3): stock maps are big, without a ping human seekers get lost.
+  vg_fun_hns_taunt: 3
+  # 6 rounds (even number: both teams seek equally often), then the next map. No map clock (0):
+  # the rounds decide, not the map's 30 minutes.
+  vg_fun_hns_maxrounds: 6
+  vg_fun_hns_maptime: 0
+  # Trip mines stay on, as on the fun server.
+  vg_fun_tripmines: 1

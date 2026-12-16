@@ -1,0 +1,32 @@
+# =============================================================================
+# VanguardMod Last Man Standing server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/lms/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 8 players, difficulty 3 (instances/lms/omni-bot.cfg).
+# Map rotation: instances/lms/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Last Man Standing"
+description: "VanguardMod Last Man Standing server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^1Last Man Standing"
+  g_motd: "Last Man Standing: everybody against everybody. The last one alive wins the round."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "lms"
+  # Everybody against everybody (0), not team against team.
+  vg_mode_lms_teams: "0"
+  # 2 lives (default 1): a new player who dies at once is not out for the whole round.
+  vg_mode_lms_lives: 2
+  # Shorter rounds than the default (300 / 90 s), so that players who are out do not wait long.
+  vg_mode_lms_roundtime: 240
+  vg_mode_lms_hurryup: 75
+  # 5 rounds end the map, no map clock: at most about 21 minutes per map.
+  vg_mode_lms_rounds: 5
+  vg_mode_lms_maptime: 0
+  # Trip mines stay on, as on the fun server.
+  vg_fun_tripmines: 1

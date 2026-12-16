@@ -1,0 +1,35 @@
+# =============================================================================
+# VanguardMod 1v1 Duel server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/duel/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 3 players, difficulty 3 (instances/duel/omni-bot.cfg).
+# Map rotation: instances/duel/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "1v1 Duel"
+description: "VanguardMod 1v1 Duel server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^41v1 Duel"
+  g_motd: "1v1 Duel: first to 3 rounds wins, the winner stays. /duel joins the queue."
+  # 12 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 12
+  vg_mode: "duel"
+  # First to 3 round wins (default 5): with a queue nobody waits long for his turn.
+  vg_mode_duel_wins: 3
+  # Winner stays on.
+  vg_mode_duel_rotation: "0"
+  # 90 s per round (default 120) for the same reason.
+  vg_mode_duel_roundtime: 90
+  # No match limit, the map changes after 20 minutes.
+  vg_mode_duel_matches: 0
+  vg_mode_duel_maptime: 20
+  # The stock maps in this rotation are far too big for a duel. The mode therefore picks two spawns at most this many
+  # units apart (default 3000), so both fight in one part of the map.
+  vg_mode_duel_spawndist: 2000
+  # A duel is about aiming and moving: no trip mines, no throwing knives.
+  vg_fun_tripmines: 0
+  vg_fun_throwknives: 0

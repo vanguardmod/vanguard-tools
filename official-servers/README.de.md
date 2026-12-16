@@ -53,6 +53,48 @@ Insanity, Map für Map (nur Waffenkrieg-Modi, die auf Mod-`main` sind):
 | railgun | aus (alle Waffen) | unendlich Munition, keine Ladebalken-Kosten, sofortiger Respawn, Stolperdraht-Minen (ab Mod v0.15.0) |
 | fueldump | aus (alle Waffen) | Instagib, verrückte Schwerkraft, sofortiger Respawn, Stolperdraht-Minen (ab Mod v0.15.0) |
 
+<!-- 2026-12-16: Ein-Modus-Server für den Launch; die Werte stammen aus den
+     mit Mod v0.25.0 getesteten Configs. -->
+### Ein-Modus-Server
+
+Elf weitere Instanzen spielen auf jeder Map **einen** Spielmodus (ab Mod
+v0.25.0). Name, Plätze, Modus, Bots und Rotation kommen aus den Dateien
+hier, ein Panel-Server braucht also nur den Wert für `SERVER_PROFILE`:
+
+| `SERVER_PROFILE` / Instanz | Modus | Standard-Port (UDP) | Plätze (2 private) | Bots füllen auf bis / Stärke | Maps (Standard + Custom) |
+|---|---|---|---|---|---|
+| `hns` | Hide 'n Seek | 27964 | 20 | 5 / 3 | 5 + 7 |
+| `gungame` | Gun Game | 27965 | 20 | 10 / 3 | 6 + 20 |
+| `oitc` | One in the Chamber | 27966 | 20 | 8 / 3 | 6 + 20 |
+| `zombie` | Zombie | 27967 | 24 | 10 / 3 | 6 + 20 |
+| `trickjump` | Trickjump | 27968 | 16 | keine | 0 + 6 |
+| `lms` | Last Man Standing | 27970 | 20 | 8 / 3 | 6 + 20 |
+| `duel` | 1v1 Duel | 27971 | 12 | 3 / 3 | 2 + 5 |
+| `freezetag` | Freeze Tag | 27972 | 20 | 10 / 3 | 6 + 20 |
+| `juggernaut` | Juggernaut | 27973 | 20 | 8 / 3 | 6 + 20 |
+| `blueprint` | Blueprint | 27974 | 24 | 12 / 3 | 4 + 0 |
+| `crazy` | CRAZY (normales Spiel, jede Map ein anderer Irrsinn) | 27975 | 24 | 10 / 4 | 0 + 18 |
+
+- Sie bauen auf `profiles/official-mode-base.yaml` auf (die Funktionen des
+  Fun-Servers ohne seine Modus-Abstimmungen), nicht auf `official-fun`:
+  eine Änderung am Fun-Server erreicht sie nicht aus Versehen.
+- Custom-Maps kommen vom [FastDL](#fastdl-schnelle-downloads).
+  `instances/<name>/fastdl-maps.txt` nennt die pk3-Dateien der Rotation;
+  ein Egg, das diese Profile unterstützt, lädt nur diese. systemd-Hosts
+  holen die Maps wie dort beschrieben.
+- `crazy` hat zusätzlich `rotation/`: Das Spiel führt bei jedem Map-Start
+  `rotation/default.cfg` und dann `rotation/<map>.cfg` (kleingeschrieben)
+  aus (`g_mapConfigs`). Eine neue Map braucht eine Zeile in
+  `mapcycle.cfg`, ihr pk3 in `fastdl-maps.txt` und für eigene Regeln eine
+  Kopie von `TEMPLATE.cfg`.
+- Hide 'n Seek: Bots suchen immer, eine Runde beginnt also mit dem ersten
+  Menschen. Trickjump: Ein Admin setzt Start und Ziel einmal pro Map
+  (`/vg_tj_zone start`, `/vg_tj_zone finish`); bis dahin gibt es keine
+  Zeiten. `teuthonia_final` und `1v1DM` haben keine Bot-Wegpunkte und
+  stehen deshalb am Ende ihrer Rotation.
+- `install.sh` installiert sie nur auf Wunsch:
+  `install.sh --instances "zombie crazy"`.
+
 ## Inhalt
 
 ```

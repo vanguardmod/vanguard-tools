@@ -1,0 +1,34 @@
+# =============================================================================
+# VanguardMod Freeze Tag server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/freezetag/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 10 players, difficulty 3 (instances/freezetag/omni-bot.cfg).
+# Map rotation: instances/freezetag/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Freeze Tag"
+description: "VanguardMod Freeze Tag server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^5Freeze Tag"
+  g_motd: "Freeze Tag: stand next to a frozen team mate to thaw him. Freeze them all to win."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "freezetag"
+  # Best of 9 (defaults, written out on purpose): the first team with 5 round wins takes the map.
+  vg_mode_ft_rounds: 9
+  vg_mode_ft_wins: 5
+  # 4 minutes per round (default 5), the last minute without thawing.
+  vg_mode_ft_roundtime: 240
+  vg_mode_ft_suddendeath: 60
+  # A frozen player thaws by himself after 60 s (default 90). Reason: only medic bots walk to frozen
+  # team mates on purpose, so a single human among bots would otherwise wait too long.
+  vg_mode_ft_autothaw: 60
+  # Safety net: the map ends after 30 minutes at the latest.
+  vg_mode_ft_maptime: 30
+  # Dog tags and trip mines do not fit: nobody really dies here, and mines next to frozen players are bait.
+  vg_fun_dogtags: 0
+  vg_fun_tripmines: 0

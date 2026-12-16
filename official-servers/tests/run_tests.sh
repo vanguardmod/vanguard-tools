@@ -24,6 +24,9 @@
 #   5. the insanity sidecars only use map-settable keys with legal values,
 #      every map in a rotation is a stock pak0 map, and every insanity map
 #      has a sidecar;
+#   5b. the one-mode instances (hns ... crazy): own mode and name, bot
+#      counts in omni-bot.cfg, every rotation map stock or covered by
+#      fastdl-maps.txt, crazy's per-map files complete;
 #   6. install.sh renders units without leftover @...@ placeholders and
 #      never overwrites admin-owned files (secrets.cfg) on a re-run.
 # No etlded is started here (that is the manual local test in the README).
@@ -42,6 +45,8 @@ check() { local d="$1"; shift; if "$@" >"$TMP/out" 2>&1; then ok "$d"; else bad 
 check_fails() { local d="$1"; shift; if "$@" >"$TMP/out" 2>&1; then bad "$d (unexpectedly succeeded)"; else ok "$d"; fi; }
 
 STOCK_MAPS="oasis battery goldrush radar railgun fueldump"
+# The one-mode servers: instance name = value of SERVER_PROFILE in the egg.
+MODE_INSTANCES="hns gungame oitc zombie trickjump lms duel freezetag juggernaut blueprint crazy"
 
 # --- 1. syntax -------------------------------------------------------------
 for s in "$PKG_DIR"/scripts/*.sh "$PKG_DIR"/tools/*.sh "$PKG_DIR"/tests/*.sh; do
@@ -205,6 +210,100 @@ for inst in cup fun insanity; do
         ok "$inst: profile loads no Lua modules"
     fi
 done
+
+# --- 5b. one-mode instances --------------------------------------------------
+# These servers are set up by naming the profile only, so everything that an
+# owner would otherwise type into the panel must be right in the files.
+# cvar INSTANCE NAME: the value profile.cfg gives a cvar.
+cvar() { sed -n -E "s/^seta? $2 \"(.*)\"$/\1/p" "$PKG_DIR/instances/$1/profile.cfg"; }
+for inst in $MODE_INSTANCES; do
+    d="$PKG_DIR/instances/$inst"
+    want="$inst"; [ "$inst" = crazy ] && want=none      # crazy = normal game + madness
+    [ "$(cvar "$inst" vg_mode)" = "$want" ] && ok "$inst: profile selects vg_mode $want" || bad "$inst: vg_mode is '$(cvar "$inst" vg_mode)', expected $want"
+    # Otherwise a vote or a map's own file turns the server into another one.
+    [ "$(cvar "$inst" vg_vote_allow_mode)$(cvar "$inst" vg_fun_mapsettings)" = 00 ] \
+        && ok "$inst: no mode votes, no per-map mode switch" || bad "$inst: vg_vote_allow_mode / vg_fun_mapsettings must be 0"
+    case "$(cvar "$inst" sv_hostname)" in
+        '^7Vanguard^1Mod ^7| '*) ok "$inst: has its own server name" ;;
+        *) bad "$inst: sv_hostname missing or wrong" ;;
+    esac
+    grep -q 'Official Fun' "$d"/*.cfg && bad "$inst: files still name the fun server" || true
+
+    # The join password belongs to secrets.cfg (panel: SERVER_PASSWORD). A
+    # profile that set it, even to "", could open a server that is still closed.
+    if grep -rqiE '^[^/#]*(g_password|sv_privatePassword|rconpassword)' "$d"/{profile,server,mapcycle}.cfg "$PKG_DIR/common/local.cfg" \
+            || { [ -d "$d/rotation" ] && grep -rqiE '^[^/#]*password' "$d/rotation"; }; then
+        bad "$inst: a package file sets a password cvar"
+    else
+        ok "$inst: no package file sets a password cvar"
+    fi
+
+    # Bots: the panel fields stay empty, so the count must be here; more bots
+    # than slots would lock every human out.
+    mb="$(sed -n -E 's/^MaxBots[ ]*= ([0-9]+)$/\1/p' "$d/omni-bot.cfg")"
+    if [ "$inst" = trickjump ]; then
+        [ "$mb" = 0 ] && [ "$(cvar "$inst" omnibot_enable)" = 0 ] && ok "$inst: no bots" || bad "$inst: bots must be off"
+    else
+        [ "${mb:-0}" -ge 2 ] && [ "$mb" -lt "$(cvar "$inst" sv_maxclients)" ] && [ "$(cvar "$inst" omnibot_enable)" = 1 ] \
+            && ok "$inst: bots fill up to $mb of $(cvar "$inst" sv_maxclients) slots" || bad "$inst: bot count '$mb' does not fit"
+    fi
+
+    # Rotation: every map is a stock map or has its pk3 in fastdl-maps.txt (a
+    # missing map makes the server repeat the current one), and the list
+    # names nothing the rotation does not use. The chain d1 -> d2 ... -> d1
+    # must be closed, or the server stays on its last map.
+    errs="$(awk -v stock="$STOCK_MAPS" '
+        BEGIN { n = split(stock, a, " "); for (i = 1; i <= n; i++) st[a[i]] = 1 }
+        { sub(/\r$/, "") }
+        FNR == NR {
+            if ($0 ~ /^#/ || NF == 0) next
+            if (NF != 2 || $2 !~ /^[A-Za-z0-9_+-][A-Za-z0-9_.+-]*[.]pk3$/) print "bad line in fastdl-maps.txt: " $0
+            have[$1] = 1; next
+        }
+        /^set d[0-9]+ / {
+            c++; m = $4; used[m] = 1
+            if ($2 != "d" c) print "entry " c " is " $2
+            last = $NF; sub(/"$/, "", last); if (last != "d" (c + 1)) tail = last; else tail = ""
+            if (!(m in st) && !(m in have)) print "map " m " is neither stock nor in fastdl-maps.txt"
+        }
+        END {
+            if (!c) print "no maps"
+            if (tail != "d1") print "the last entry does not lead back to d1"
+            for (m in have) if (!(m in used)) print "fastdl-maps.txt names " m ", which is not in the rotation"
+        }' "$d/fastdl-maps.txt" "$d/mapcycle.cfg")"
+    [ -z "$errs" ] && ok "$inst: rotation closed, every custom map has its pk3" || bad "$inst: $errs"
+    tail -n 1 "$d/mapcycle.cfg" | grep -qx 'vstr d1' || bad "$inst: mapcycle.cfg must end with 'vstr d1'"
+done
+# crazy: each per-map file belongs to a rotation map and is lower case (the
+# game asks for the lower case name), and default.cfg takes back everything a
+# per-map file sets - otherwise one map's rockets still fly on the next.
+d="$PKG_DIR/instances/crazy"
+[ "$(cvar crazy g_mapConfigs)" = rotation ] && ok "crazy: g_mapConfigs points to rotation/" || bad "crazy: g_mapConfigs is not 'rotation'"
+errs=""
+lower="$(sed -n -E 's/^set d[0-9]+ "map ([^ ]+) .*/\1/p' "$d/mapcycle.cfg" | tr '[:upper:]' '[:lower:]')"
+for m in $lower; do [ -f "$d/rotation/$m.cfg" ] || errs="$errs no rotation/$m.cfg;"; done
+for f in "$d"/rotation/*.cfg; do
+    b="$(basename "$f" .cfg)"
+    case "$b" in default|TEMPLATE) ;; *) grep -qx -- "$b" <<<"$lower" || errs="$errs $b.cfg has no map in the rotation;" ;; esac
+    while read -r c; do
+        grep -q "^set $c " "$d/rotation/default.cfg" || errs="$errs $b.cfg sets $c, default.cfg does not reset it;"
+    done < <(sed -n -E 's,^(//)?set ([a-z0-9_]+) .*,\2,p' "$f")
+done
+[ -z "$errs" ] && ok "crazy: per-map files complete, default.cfg resets all of them" || bad "crazy:$errs"
+# Nobody but crazy has per-map rules.
+for inst in $MODE_INSTANCES; do
+    [ "$inst" = crazy ] || [ ! -e "$PKG_DIR/instances/$inst/rotation" ] || bad "$inst: unexpected rotation/ folder"
+done
+# Every instance installs on a systemd host too, and stays refused until its
+# placeholder passwords are replaced (same rule as cup, fun, insanity).
+"$PKG_DIR/scripts/install.sh" --no-system --root "$TMP/modes" --instances "$MODE_INSTANCES" >/dev/null \
+    && ok "install.sh lays out the one-mode instances" || bad "install.sh fails for the one-mode instances"
+for inst in $MODE_INSTANCES; do
+    check_fails "check-secrets refuses shipped $inst (placeholders)" "$PKG_DIR/scripts/check-secrets.sh" "$TMP/modes/$inst"
+done
+[ -f "$TMP/modes/crazy/vanguard/rotation/default.cfg" ] && ok "install.sh copies crazy's rotation/" || bad "install.sh did not copy rotation/"
+ports="$(sed -n 's/^VG_PORT=//p' "$PKG_DIR"/instances/*/instance.env | sort)"
+[ "$ports" = "$(sort -u <<<"$ports")" ] && ok "every instance has its own default port" || bad "two instances share a port"
 
 # --- 6. install.sh ----------------------------------------------------------
 "$PKG_DIR/scripts/install.sh" --destdir "$TMP/dest" >/dev/null 2>&1

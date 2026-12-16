@@ -1,0 +1,32 @@
+# =============================================================================
+# VanguardMod One in the Chamber server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/oitc/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 8 players, difficulty 3 (instances/oitc/omni-bot.cfg).
+# Map rotation: instances/oitc/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "One in the Chamber"
+description: "VanguardMod One in the Chamber server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^5One in the Chamber"
+  g_motd: "One in the Chamber: one bullet, one kill, one bullet back. Three lives."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "oitc"
+  # Everybody against everybody: one bullet, a kill gives the next one, 3 lives per round.
+  vg_mode_oitc_lives: 3
+  # Shorter rounds than the default (300 / 180 s): whoever is out waits for the next round, and with
+  # few players on a big stock map the hurry-up has to bring the last ones together.
+  vg_mode_oitc_roundtime: 180
+  vg_mode_oitc_hurryup: 120
+  # 5 rounds end the map, no map clock: at most about 17 minutes per map.
+  vg_mode_oitc_rounds: 5
+  vg_mode_oitc_maptime: 0
+  # Throwing knives would bypass the "one bullet" idea, trip mines too: both off.
+  vg_fun_throwknives: 0
+  vg_fun_tripmines: 0

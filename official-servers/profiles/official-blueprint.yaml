@@ -1,0 +1,26 @@
+# =============================================================================
+# VanguardMod Blueprint server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/blueprint/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 12 players, difficulty 3 (instances/blueprint/omni-bot.cfg).
+# Map rotation: instances/blueprint/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Blueprint"
+description: "VanguardMod Blueprint server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^4Blueprint"
+  g_motd: "Blueprint: hold the Foundry, carry salvage, build your structure before they do."
+  # 24 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 24
+  vg_mode: "blueprint"
+  # One race per map (default). It has its own 20-minute clock, so the map clock is off (0).
+  vg_mode_bp_rounds: 1
+  vg_mode_bp_maptime: 0
+  # Dog tags drop on kills just like salvage and would hide it: off (the mode's docs advise this).
+  vg_fun_dogtags: 0
+  vg_fun_tripmines: 0

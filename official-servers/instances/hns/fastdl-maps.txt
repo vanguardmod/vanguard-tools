@@ -1,0 +1,16 @@
+# =============================================================================
+# VanguardMod Hide 'n Seek: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# The stock maps are not listed, every installation has them.
+# =============================================================================
+adlernest_hns adlernest_hns.pk3
+mlb_temple UJE_temple_b1.pk3
+2hide 2hide.pk3
+venice venice_g.pk3
+italyfp2 italyfp2.pk3
+bremen_final bremen_final_fix.pk3
+kerkyra kerkyra_b1.pk3

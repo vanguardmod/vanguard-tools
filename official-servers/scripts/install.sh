@@ -13,7 +13,8 @@
 #   --user       OS user that runs the servers, default vanguard
 #   --destdir    prefix for EVERY path written (staging / tests): nothing
 #                outside DIR is touched, no user is created, no chown
-#   --instances  which instances to install, default "cup fun insanity"
+#   --instances  which instances to install, default "cup fun insanity";
+#                the one-mode servers (hns, gungame, ..., crazy) only by name
 #   --no-system  only the instance files: no systemd unit, no logrotate,
 #                no /etc/default file, no user (e.g. Pterodactyl, tests)
 #
@@ -25,7 +26,8 @@
 #     missing: admins edit levels and banners in game, mod v0.16.0).
 # Package-owned files are (over)written on every run, so re-running it
 # after `git pull` is the way to update the configs:
-#   server.cfg, profile.cfg, mapcycle.cfg, maps/*.vgfun, omni-bot.cfg.
+#   server.cfg, profile.cfg, mapcycle.cfg, maps/*.vgfun, rotation/*.cfg,
+#   omni-bot.cfg.
 #
 # Idempotent: running it twice gives the same result.
 
@@ -47,7 +49,7 @@ while [ $# -gt 0 ]; do
         --destdir)   DESTDIR="${2%/}"; shift 2 ;;
         --instances) INSTANCES="$2"; shift 2 ;;
         --no-system) SYSTEM=0; shift ;;
-        -h|--help)   sed -n '5,30p' "$0"; exit 0 ;;
+        -h|--help)   sed -n '5,31p' "$0"; exit 0 ;;
         *) echo "install.sh: unknown option $1" >&2; exit 2 ;;
     esac
 done
@@ -104,6 +106,13 @@ for inst in $INSTANCES; do
         mkdir -p "$dst/vanguard/maps"
         for f in "$src"/maps/*.vgfun; do
             copy_owned "$f" "$dst/vanguard/maps/$(basename "$f")"
+        done
+    fi
+    # Per-map rules of the crazy instance (g_mapConfigs "rotation").
+    if [ -d "$src/rotation" ]; then
+        mkdir -p "$dst/vanguard/rotation"
+        for f in "$src"/rotation/*.cfg; do
+            copy_owned "$f" "$dst/vanguard/rotation/$(basename "$f")"
         done
     fi
     [ -f "$src/omni-bot.cfg" ] && copy_owned "$src/omni-bot.cfg" "$dst/omni-bot.cfg"

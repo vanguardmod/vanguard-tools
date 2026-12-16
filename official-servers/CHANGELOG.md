@@ -53,6 +53,18 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Added
 
+- Eleven one-mode instances for mod v0.25.0: `hns`, `gungame`, `oitc`,
+  `zombie`, `trickjump`, `lms`, `duel`, `freezetag`, `juggernaut`,
+  `blueprint` and `crazy`, with a common base profile
+  (`official-mode-base`), their own bot counts and rotations with custom
+  maps, the pk3 list `fastdl-maps.txt` and, for `crazy`, per-map rules in
+  `rotation/`. `install.sh` copies `rotation/`; its default instances
+  stay cup, fun and insanity, whose files are unchanged. README EN + DE. /
+  Elf Ein-Modus-Instanzen für Mod v0.25.0 mit gemeinsamem Basisprofil,
+  eigenen Bot-Zahlen und Rotationen mit Custom-Maps, der pk3-Liste
+  `fastdl-maps.txt` und für `crazy` Regeln pro Map in `rotation/`.
+  `install.sh` kopiert `rotation/`; Standard bleiben Cup, Fun und
+  Insanity, deren Dateien unverändert sind.
 - Tests: a Hide 'n Seek sidecar (`vg_fun_hns 1`) must have an end:
   `vg_fun_hns_maxrounds 0` together with `vg_fun_hns_maptime 0` (or
   unset, its default) fails, because mod v0.22.0 would fall back to the
