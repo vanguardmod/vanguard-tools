@@ -30,9 +30,9 @@ func TestBundledLoads(t *testing.T) {
 			t.Fatal("categories not sorted by order")
 		}
 	}
-	w, _ := db.Lookup("g_warmup")
-	if len(w.Requires) != 1 || w.Requires[0].Cvar != "g_doWarmup" || w.InactiveValue.String() != "0" {
-		t.Errorf("g_warmup requires/inactive_value: %+v", w)
+	w, _ := db.Lookup("g_floodLimit")
+	if len(w.Requires) != 1 || w.Requires[0].Cvar != "g_floodProtection" {
+		t.Errorf("g_floodLimit requires: %+v", w)
 	}
 }
 

@@ -37,9 +37,9 @@ from vanguard_config_builder.core.issues import (
 from vanguard_config_builder.core.rules import check_rules, rule_severity
 from vanguard_config_builder.core.validator import validate
 
-# A cfg whose only problem is a warning: g_warmup is set although its
-# prerequisite g_doWarmup is 0 (unmet ``requires``).
-_WARNING_ONLY_CFG = 'seta g_doWarmup "0"\nseta g_warmup "30"\n'
+# A cfg whose only problem is a warning: g_floodLimit is set although its
+# prerequisite g_floodProtection is 0 (unmet ``requires``).
+_WARNING_ONLY_CFG = 'seta g_floodProtection "0"\nseta g_floodLimit "3"\n'
 # A cfg with an error (out of range) and a warning (unknown cvar).
 # g_customConfig "": keep the 0.10.1 defaultpublic warning out of the mix.
 _MIXED_CFG = 'seta sv_fps "9999"\nseta totally_unknown "1"\nset g_customConfig ""\n'
@@ -134,7 +134,7 @@ class TestValidatorSeverities:
         assert _severities(issues) == ["warning"]
 
     def test_unmet_requirement_is_warning(self) -> None:
-        issues = validate({"g_doWarmup": 0, "g_warmup": 30}, m.CVARS, [])
+        issues = validate({"g_floodProtection": 0, "g_floodLimit": 3}, m.CVARS, [])
         assert issues and _severities(issues) == ["warning"]
 
     def test_deprecated_cvar_is_warning(self) -> None:

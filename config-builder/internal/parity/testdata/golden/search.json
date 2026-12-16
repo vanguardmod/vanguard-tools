@@ -675,6 +675,7 @@
    "vg_adminlevels",
    "vg_banners",
    "vg_banners_file",
+   "g_doWarmup",
    "match_readypercent",
    "vg_pause_cooldown",
    "vg_kniferound",

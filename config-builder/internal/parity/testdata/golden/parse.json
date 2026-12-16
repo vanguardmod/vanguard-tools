@@ -1260,10 +1260,6 @@
    ],
    [
     "warning",
-    "g_warmup is set but g_doWarmup=0 — warmup will be ignored"
-   ],
-   [
-    "warning",
     "vg_fun_gravity is set but vg_fun=0 — vg_fun_gravity will be ignored (requires vg_fun=1)"
    ],
    [
@@ -1299,10 +1295,6 @@
    [
     "warning",
     "unbekannte Cvar: sv_tags"
-   ],
-   [
-    "warning",
-    "g_warmup ist gesetzt, aber g_doWarmup=0 — Warmup wird ignoriert"
    ],
    [
     "warning",

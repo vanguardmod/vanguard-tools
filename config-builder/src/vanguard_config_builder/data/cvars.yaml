@@ -553,9 +553,16 @@ cvars:
     archive: false
     secret: false
 
+  # Values since mod v0.25.1: ET 2.60b without PunkBuster has no GUID and
+  # sends "unknown"; 1 lets those players in (nothing is stored for them),
+  # 2 refuses them. Before v0.25.1 the mod treated 2 like 1 = refuse.
   g_guidCheck:
-    type: bool
-    default: 1
+    type: enum
+    default: "1"
+    options:
+      - { value: "0", label: "Off" }
+      - { value: "1", label: "On, ET 2.60b players without a GUID may join (mod v0.25.1+)" }
+      - { value: "2", label: "Strict, only players with a GUID" }
     category: security
     description: "Reject clients with an invalid or missing GUID"
     archive: false
@@ -918,7 +925,7 @@ cvars:
     type: bool
     default: 0
     category: match
-    description: "Enable warmup phase before round start"
+    description: "Ready-up phase: players must type /ready before the round starts (0 = start by itself after the g_warmup countdown)"
     archive: true
     secret: false
 
@@ -928,19 +935,12 @@ cvars:
     default: 60
     range: [0, 300]
     category: match
-    description: "Warmup duration in seconds (only if g_doWarmup=1)"
+    description: "Countdown in seconds before the round starts, also with g_doWarmup 0"
     archive: true
     secret: false
-    # Phase 3: replaces the hard-coded v0.1.0 validator check. The
-    # message keeps the v0.1.0 wording so existing CI log greps match.
-    requires:
-      - cvar: g_doWarmup
-        value: 1
-        message: "{cvar} is set but {required_cvar}={actual} — warmup will be ignored"
-    # The default (60) is itself an active warmup length, but a value
-    # left at its default never warns (rules.is_active, 0.6). 0 must be
-    # spelled out: g_warmup 0 with warmup off is harmless too.
-    inactive_value: 0
+    # No "requires: g_doWarmup" since 0.23.1: the mod also counts down
+    # g_warmup seconds at every map start with g_doWarmup 0 (g_main.c,
+    # CheckExitRules / warmup), so "warmup will be ignored" was wrong.
 
   timelimit:
     type: float
