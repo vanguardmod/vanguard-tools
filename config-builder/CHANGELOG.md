@@ -9,6 +9,24 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.23.1] — 2026-12-16
+
+Cvar database for mod v0.25.1.
+
+### Changed
+
+- `g_guidCheck` is a choice with three values: `0` off, `1` on but ET
+  2.60b players without a GUID may join (mod v0.25.1+), `2` only players
+  with a GUID.
+- The descriptions of `g_doWarmup` and `g_warmup` say what the mod does:
+  `g_doWarmup` switches the `/ready` phase, `g_warmup` is the countdown
+  before the round and also runs with `g_doWarmup 0`.
+
+### Fixed
+
+- No more warning "g_warmup is set but g_doWarmup=0 — warmup will be
+  ignored": the countdown is not ignored.
+
 ## [0.23.0] — 2026-12-15
 
 Cvar database for mod v0.25.0: the game modes Juggernaut, Freeze Tag

@@ -241,23 +241,14 @@ class TestBundledRequires:
             pairs = [(r.cvar, r.value) for r in db[name].requires]
             assert pairs == [("vg_fun", 1), ("vg_fun_ads", 1)], name
 
-    def test_warmup_requires_dowarmup(self) -> None:
+    def test_warmup_without_dowarmup_is_fine(self) -> None:
+        # Until 0.23.0 this warned "warmup will be ignored". Wrong: with
+        # g_doWarmup 0 the mod still counts down g_warmup seconds at every
+        # map start, only the /ready phase is off.
         db = load_cvar_database(default_database_path())
-        assert [(r.cvar, r.value) for r in db["g_warmup"].requires] == [("g_doWarmup", 1)]
-        assert db["g_warmup"].inactive_value == 0
-
-    def test_warmup_message_is_unchanged_from_v010(self) -> None:
-        # Exact v0.1.0 wording — CI pipelines may grep for it.
-        # g_customConfig "": keep the 0.10.1 defaultpublic warning out.
-        assert m.validate({"g_warmup": 90, "g_doWarmup": 0, "g_customConfig": ""}) == [
-            "g_warmup is set but g_doWarmup=0 — warmup will be ignored",
-        ]
-        # A changed value with warmup off still warns, like v0.1.0.
-        assert m.validate({"g_warmup": 30, "g_doWarmup": "0", "g_customConfig": ""}) != []
-        assert m.validate({"g_warmup": 0, "g_doWarmup": 0, "g_customConfig": ""}) == []
-        # 0.6: the source default (60) never warns: a fresh GUI has
-        # every field at its default and must start without warnings.
-        assert m.validate({"g_warmup": 60, "g_doWarmup": 0, "g_customConfig": ""}) == []
+        assert db["g_warmup"].requires == []
+        for value in (0, 15, 60, 90):
+            assert m.validate({"g_warmup": value, "g_doWarmup": 0, "g_customConfig": ""}) == []
 
     def test_changed_fun_cvar_with_fun_off_warns(self) -> None:
         issues = m.validate({"vg_fun": 0, "vg_fun_doublejump": 1})

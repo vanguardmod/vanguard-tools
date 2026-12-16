@@ -56,29 +56,27 @@ func vals(kv ...any) *value.Values {
 
 func TestRequirementMetTristate(t *testing.T) {
 	d := db(t)
-	w, _ := d.Lookup("g_warmup")
+	w, _ := d.Lookup("g_floodLimit")
 	req := w.Requires[0]
 	if _, known := RequirementMet(req, vals(), d); known {
 		t.Error("absent switch must be unknown")
 	}
-	if met, _ := RequirementMet(req, vals("g_doWarmup", value.Str("1")), d); !met {
-		t.Error(`"1" must meet g_doWarmup=1`)
+	if met, _ := RequirementMet(req, vals("g_floodProtection", value.Str("1")), d); !met {
+		t.Error(`"1" must meet g_floodProtection=1`)
 	}
-	if met, known := RequirementMet(req, vals("g_doWarmup", value.Int(0)), d); met || !known {
+	if met, known := RequirementMet(req, vals("g_floodProtection", value.Int(0)), d); met || !known {
 		t.Error("0 must not meet")
 	}
 }
 
-func TestWarmupMessageUnchanged(t *testing.T) {
+// With g_doWarmup 0 the mod still counts down g_warmup seconds, so the old
+// "warmup will be ignored" warning (until 0.23.0) must not come back.
+func TestWarmupWithoutReadyUpIsFine(t *testing.T) {
 	d := db(t)
-	got := CheckRequirements(vals("g_warmup", value.Int(45), "g_doWarmup", value.Int(0)), d)
-	want := "g_warmup is set but g_doWarmup=0 — warmup will be ignored"
-	if len(got) != 1 || got[0].Message != want || got[0].Severity != "warning" {
-		t.Errorf("got %+v", got)
-	}
-	// at inactive_value 0 / at default: silent
-	if got := CheckRequirements(vals("g_warmup", value.Int(0), "g_doWarmup", value.Int(0)), d); len(got) != 0 {
-		t.Errorf("inactive value warned: %+v", got)
+	for _, n := range []int64{0, 15, 45} {
+		if got := CheckRequirements(vals("g_warmup", value.Int(n), "g_doWarmup", value.Int(0)), d); len(got) != 0 {
+			t.Errorf("g_warmup %d warned: %+v", n, got)
+		}
 	}
 }
 

@@ -121,7 +121,7 @@ class TestValidator:
         issues = validate({"some_made_up_cvar": "value"}, _CVARS)
         assert any("unknown cvar" in i for i in issues)
 
-    def test_warmup_without_dowarmup_warning(self) -> None:
+    def test_unmet_requirement_warns(self) -> None:
         issues = validate({"g_warmup": 60, "g_doWarmup": 0}, _CVARS)
         assert any("g_warmup" in i and "g_doWarmup" in i for i in issues)
 

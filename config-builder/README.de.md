@@ -4,7 +4,10 @@ Desktop-GUI und CLI, um `server.cfg`-Dateien für VanguardMod zu erzeugen und zu
 prüfen — ohne Cvars von Hand im Texteditor zu pflegen. Die ausführliche
 Dokumentation ist auf Englisch: [README.md](README.md).
 
-**Stand:** aktuelles Release **v0.23.0** (`config-builder-v0.23.0`: die
+**Stand:** aktuelles Release **v0.23.1** (`config-builder-v0.23.1`: die
+Cvar-Datenbank folgt Mod v0.25.1 - `g_guidCheck` hat drei Werte (Spieler
+mit ET 2.60b ohne GUID), und die falsche Warnung „Warmup wird ignoriert“
+bei `g_doWarmup 0` ist weg). v0.23.0: die
 Cvar-Datenbank folgt Mod v0.25.0 - die Spielmodi Juggernaut
 (`vg_mode_jug_*`), Freeze Tag (`vg_mode_ft_*`) und Blueprint
 (`vg_mode_bp_*`) in `vg_mode` und im Fun-Tab, Zielen über Kimme und Korn
@@ -197,7 +200,7 @@ Fertige Programme gibt es unter
 `config-builder-v*`), je eine eigenständige Datei pro Plattform, nichts
 zu installieren:
 
-| Plattform | Datei (`<version>` z. B. `v0.23.0`) | GUI | Hinweise |
+| Plattform | Datei (`<version>` z. B. `v0.23.1`) | GUI | Hinweise |
 |---|---|---|---|
 | Linux x64 | `vanguard-config-builder-linux-x64-<version>` | ja | in jedem Release; glibc 2.35+ (Ubuntu 22.04+, Debian 12+), Desktop-Bibliotheken siehe unten |
 | Linux ARM64 | `vanguard-config-builder-linux-arm64-<version>` | ja | Raspberry Pi 3/4/5 mit 64-Bit-System, ARM-Server; glibc 2.35+ |
