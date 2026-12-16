@@ -9,6 +9,14 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Fixed
 
+- Bots changed sides two seconds after each round start on the Hide 'n Seek
+  and Zombie servers (4 seekers became 2) from the second map on: Omni-bot
+  read `BalanceTeams = 1` from its file again at every map start.
+  `omni-bot.cfg` of the instances hns, zombie, oitc and duel now has
+  `BalanceTeams = 0`, because these modes set the teams themselves. / Bots
+  wechselten auf den Servern Hide 'n Seek und Zombie ab der zweiten Map zwei
+  Sekunden nach Rundenstart die Seite; in den vier Modi, die ihre Teams
+  selbst setzen, ist der Omni-bot-Ausgleich jetzt aus.
 - Players who had to download the next map hung at "0 bytes" after a map
   change on every server with `g_warmup 0`: the mod restarted the map one
   second after loading it and the download request got lost. `server.cfg` of
