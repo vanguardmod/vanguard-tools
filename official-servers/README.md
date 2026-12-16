@@ -51,6 +51,47 @@ Insanity, map by map (only weapon-war modes that are on mod `main`):
 | railgun | off (all weapons) | infinite ammo, no charge cost, instant spawn, trip mines (mod v0.15.0+) |
 | fueldump | off (all weapons) | instagib, crazy gravity, instant spawn, trip mines (mod v0.15.0+) |
 
+<!-- 2026-12-16: one-mode servers for the launch; the values are those of
+     the configs tested with mod v0.25.0. -->
+### One-mode servers
+
+Eleven more instances each play **one** game mode on every map (mod
+v0.25.0 or later). Name, slots, mode, bots and rotation all come from the
+files here, so a panel server needs only the value for `SERVER_PROFILE`:
+
+| `SERVER_PROFILE` / instance | Mode | Default port (UDP) | Slots (2 private) | Bots fill up to / difficulty | Maps (stock + custom) |
+|---|---|---|---|---|---|
+| `hns` | Hide 'n Seek | 27964 | 20 | 5 / 3 | 5 + 7 |
+| `gungame` | Gun Game | 27965 | 20 | 10 / 3 | 6 + 20 |
+| `oitc` | One in the Chamber | 27966 | 20 | 8 / 3 | 6 + 20 |
+| `zombie` | Zombie | 27967 | 24 | 10 / 3 | 6 + 20 |
+| `trickjump` | Trickjump | 27968 | 16 | none | 0 + 6 |
+| `lms` | Last Man Standing | 27970 | 20 | 8 / 3 | 6 + 20 |
+| `duel` | 1v1 Duel | 27971 | 12 | 3 / 3 | 2 + 5 |
+| `freezetag` | Freeze Tag | 27972 | 20 | 10 / 3 | 6 + 20 |
+| `juggernaut` | Juggernaut | 27973 | 20 | 8 / 3 | 6 + 20 |
+| `blueprint` | Blueprint | 27974 | 24 | 12 / 3 | 4 + 0 |
+| `crazy` | CRAZY (normal game, every map another madness) | 27975 | 24 | 10 / 4 | 0 + 18 |
+
+- They extend `profiles/official-mode-base.yaml` (the fun server's
+  features without its mode votes), not `official-fun`: a change on the
+  fun server does not reach them by accident.
+- Custom maps come from [FastDL](#fastdl-fast-downloads).
+  `instances/<name>/fastdl-maps.txt` lists the pk3 files of the rotation;
+  an egg that supports these profiles downloads only those. systemd hosts
+  fetch the maps as described there.
+- `crazy` also has `rotation/`: the game runs `rotation/default.cfg` and
+  then `rotation/<map>.cfg` (lower case) at every map start
+  (`g_mapConfigs`). A new map needs a line in `mapcycle.cfg`, its pk3 in
+  `fastdl-maps.txt` and, for its own rules, a copy of `TEMPLATE.cfg`.
+- Hide 'n Seek: bots always seek, so a round starts with the first human.
+  Trickjump: an admin places start and finish once per map
+  (`/vg_tj_zone start`, `/vg_tj_zone finish`); until then there are no
+  times. `teuthonia_final` and `1v1DM` have no bot waypoints and are
+  therefore last in their rotations.
+- `install.sh` installs them only on request:
+  `install.sh --instances "zombie crazy"`.
+
 ## Contents
 
 ```

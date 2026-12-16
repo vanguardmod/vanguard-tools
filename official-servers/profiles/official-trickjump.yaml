@@ -1,0 +1,34 @@
+# =============================================================================
+# VanguardMod Trickjump server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/trickjump/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# No bots (see omnibot_enable below).
+# Map rotation: instances/trickjump/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Trickjump"
+description: "VanguardMod Trickjump server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^6Trickjump"
+  g_motd: "Trickjump: /save, /load, /tjreset, /tjtop. Nobody can hurt you here."
+  # 16 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 16
+  vg_mode: "trickjump"
+  # No bots at all: Omni-bot knows no jump courses and would only stand in the way. The mode would
+  # kick them anyway; switching them off here also saves their CPU time.
+  omnibot_enable: 0
+  # Double jump is on in the base profile and changes every jump. Trickjump maps are built for the
+  # normal ET jump, so it is off here.
+  vg_fun_doublejump: 0
+  # Shoving and stomping would disturb other jumpers.
+  vg_fun_shove: 0
+  vg_fun_goomba: 0
+  vg_fun_tripmines: 0
+  # Tell everybody about new records only (1), not about every finish (2).
+  vg_mode_trickjump_announce: "1"
+  # 45 minutes per map: jumpers need time to learn a course. There are no rounds in this mode.
+  vg_mode_trickjump_maptime: 45

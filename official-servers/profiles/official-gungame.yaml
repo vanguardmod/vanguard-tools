@@ -1,0 +1,31 @@
+# =============================================================================
+# VanguardMod Gun Game server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/gungame/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 10 players, difficulty 3 (instances/gungame/omni-bot.cfg).
+# Map rotation: instances/gungame/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "Gun Game"
+description: "VanguardMod Gun Game server: plays this one game mode on every map"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^3Gun Game"
+  g_motd: "Gun Game: one kill, next weapon. Knife kills steal a step. First through the ladder wins."
+  # 20 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 20
+  vg_mode: "gungame"
+  # One kill per step and one finished ladder per map: a fast race, new players are never far behind.
+  vg_mode_gungame_killsperstep: 1
+  vg_mode_gungame_rounds: 1
+  # Knife kills steal a step: the catch-up rule for players who join late.
+  vg_mode_gungame_knifesteal: 1
+  # Back after 2 s instead of the map's reinforcement waves (up to 30 s on the stock maps).
+  vg_mode_gungame_respawn: 2
+  # Safety net: after 20 minutes the leader wins, if nobody finishes the ladder.
+  vg_mode_gungame_maptime: 20
+  # Trip mines would give kills without a step weapon: off.
+  vg_fun_tripmines: 0

@@ -11,7 +11,8 @@
 # Why generated and committed: the server cvars of each official server
 # live in ONE place, the profiles official-cup / official-fun /
 # official-insanity in ../profiles/ (config-builder profile format,
-# extending the bundled cup / public presets; tools/render_profile.py
+# extending the bundled cup / public presets; the one-mode servers share
+# official-mode-base.yaml, which is no instance itself; tools/render_profile.py
 # explains why they are not bundled into the config builder).
 # The config builder validates them against its cvar catalogue
 # (--warnings-as-errors), so a typo or an out-of-range value fails here
@@ -36,7 +37,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 status=0
 
-for inst in cup fun insanity; do
+for inst in cup fun insanity hns gungame oitc zombie trickjump lms duel freezetag juggernaut blueprint crazy; do
     profile="official-$inst"
     out="$PKG_DIR/instances/$inst/profile.cfg"
     # stderr stays visible (validation errors); the "wrote ..." line on

@@ -1,0 +1,27 @@
+# =============================================================================
+# VanguardMod CRAZY: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# The stock maps are not listed, every installation has them.
+# =============================================================================
+pirates pirates.pk3
+baserace_desert baserace_desert.pk3
+mml_minastirith_fp3 mml_minastirith_fp5.pk3
+castleattack_b5 castleattack_b5.pk3
+purefrag purefrag.pk3
+UJE_factory UJE_factory_b2.pk3
+UJE_oasis_xmas UJE_oasis_xmas.pk3
+UJE_skull_fight UJE_skull_fight.pk3
+fragmaze_fixed fragmaze_fixed.pk3
+UJE_marketgarden UJE_marketgarden.pk3
+2tanks 2tanks_151.pk3
+fun_beach_final fun_beach_final.pk3
+UJE_lava_panzer UJE_lava_panzer_b1.pk3
+baserace_b3c baserace_b3c.pk3
+UJE_mountain_attack UJE_mountain_attack_b2.pk3
+UJE_goldrush UJE_goldrush.pk3
+UJE_valley_escort UJE_valley_escort_final.pk3
+baserace2_b1 baserace2_b1.pk3

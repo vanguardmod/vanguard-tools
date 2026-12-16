@@ -1,0 +1,54 @@
+# =============================================================================
+# VanguardMod CRAZY server profile
+# -----------------------------------------------------------------------------
+# Rendered into official-servers/instances/crazy/profile.cfg by
+# tools/build-configs.sh. One server, one mode: only what differs from the
+# common base (official-mode-base.yaml) is stated here.
+# Bots fill up to 10 players, difficulty 4 (instances/crazy/omni-bot.cfg).
+# Map rotation: instances/crazy/mapcycle.cfg. Needs mod v0.25.0 or later.
+# =============================================================================
+
+profile_name: "CRAZY"
+description: "VanguardMod CRAZY server: every map another madness"
+extends: official-mode-base
+
+overrides:
+  sv_hostname: "^7Vanguard^1Mod ^7| ^6CRAZY"
+  g_motd: "CRAZY: every map another madness. /vg_funinfo shows the rules of this map."
+  # 24 slots, 2 of them private (sv_privateClients in the base profile).
+  sv_maxclients: 24
+  vg_mode: "none"
+  # --- always on, on every map -------------------------------------------------------------------
+  # Movement: steer in the air, slide, jump twice (from the profile), sprint for ever.
+  vg_fun_aircontrol: 1
+  vg_fun_slide: 1
+  vg_fun_slide_boost: 300
+  vg_fun_infinitesprint: 1
+  # Hard pushes and deadly stomps.
+  vg_fun_shove_strength: 900
+  vg_fun_goomba_damage: 5.0
+  # Kick everything, armed dynamite included (127 = all bits), and far.
+  vg_fun_kick: 127
+  vg_fun_kick_force: 1000
+  # Cameras: rocket + mortar (3) and the killer's view.
+  vg_fun_missilecam: 3
+  vg_fun_killercam: 1
+  # Poison syringes, loot from the dead, aiming down sights.
+  vg_fun_poison: 1
+  vg_fun_drop: 1
+  vg_fun_ads: 1
+  # Back at once, never out of ammo, charge bar always full. The mod itself limits fire support and
+  # free entity slots while this is on, so it cannot crash the server.
+  vg_fun_instantspawn: 1
+  vg_fun_infiniteammo: 3
+  vg_fun_nocharge: 1
+  # Trip mines: off, a weapon war refuses them anyway.
+  vg_fun_tripmines: 0
+  # Taken over from official-insanity, which this server was tested on: no
+  # dog tags, slow ammo regeneration in a weapon war, sprees also in the console.
+  vg_fun_dogtags: 0
+  vg_fun_weaponwar_ammo_regen: 10
+  vg_fun_sprees_print: "1"
+  # Per-map rules: the game runs rotation/default.cfg (back to the basic
+  # values) and then rotation/<map>.cfg (lower case) at every map start.
+  g_mapConfigs: "rotation"

@@ -1,0 +1,30 @@
+# =============================================================================
+# VanguardMod Zombie: pk3 files of the custom maps in mapcycle.cfg
+# -----------------------------------------------------------------------------
+# One line per file: <map name> <pk3 name on FastDL>. A map that needs two
+# pk3s has two lines. The Pterodactyl egg downloads only these files instead
+# of every map on FastDL. If this list does not cover the rotation, or the
+# admin changed the rotation, it downloads everything, as it always did.
+# The stock maps are not listed, every installation has them.
+# =============================================================================
+te_valhalla te_valhalla.pk3
+supplydepot2 supplydepot2.pk3
+sp_delivery_te sp_delivery_te.pk3
+snatch3 snatch3_fixed.pk3
+supply_pro supply_pro.pk3
+caen2 caen3.pk3
+adlernest adlernest.pk3
+mlb_temple UJE_temple_b1.pk3
+bremen_final bremen_final_fix.pk3
+1944_beach 1944_beach.pk3
+1944_beach z_1944_beach_fix.pk3
+braundorf_final braundorf_final.pk3
+mlb_egypt mlb_egypt.pk3
+mlb_daybreak mlb_daybreak.pk3
+venice venice_g.pk3
+capuzzo capuzzo_final.pk3
+italyfp2 italyfp2.pk3
+river_port river_port_b1.pk3
+kerkyra kerkyra_b1.pk3
+saberpeak_final saberpeak_final.pk3
+teuthonia_final teuthonia_final.pk3
