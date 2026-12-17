@@ -7,6 +7,12 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ## [Unreleased]
 
+### Changed
+
+- Players on the Fun server can now vote for all ten game modes; Juggernaut,
+  Freeze Tag and Blueprint were missing in `vg_vote_modes`. / Auf dem
+  Fun-Server kann jetzt über alle zehn Spielmodi abgestimmt werden.
+
 ### Fixed
 
 - A game mode picked by an admin or a vote on the Fun server stayed on
