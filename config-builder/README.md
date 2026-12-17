@@ -3,10 +3,12 @@
 Desktop GUI tool for generating and validating VanguardMod `server.cfg`
 files. Save server admins the pain of hand-editing cvars in a text editor.
 
-**Status:** latest release **v0.23.1** (`config-builder-v0.23.1`: the
+**Status:** latest release **v0.23.2** (`config-builder-v0.23.2`: the
+cvar database follows mod v0.25.2 - new `vg_tie_limit` on the match tab).
+v0.23.1: the
 cvar database follows mod v0.25.1 - `g_guidCheck` has three values (ET
 2.60b players without a GUID), and the wrong warning "warmup will be
-ignored" with `g_doWarmup 0` is gone). v0.23.0: the
+ignored" with `g_doWarmup 0` is gone. v0.23.0: the
 cvar database follows mod v0.25.0 - the game modes Juggernaut
 (`vg_mode_jug_*`), Freeze Tag (`vg_mode_ft_*`) and Blueprint
 (`vg_mode_bp_*`) in `vg_mode` and on the fun tab, aim down sights
@@ -87,7 +89,7 @@ attached to every GitHub Release of this repository: pick the newest
 [Releases page](https://github.com/vanguardmod/vanguard-tools/releases).
 Asset names follow `vanguard-config-builder-<platform>-<version>[.exe]`:
 
-| Platform | Asset (`<version>` e.g. `v0.23.1`) | GUI | Notes |
+| Platform | Asset (`<version>` e.g. `v0.23.2`) | GUI | Notes |
 |---|---|---|---|
 | Linux x64 | `vanguard-config-builder-linux-x64-<version>` | yes | always included; glibc 2.35+ (Ubuntu 22.04+, Debian 12+), desktop libraries see below |
 | Linux ARM64 (aarch64) | `vanguard-config-builder-linux-arm64-<version>` | yes | Raspberry Pi 3/4/5 with 64-bit OS, ARM servers; glibc 2.35+ |
@@ -126,9 +128,9 @@ Run the binary without arguments for the GUI, or with a subcommand for
 the CLI. On Linux and macOS make it executable first:
 
 ```bash
-chmod +x vanguard-config-builder-linux-x64-v0.23.1
-./vanguard-config-builder-linux-x64-v0.23.1 generate --profile cup -o server.cfg
-./vanguard-config-builder-linux-x64-v0.23.1 validate server.cfg
+chmod +x vanguard-config-builder-linux-x64-v0.23.2
+./vanguard-config-builder-linux-x64-v0.23.2 generate --profile cup -o server.cfg
+./vanguard-config-builder-linux-x64-v0.23.2 validate server.cfg
 ```
 
 The macOS binaries are not notarized by Apple. After downloading,
@@ -136,7 +138,7 @@ clear the quarantine flag once (or allow the binary under System
 Settings → Privacy & Security):
 
 ```bash
-xattr -d com.apple.quarantine vanguard-config-builder-macos-arm64-v0.23.1
+xattr -d com.apple.quarantine vanguard-config-builder-macos-arm64-v0.23.2
 ```
 
 The Windows x64 and x86 binaries are built as GUI programs: CLI

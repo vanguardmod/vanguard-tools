@@ -87,8 +87,8 @@ class TestBundledDatabase:
         # Freeze Tag vg_mode_ft_*, + 65 Blueprint vg_mode_bp_*, + 1
         # vg_bot_freeze, - 3 dev cvars removed from the stable build
         # (vanguard_dev, vanguard_hitbox_debug, vanguard_diag_dump):
-        # 674 + 121 - 3 = 792.
-        assert len(db) == 792
+        # 674 + 121 - 3 = 792. Mod v0.25.2: + vg_tie_limit = 793.
+        assert len(db) == 793
 
     def test_bundled_database_categories(self) -> None:
         # The seven original ids (still used by scripts via
