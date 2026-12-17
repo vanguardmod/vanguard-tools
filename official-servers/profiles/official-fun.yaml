@@ -72,6 +72,11 @@ overrides:
   # The defaultpublic value worth keeping: ETPro prone rule (1750 ms
   # unprone lock), vanguard docs/CUP_VS_PUBLIC.md.
   g_pronedelay: 1
+  # A tied map goes into overtime without end, and bots can keep the score
+  # tied for hours (seen on the Crazy server). After 10 minutes of
+  # overtime the map ends as a draw. Needs mod >= v0.25.2; older versions
+  # ignore the cvar.
+  vg_tie_limit: 10
   omnibot_enable: 1
   # --- persistent progress (owner request 2026-12-06: "mit xp save") ---
   # Needs mod >= v0.15.0: older release builds had no SQLite, so these
