@@ -49,6 +49,11 @@ overrides:
   vg_fun_dogtags: 0
   vg_fun_weaponwar_ammo_regen: 10
   vg_fun_sprees_print: "1"
+  # A tied map goes into overtime without end, and bots can keep the score
+  # tied for hours (seen on 2tanks and purefrag). After 10 minutes of
+  # overtime the map ends as a draw. Needs mod >= v0.25.2; older versions
+  # ignore the cvar.
+  vg_tie_limit: 10
   # Per-map rules: the game runs rotation/default.cfg (back to the basic
   # values) and then rotation/<map>.cfg (lower case) at every map start.
   g_mapConfigs: "rotation"

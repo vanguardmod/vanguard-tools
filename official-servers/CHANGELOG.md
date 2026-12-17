@@ -9,6 +9,12 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Fixed
 
+- Maps with a tied score ran into endless overtime when only bots were
+  playing (Crazy: 2tanks and purefrag, for hours). The profiles
+  official-crazy and official-fun now set `vg_tie_limit 10` (mod v0.25.2):
+  10 minutes after the timelimit the map ends as a draw. / Maps mit
+  Gleichstand liefen mit Bots endlos weiter; auf Crazy und Fun endet eine
+  Map jetzt 10 Minuten nach dem Zeitlimit unentschieden.
 - Bots changed sides two seconds after each round start on the Hide 'n Seek
   and Zombie servers (4 seekers became 2) from the second map on: Omni-bot
   read `BalanceTeams = 1` from its file again at every map start.
@@ -27,6 +33,9 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- `profile.cfg` of cup, fun and insanity no longer sets `vanguard_dev` and
+  `vanguard_hitbox_debug`: mod v0.25.0 removed both cvars. / Zwei Cvars, die
+  es seit Mod v0.25.0 nicht mehr gibt, sind aus den Profilen entfernt.
 - README (EN + DE): the systemd setup must also install the new
   [banlist](../banlist/) timer per instance, because the mod enforces the
   global ban list only from a file on disk and nothing else puts it there
