@@ -586,6 +586,7 @@
    "match_warmupDamage",
    "vote_allow_warmupdamage",
    "timelimit",
+   "vg_tie_limit",
    "match_latejoin",
    "match_minplayers",
    "match_mutespecs",

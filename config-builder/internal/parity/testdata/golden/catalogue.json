@@ -4631,6 +4631,61 @@
    }
   ],
   [
+   "vg_tie_limit",
+   {
+    "dict": {
+     "type": {
+      "str": "int"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "match"
+     },
+     "description": {
+      "str": "Minutes after the timelimit until a map without a leading team ends as a draw; 0 = play on until a team leads"
+     },
+     "archive": {
+      "bool": false
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.2"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": [
+      {
+       "int": "0"
+      },
+      {
+       "int": "1000"
+      }
+     ]
+    }
+   }
+  ],
+  [
    "match_latejoin",
    {
     "dict": {
@@ -56436,6 +56491,7 @@
   "Banners file in the mod's home directory (one [banner] section per message; also the import/export format)": "Banner-Datei im Home-Verzeichnis der Mod (ein [banner]-Abschnitt pro Meldung; zugleich das Import-/Export-Format)",
   "Ready-up phase: players must type /ready before the round starts (0 = start by itself after the g_warmup countdown)": "Bereit-Phase: Spieler müssen vor Rundenbeginn /ready eingeben (0 = Start von selbst nach dem Countdown g_warmup)",
   "Countdown in seconds before the round starts, also with g_doWarmup 0": "Countdown in Sekunden vor Rundenbeginn, auch mit g_doWarmup 0",
+  "Minutes after the timelimit until a map without a leading team ends as a draw; 0 = play on until a team leads": "Minuten nach dem Zeitlimit, bis eine Map ohne führendes Team unentschieden endet; 0 = weiterspielen, bis ein Team führt",
   "Map time limit in minutes; 0 = map script decides": "Zeitlimit der Map in Minuten; 0 = das Map-Script entscheidet",
   "Allow players to join a team after the match has started": "Spieler dürfen nach Matchbeginn noch einem Team beitreten",
   "Players needed before the warmup ready-check can start the match": "Benötigte Spieler, bevor der Ready-Check im Warmup das Match starten kann",

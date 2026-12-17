@@ -951,6 +951,18 @@ cvars:
     archive: false
     secret: false
 
+  # Mod v0.25.2. ET keeps playing at the timelimit while no team is ahead,
+  # which can take hours on maps that start without a winner (2tanks).
+  vg_tie_limit:
+    type: int
+    default: 0
+    range: [0, 1000]
+    category: match
+    description: "Minutes after the timelimit until a map without a leading team ends as a draw; 0 = play on until a team leads"
+    archive: false
+    secret: false
+    since_version: "v0.25.2"
+
   match_latejoin:
     type: bool
     default: 1
