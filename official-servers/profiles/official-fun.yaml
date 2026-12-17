@@ -214,10 +214,11 @@ overrides:
   # game is always allowed). The mod default "" already means "every
   # mode"; the list is stated because the cvar is CVAR_ARCHIVE (an
   # rcon change would outlive a restart, same reason as the chaos
-  # switches above) and to show what this server offers: the seven
-  # built-in modes of mod v0.22.0 (Hide 'n Seek, Gun Game, Zombie,
-  # Trickjump, Last Man Standing, 1v1 Duel, One in the Chamber). A new
-  # built-in mode needs a new word here. Players vote with
+  # switches above) and to show what this server offers: all ten
+  # built-in modes (Hide 'n Seek, Gun Game, Zombie, Trickjump, Last Man
+  # Standing, 1v1 Duel, One in the Chamber, and since 2026-12-17, owner
+  # OK, Juggernaut, Freeze Tag and Blueprint; a mod without one of them
+  # refuses that vote). A new built-in mode needs a new word here. Players vote with
   # /callvote mode oitc (admins: !mode oitc). official-insanity
   # inherits this list.
-  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc"
+  vg_vote_modes: "hns gungame zombie trickjump lms duel oitc juggernaut freezetag blueprint"
