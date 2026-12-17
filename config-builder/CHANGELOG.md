@@ -9,6 +9,8 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.23.2] — 2026-12-17
+
 Cvar database for mod v0.25.2.
 
 ### Added
