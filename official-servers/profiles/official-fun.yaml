@@ -186,6 +186,15 @@ overrides:
   # chaos switches above). official-insanity inherits both.
   vg_fun_hns_hider_weapon: "knife"
   vg_fun_hns_seeker_weapon: "pistol"
+  # --- game mode: the normal game after every start (owner 2026-12-17) --
+  # vg_mode is CVAR_ARCHIVE, so a mode picked with !mode or a vote is kept
+  # over restarts: one "!mode juggernaut" had this server playing nothing
+  # else for almost 600 maps. "" = no mode, the normal objective game. A
+  # vote or !mode still works and lasts until the next change or restart.
+  # "" and not "none", because it is what a passed "/callvote mode none"
+  # sets, and it leaves !hns on and the map files (maps/<map>.vgfun) of
+  # official-insanity, which inherits this, in charge.
+  vg_mode: ""
   # --- game modes: votes (owner request 2026-12-08: "One in the
   # Chamber" on the fun server) ------------------------------------
   # One in the Chamber ("oitc": knife + one pistol bullet, a pistol hit

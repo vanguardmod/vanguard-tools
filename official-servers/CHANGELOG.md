@@ -9,6 +9,11 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Fixed
 
+- A game mode picked by an admin or a vote on the Fun server stayed on
+  forever, even after a restart. official-fun now sets `vg_mode ""`, so every
+  start begins with the normal game; votes and `!mode` work as before. / Ein
+  per Admin oder Abstimmung gewählter Modus blieb auf dem Fun-Server auch
+  nach Neustarts an; jetzt beginnt jeder Start mit dem normalen Spiel.
 - Maps with a tied score ran into endless overtime when only bots were
   playing (Crazy: 2tanks and purefrag, for hours). The profiles
   official-crazy and official-fun now set `vg_tie_limit 10` (mod v0.25.2):
