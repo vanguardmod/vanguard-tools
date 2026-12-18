@@ -162,7 +162,9 @@ overrides:
   # Guided / homing rockets (!insanity guided, !insanity homing) belong to
   # the same list: after an admin evening on 2026-12-17 this one stayed at
   # 2 in the archived config, because it was not stated here.
-  vg_fun_rocket_guided: 0
+  # An enum whose option values are strings, so it must be quoted (same as
+  # g_skillRating above), or the profile validation rejects it.
+  vg_fun_rocket_guided: "0"
   # Trip mines ON (owner decision 2026-12-06): engineers carry a trip
   # mine next to their landmines (same weapon key, shown in the limbo
   # loadout since mod v0.16.0; on v0.15.0 itself it
