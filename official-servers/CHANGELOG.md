@@ -15,6 +15,11 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Fixed
 
+- Guided rockets switched on by an admin on the Fun server survived a
+  restart; official-fun now resets `vg_fun_rocket_guided` to 0 like the other
+  chaos switches. / Vom Admin eingeschaltete Lenkraketen überlebten auf dem
+  Fun-Server einen Neustart; das Profil setzt sie jetzt wie die anderen
+  Chaos-Schalter zurück.
 - A game mode picked by an admin or a vote on the Fun server stayed on
   forever, even after a restart. official-fun now sets `vg_mode ""`, so every
   start begins with the normal game; votes and `!mode` work as before. / Ein
