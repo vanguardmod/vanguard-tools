@@ -67,7 +67,7 @@ files here, so a panel server needs only the value for `SERVER_PROFILE`:
 | `zombie` | Zombie | 27967 | 24 | 10 / 3 | 6 + 20 |
 | `trickjump` | Trickjump | 27968 | 16 | none | 0 + 6 |
 | `lms` | Last Man Standing | 27970 | 20 | 8 / 3 | 6 + 20 |
-| `duel` | 1v1 Duel | 27971 | 12 | 3 / 3 | 2 + 5 |
+| `duel` | 1v1 Duel | 27971 | 12 | 3 / 3 | 0 + 5 |
 | `freezetag` | Freeze Tag | 27972 | 20 | 10 / 3 | 6 + 20 |
 | `juggernaut` | Juggernaut | 27973 | 20 | 8 / 3 | 6 + 20 |
 | `blueprint` | Blueprint | 27974 | 24 | 12 / 3 | 4 + 0 |

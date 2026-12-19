@@ -9,6 +9,12 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- 1v1 Duel server: `battery` and `railgun` left the rotation. In the two-day
+  test before the launch the bots hardly ever met there (1 to 2 kills per
+  21-minute map, no match won). Five small duel maps remain. / 1v1-Duel-Server:
+  `battery` und `railgun` sind aus der Map-Liste genommen, dort haben sich die
+  Spieler kaum getroffen. Es bleiben fünf kleine Duell-Maps.
+
 - The tests of this package (`tests/run_tests.sh`) now run in CI for every
   pull request that touches the package or the config builder, so a profile
   that does not render can no longer be merged with green checks. / Die Tests
