@@ -9,6 +9,11 @@ Not released as a tool archive yet: hosts use a checkout of `main`
 
 ### Changed
 
+- The tests of this package (`tests/run_tests.sh`) now run in CI for every
+  pull request that touches the package or the config builder, so a profile
+  that does not render can no longer be merged with green checks. / Die Tests
+  dieses Pakets laufen jetzt bei jedem Pull Request automatisch mit.
+
 - Players on the Fun server can now vote for all ten game modes; Juggernaut,
   Freeze Tag and Blueprint were missing in `vg_vote_modes`. / Auf dem
   Fun-Server kann jetzt über alle zehn Spielmodi abgestimmt werden.
