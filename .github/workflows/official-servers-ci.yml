@@ -1,0 +1,64 @@
+# ============================================================================
+# official-servers — Continuous Integration
+# ============================================================================
+# Runs official-servers/tests/run_tests.sh: the offline tests of the package
+# the official game servers start from (scripts parse, profile.cfg files match
+# the profiles, secrets checks, rotations, per-mode instances, unit files).
+#
+# Why this workflow exists: the servers fetch their settings from main at
+# every start, so main must always render. Until 2026-12-18 no workflow ran
+# these tests; a profile with an unquoted enum value (it did not render) was
+# merged with green checks and only the local run showed the failure. With
+# this job a pull request that breaks a profile is red.
+#
+# The profiles are rendered by the config builder of this repo, so a change
+# there can break them as well: the path filter covers both folders.
+#
+# VG_REQUIRE_CB=1: without it the test script skips the profile check when
+# the config builder is not importable. In CI a skipped check must not pass.
+#
+# Needs nothing from the network besides pip: every test is offline.
+# ============================================================================
+
+name: official-servers CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'official-servers/**'
+      - 'config-builder/**'
+      - '.github/workflows/official-servers-ci.yml'
+  pull_request:
+    paths:
+      - 'official-servers/**'
+      - 'config-builder/**'
+      - '.github/workflows/official-servers-ci.yml'
+  workflow_dispatch:
+
+# Read-only: the job only reads the checkout.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests (profiles render, scripts, rotations, units)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Same Python as the config builder release (3.12), so the profiles are
+      # rendered by the version that ships.
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install the config builder from this checkout
+        run: pip install -e config-builder
+
+      - name: Run the tests
+        env:
+          VG_REQUIRE_CB: '1'
+        run: bash official-servers/tests/run_tests.sh
