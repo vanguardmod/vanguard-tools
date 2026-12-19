@@ -27,8 +27,9 @@ overrides:
   # No match limit, the map changes after 20 minutes.
   vg_mode_duel_matches: 0
   vg_mode_duel_maptime: 20
-  # The stock maps in this rotation are far too big for a duel. The mode therefore picks two spawns at most this many
-  # units apart (default 3000), so both fight in one part of the map.
+  # The mode picks two spawns at most this many units apart (default 3000), so both fight in one part of the map.
+  # Kept although the rotation has only small duel maps since 2026-12-19 (see instances/duel/mapcycle.cfg): it
+  # also applies when an admin loads a bigger map by hand.
   vg_mode_duel_spawndist: 2000
   # A duel is about aiming and moving: no trip mines, no throwing knives.
   vg_fun_tripmines: 0
