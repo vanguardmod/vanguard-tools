@@ -487,6 +487,7 @@ messages:
   "LMS: force balanced teams": "LMS: ausgeglichene Teams erzwingen"
 
   # --- cvars.yaml: Gameplay (gameplay) -------------------------------
+  "Covert ops reveal the enemies they look at on their team's compass and command map (stock ET); 0 = enemies stay hidden on the map": "Covert Ops zeigen Gegner in ihrem Blickfeld auf Kompass und Karte ihres Teams (wie in ET); 0 = Gegner bleiben auf der Karte versteckt"
   "Allow players to damage their own teammates": "Spieler können ihren eigenen Teamkameraden Schaden zufügen"
   "Player movement speed (320 = vanilla)": "Bewegungsgeschwindigkeit der Spieler (320 = Vanilla)"
   "World gravity (800 = vanilla)": "Schwerkraft der Welt (800 = Vanilla)"
@@ -601,6 +602,7 @@ messages:
   "Maps offered in the end-of-map vote": "Anzahl der Maps im Vote am Map-Ende"
   "Maps that must be played before a map can be offered again": "Anzahl Maps, die gespielt werden müssen, bevor eine Map wieder angeboten wird"
   "Maps never offered in the map vote, colon-separated (e.g. :map1:map2:)": "Maps, die nie im Mapvote angeboten werden, durch Doppelpunkte getrennt (z. B. :map1:map2:)"
+  "Allow map scripts to replace menu graphics (ui/..., e.g. the mouse cursor); 0 = the VanguardMod cursor and menus stay on every map": "Map-Skripte dürfen Menü-Grafiken (ui/..., z. B. den Mauszeiger) austauschen; 0 = VanguardMod-Zeiger und -Menüs bleiben auf jeder Map"
   "Command run when the map ends (map rotation, e.g. \"vstr d2\"); campaigns and map voting set it themselves": "Befehl, der am Map-Ende ausgeführt wird (Maprotation, z. B. \"vstr d2\"); Kampagnen und Mapvote setzen ihn selbst"
 
   # --- cvars.yaml: XP, Skills & Ratings (progress) -------------------

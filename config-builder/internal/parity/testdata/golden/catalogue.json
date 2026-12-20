@@ -7985,6 +7985,54 @@
    }
   ],
   [
+   "vg_map_spotenemies",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "gameplay"
+     },
+     "description": {
+      "str": "Covert ops reveal the enemies they look at on their team's compass and command map (stock ET); 0 = enemies stay hidden on the map"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.3"
+     },
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
    "team_maxSoldiers",
    {
     "dict": {
@@ -10815,6 +10863,54 @@
       "bool": false
      },
      "since_version": null,
+     "deprecated": {
+      "bool": false
+     },
+     "release": null,
+     "options": null,
+     "requires": [],
+     "inactive_value": null,
+     "flags": null,
+     "zero_label": null,
+     "allow_percent": {
+      "bool": false
+     },
+     "allow_zero": {
+      "bool": false
+     },
+     "format": null,
+     "color_codes": {
+      "bool": false
+     },
+     "range": null
+    }
+   }
+  ],
+  [
+   "vg_map_ui_remap",
+   {
+    "dict": {
+     "type": {
+      "str": "bool"
+     },
+     "default": {
+      "int": "0"
+     },
+     "category": {
+      "str": "maps"
+     },
+     "description": {
+      "str": "Allow map scripts to replace menu graphics (ui/..., e.g. the mouse cursor); 0 = the VanguardMod cursor and menus stay on every map"
+     },
+     "archive": {
+      "bool": true
+     },
+     "secret": {
+      "bool": false
+     },
+     "since_version": {
+      "str": "v0.25.3"
+     },
      "deprecated": {
       "bool": false
      },
@@ -56530,6 +56626,7 @@
   "LMS: lock both teams once the round starts": "LMS: beide Teams sperren, sobald die Runde startet",
   "LMS: dead players may only spectate their own team": "LMS: tote Spieler dürfen nur ihrem eigenen Team zuschauen",
   "LMS: force balanced teams": "LMS: ausgeglichene Teams erzwingen",
+  "Covert ops reveal the enemies they look at on their team's compass and command map (stock ET); 0 = enemies stay hidden on the map": "Covert Ops zeigen Gegner in ihrem Blickfeld auf Kompass und Karte ihres Teams (wie in ET); 0 = Gegner bleiben auf der Karte versteckt",
   "Allow players to damage their own teammates": "Spieler können ihren eigenen Teamkameraden Schaden zufügen",
   "Player movement speed (320 = vanilla)": "Bewegungsgeschwindigkeit der Spieler (320 = Vanilla)",
   "World gravity (800 = vanilla)": "Schwerkraft der Welt (800 = Vanilla)",
@@ -56638,6 +56735,7 @@
   "Maps offered in the end-of-map vote": "Anzahl der Maps im Vote am Map-Ende",
   "Maps that must be played before a map can be offered again": "Anzahl Maps, die gespielt werden müssen, bevor eine Map wieder angeboten wird",
   "Maps never offered in the map vote, colon-separated (e.g. :map1:map2:)": "Maps, die nie im Mapvote angeboten werden, durch Doppelpunkte getrennt (z. B. :map1:map2:)",
+  "Allow map scripts to replace menu graphics (ui/..., e.g. the mouse cursor); 0 = the VanguardMod cursor and menus stay on every map": "Map-Skripte dürfen Menü-Grafiken (ui/..., z. B. den Mauszeiger) austauschen; 0 = VanguardMod-Zeiger und -Menüs bleiben auf jeder Map",
   "Command run when the map ends (map rotation, e.g. \"vstr d2\"); campaigns and map voting set it themselves": "Befehl, der am Map-Ende ausgeführt wird (Maprotation, z. B. \"vstr d2\"); Kampagnen und Mapvote setzen ihn selbst",
   "XP needed for soldier skill levels 1-4 (four numbers)": "Benötigte XP für die Soldier-Skillstufen 1-4 (vier Zahlen)",
   "XP needed for medic skill levels 1-4": "Benötigte XP für die Medic-Skillstufen 1-4",

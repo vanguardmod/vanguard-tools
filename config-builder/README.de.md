@@ -4,8 +4,10 @@ Desktop-GUI und CLI, um `server.cfg`-Dateien für VanguardMod zu erzeugen und zu
 prüfen — ohne Cvars von Hand im Texteditor zu pflegen. Die ausführliche
 Dokumentation ist auf Englisch: [README.md](README.md).
 
-**Stand:** aktuelles Release **v0.23.2** (`config-builder-v0.23.2`: die
-Cvar-Datenbank folgt Mod v0.25.2 - neu ist `vg_tie_limit` im Match-Tab).
+**Stand:** aktuelles Release **v0.23.3** (`config-builder-v0.23.3`: die
+Cvar-Datenbank folgt Mod v0.25.3 - neu sind `vg_map_ui_remap` im Tab
+Maps & Kampagne und `vg_map_spotenemies` im Gameplay-Tab). v0.23.2: die
+Cvar-Datenbank folgt Mod v0.25.2 - neu ist `vg_tie_limit` im Match-Tab.
 v0.23.1: die
 Cvar-Datenbank folgt Mod v0.25.1 - `g_guidCheck` hat drei Werte (Spieler
 mit ET 2.60b ohne GUID), und die falsche Warnung „Warmup wird ignoriert“
@@ -202,7 +204,7 @@ Fertige Programme gibt es unter
 `config-builder-v*`), je eine eigenständige Datei pro Plattform, nichts
 zu installieren:
 
-| Plattform | Datei (`<version>` z. B. `v0.23.2`) | GUI | Hinweise |
+| Plattform | Datei (`<version>` z. B. `v0.23.3`) | GUI | Hinweise |
 |---|---|---|---|
 | Linux x64 | `vanguard-config-builder-linux-x64-<version>` | ja | in jedem Release; glibc 2.35+ (Ubuntu 22.04+, Debian 12+), Desktop-Bibliotheken siehe unten |
 | Linux ARM64 | `vanguard-config-builder-linux-arm64-<version>` | ja | Raspberry Pi 3/4/5 mit 64-Bit-System, ARM-Server; glibc 2.35+ |
