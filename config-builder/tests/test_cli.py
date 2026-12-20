@@ -169,9 +169,10 @@ class TestListCvars:
         #     (dev functions removed from the stable build)        (-3)
         #   = 674 + 121 - 3 = 792.
         # Mod v0.25.2: + vg_tie_limit = 793.
+        # Mod v0.25.3: + vg_map_ui_remap, vg_map_spotenemies = 795.
         # each non-empty line starts with the cvar name.
         cvar_lines = [ln for ln in out.splitlines() if ln and not ln.startswith(" ")]
-        assert len(cvar_lines) == 793
+        assert len(cvar_lines) == 795
 
     def test_category_filter(
         self, capsys: pytest.CaptureFixture[str],
@@ -206,7 +207,8 @@ class TestListCvars:
         # (fun, ADS, Juggernaut, Freeze Tag, Blueprint, bot freeze) - 3
         # removed dev cvars = 792 (breakdown in the text listing test).
         # Mod v0.25.2: + vg_tie_limit = 793.
-        assert len(data) == 793
+        # Mod v0.25.3: + vg_map_ui_remap, vg_map_spotenemies = 795.
+        assert len(data) == 795
         names = {entry["name"] for entry in data}
         assert "sv_fps" in names
 

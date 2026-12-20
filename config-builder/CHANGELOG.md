@@ -9,6 +9,19 @@ Tags follow the monorepo prefix convention: `config-builder-vMAJOR.MINOR.PATCH`.
 
 ## [Unreleased]
 
+## [0.23.3] — 2026-12-20
+
+Cvar database for mod v0.25.3.
+
+### Added
+
+- `vg_map_ui_remap` (category maps): allow map scripts to replace menu
+  graphics (`ui/...`, e.g. the mouse cursor); off by default, so the
+  VanguardMod cursor and menus stay on every map.
+- `vg_map_spotenemies` (category gameplay): covert ops reveal the enemies
+  they look at on their team's compass and command map (stock ET); off by
+  default, so enemies stay hidden on the map.
+
 ## [0.23.2] — 2026-12-17
 
 Cvar database for mod v0.25.2.

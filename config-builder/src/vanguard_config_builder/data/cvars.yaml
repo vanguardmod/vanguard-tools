@@ -1556,6 +1556,19 @@ cvars:
     archive: false
     secret: false
 
+  # Mod v0.25.3. Stock ET lets covert ops spot enemies onto their team's
+  # compass and command map; VanguardMod turns that off by default so the
+  # map does not give away positions. Gameplay rather than "maps": it
+  # changes what players see in a match, not which map is played.
+  vg_map_spotenemies:
+    type: bool
+    default: 0
+    category: gameplay
+    description: "Covert ops reveal the enemies they look at on their team's compass and command map (stock ET); 0 = enemies stay hidden on the map"
+    archive: true
+    secret: false
+    since_version: "v0.25.3"
+
   # ---------------------------------------------------------------------------
   # Teams & Limits
   # Class and weapon limits, team size, balancing, fireteams
@@ -2056,6 +2069,18 @@ cvars:
     description: "Maps never offered in the map vote, colon-separated (e.g. :map1:map2:)"
     archive: false
     secret: false
+
+  # Mod v0.25.3. Map scripts can remapshader any shader; some maps replace
+  # ui/ graphics (e.g. the mouse cursor) and broke the VanguardMod menus.
+  # Under "maps" because it decides what a map script may do.
+  vg_map_ui_remap:
+    type: bool
+    default: 0
+    category: maps
+    description: "Allow map scripts to replace menu graphics (ui/..., e.g. the mouse cursor); 0 = the VanguardMod cursor and menus stay on every map"
+    archive: true
+    secret: false
+    since_version: "v0.25.3"
 
   # A rotation helper rather than a setting: map cycles in server.cfg
   # chain `set dN "map x; set nextmap vstr dN+1"`. Offered so a cfg

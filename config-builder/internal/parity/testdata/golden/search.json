@@ -688,6 +688,7 @@
    "g_dropHealth",
    "g_dropAmmo",
    "g_dropObjDelay",
+   "vg_map_spotenemies",
    "g_maxGameClients",
    "g_autoFireteams",
    "vote_percent",
